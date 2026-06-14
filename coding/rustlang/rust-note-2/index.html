@@ -1,1221 +1,137 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Hello World</title>
-    
-      <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="revised" content="2022-11-17T04:20:02 AEDT">
-<title>Project, Vector, String &amp; Hashmap :: Hello World</title>
-<link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon" />
-<link href="/css/font-awesome.min.css" rel="stylesheet">
-<link href="/css/nucleus.css" rel="stylesheet">
-<link href="/theme-flex/style.css" rel="stylesheet">
-
-<link rel="stylesheet" href="/css/bootstrap.min.css">
-<script src="/js/jquery-2.x.min.js"></script>
-<script type="text/javascript">
-      var baseurl = "\/";
-</script>
-<meta name="description" content="Rustlang Introduction: Project management, Vector, String and Hashmap">
-
-
-
-    
-  </head>
-  <body data-url="/coding/rustlang/rust-note-2/">
-    
-      <header>
-  <div class="logo">
-    
-	
-  
-    <a class="baselink" href="/">Hello World</a>
-  
-
-
-  </div>
-  <div class="burger"><a href="javascript:void(0);" style="font-size:15px;">&#9776;</a></div>
-  <nav class="shortcuts">
-    <div>
-      <div class="searchbox">
-        <input data-search-input id="search-by" type="text" placeholder="Search...">
-      </div>
-      <script type="text/javascript" src="/js/lunr.min.js"></script>
-      <script type="text/javascript" src="/js/auto-complete.js"></script>
-      <link href="/css/auto-complete.css" rel="stylesheet">
-      <script type="text/javascript">
-        
-            var baseurl = "\/";
-        
-      </script>
-      <script type="text/javascript" src="/js/search.js"></script>
-    </div>
-  </nav>
-</header>
-<article>
-  <aside>
-    <ul class="menu">
-          <li data-nav-id="/" class="dd-item">
-          <a href="/">
-            <i class="fa fa-fw fa-home"></i>
-          </a>
-          </li>
-    <li data-nav-id="/projects/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/projects/">Projects</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/projects/angular-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular-crm/">
-            Angular 9 CRM Starter Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/docker-toolkits/" class="dd-item">
-        <div>
-          <a href="/projects/docker-toolkits/">
-             Docker Kits
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/python-flat-api/" class="dd-item">
-        <div>
-          <a href="/projects/python-flat-api/">
-            FlatApi - Restful API for python dev
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angular4-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular4-crm/">
-            Angular 4 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/laravel-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/laravel-mvc-starter/">
-            Laravel MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/react-crm/" class="dd-item">
-        <div>
-          <a href="/projects/react-crm/">
-            React Redux CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-admin/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-admin/">
-            Vue 2 Admin Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-crm/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-crm/">
-            Vue 2 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angularjs-webpack-es6-starter/" class="dd-item">
-        <div>
-          <a href="/projects/angularjs-webpack-es6-starter/">
-            Angularjs Webpack ES6 Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/zf2-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/zf2-mvc-starter/">
-            Zend Framework 2 MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/kube-cluster/" class="dd-item">
-        <div>
-          <a href="/projects/kube-cluster/">
-            Kubernetes Cluster in 5min
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/">Coding</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/">Cloud</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/cloud/azure/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/azure/">Azure</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/azure/az-01-caf-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-01/">
-            Azure: CAF - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-02/">
-            Azure: CAF - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-03/">
-            Azure: CAF - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-01/">
-            Azure: RBAC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-02/">
-            Azure: RBAC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-03/">
-            Azure: RBAC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-03-app-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-03-app-01/">
-            Azure: App - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-04-cli-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-04-cli-01/">
-            Azure: CLI - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/aws/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/aws/">AWS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/aws/aws-01-iam/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-01-iam/">
-            AWS: IAM
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-1/">
-            AWS : CLI - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-2/">
-            AWS : CLI - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-3/">
-            AWS : CLI - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-1/">
-            AWS: VPC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-2/">
-            AWS: VPC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-3/">
-            AWS: VPC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-4/">
-            AWS: VPC - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-5/">
-            AWS: VPC - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-1/">
-            AWS: S3 - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-2/">
-            AWS: S3 - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-3/">
-            AWS: S3 - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-1/">
-            AWS: SQS,SNS,SES - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-2/">
-            AWS: SQS,SNS,SES - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-1/">
-            AWS: EKS - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-2/">
-            AWS: EKS - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-3/">
-            AWS: EKS - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-4/">
-            AWS: EKS - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-5/">
-            AWS: EKS - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-21-rds-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-21-rds-1/">
-            AWS: RDS - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/digito/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/digito/">Digital Ocean</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/digito/digito-note-1/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-1/">
-            DigitialOcean: Droplet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-2/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-2/">
-            DigitialOcean: Get Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-3/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-3/">
-            DigitialOcean: First Web Host
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-4/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-4/">
-            DigitialOcean: Lets Encrypt
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/hacks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/hacks/">Hacks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/hacks/windows-command-1/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-1/">
-            Windows cmd &amp; hotkey - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-2/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-2/">
-            Windows cmd &amp; hotkey - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-3/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-3/">
-            Windows cmd &amp; hotkey - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/sftp-pgp/" class="dd-item">
-        <div>
-          <a href="/hacks/sftp-pgp/">
-            SFTP &amp; GPG 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/git-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/git-notes/">
-            Git Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/cass-note/" class="dd-item">
-        <div>
-          <a href="/hacks/cass-note/">
-            Cassandra Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/php-debug/" class="dd-item">
-        <div>
-          <a href="/hacks/php-debug/">
-            Debug PHP with Free IDE
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/docker-note/" class="dd-item">
-        <div>
-          <a href="/hacks/docker-note/">
-            Docker Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/qemu-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/qemu-notes/">
-            Qemu &amp; Virtual Machine
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/vbox-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/vbox-notes/">
-            VirtualBox Notes
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/management/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/management/">Management</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/management/cmmi/" class="dd-item">
-        <div>
-          <a href="/management/cmmi/">
-            CMMI
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cmmi_v2/" class="dd-item">
-        <div>
-          <a href="/management/cmmi_v2/">
-            CMMI 2.0
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cobit_5/" class="dd-item">
-        <div>
-          <a href="/management/cobit_5/">
-            COBIT 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/scrum_vs_kanban/" class="dd-item">
-        <div>
-          <a href="/management/scrum_vs_kanban/">
-            Scrum VS Kanban
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/os/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/os/">OS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/os/ubuntu-desktop-20/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-20/">
-            Ubuntu Desktop 20 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/amazon-linux-2/" class="dd-item">
-        <div>
-          <a href="/os/amazon-linux-2/">
-            Amazon Linux 2 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-strongswam/" class="dd-item">
-        <div>
-          <a href="/os/vpn-strongswam/">
-            VPN StrongSwam setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-vyos/" class="dd-item">
-        <div>
-          <a href="/os/vpn-vyos/">
-            VPN VyOS setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/dual-boot-win10-ubuntu18/" class="dd-item">
-        <div>
-          <a href="/os/dual-boot-win10-ubuntu18/">
-            Dual Boot Windows 10 &amp; Ubuntu 18
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-18/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-18/">
-            Ubuntu Desktop 18 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/raspberrypi-notes/" class="dd-item">
-        <div>
-          <a href="/os/raspberrypi-notes/">
-            Raspberry Pi setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/lubuntu16-desktop/" class="dd-item">
-        <div>
-          <a href="/os/lubuntu16-desktop/">
-            Lubuntu 16 desktop
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/grub-trouble-shooting/" class="dd-item">
-        <div>
-          <a href="/os/grub-trouble-shooting/">
-            Grub Trouble Shooting
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-16/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-16/">
-            Ubuntu 16 server note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-server-7/" class="dd-item">
-        <div>
-          <a href="/os/centos-server-7/">
-            CentOS 7 Server
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-14/">
-            Ubuntu 14 -- server setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14/">
-            Ubuntu 14 -- desktop setup &amp; dual boot 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14-extra-tools/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14-extra-tools/">
-            Ubuntu 14 -- desktop, extra tools
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/mac-intel64/" class="dd-item">
-        <div>
-          <a href="/os/mac-intel64/">
-            Macbook Notes - Intel X64
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-fedora-desktop/" class="dd-item">
-        <div>
-          <a href="/os/centos-fedora-desktop/">
-            CentOS 6/7 Multi-Boot Setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/neovim/" class="dd-item">
-        <div>
-          <a href="/os/neovim/">
-            NeoVim
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/powershell-7/" class="dd-item">
-        <div>
-          <a href="/os/powershell-7/">
-            PowerShell 7
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/windows-terminal/" class="dd-item">
-        <div>
-          <a href="/os/windows-terminal/">
-            Windows Terminal
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/blogs/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/blogs/">Blogs</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/blogs/k8s-on-vm/" class="dd-item">
-        <div>
-          <a href="/blogs/k8s-on-vm/">
-            Try Minikube
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/vue-ng-react/" class="dd-item">
-        <div>
-          <a href="/blogs/vue-ng-react/">
-            Angular vs React vs Vue
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/create-a-blog-on-github/" class="dd-item">
-        <div>
-          <a href="/blogs/create-a-blog-on-github/">
-            Create a blog site on GitHub Pages
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/build-mobile-app/" class="dd-item">
-        <div>
-          <a href="/blogs/build-mobile-app/">
-            Build mobile app with web tech
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/azure-notes/" class="dd-item">
-        <div>
-          <a href="/blogs/azure-notes/">
-            Azure Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/javascript-oop/" class="dd-item">
-        <div>
-          <a href="/blogs/javascript-oop/">
-            JavaScript and OOP
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/frameworks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/frameworks/">Frameworks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/frameworks/cntk-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/cntk-notes-1/">
-            CNTK Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-1/">
-            Tensorflow Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-2/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-2/">
-            Tensorflow Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/php-web/" class="dd-item">
-        <div>
-          <a href="/frameworks/php-web/">
-            PHP Web Framework
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/python-django/" class="dd-item">
-        <div>
-          <a href="/frameworks/python-django/">
-            Python Web Framework
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-
-
-
-
-    </ul>
-    <section>
-    </section>
-  </aside>
-  <section class="page">
-    
-    <div class="nav-select">
-      <center>Navigation : 
-        <select onchange="javascript:location.href = this.value;">
-          
-    <option value="/projects/" >
-   Projects</option>
-    <option value="/coding/" >
-   Coding</option> 
-    <option value="/coding/c/" >
-  - 
-   C </option>
-    <option value="/coding/c-sharp/" >
-  - 
-   C#</option>
-    <option value="/coding/db-sql/" >
-  - 
-   DB &amp; SQL</option>
-    <option value="/coding/f-sharp/" >
-  - 
-   F#</option>
-    <option value="/coding/golang/" >
-  - 
-   Golang</option>
-    <option value="/coding/js-ts/" >
-  - 
-   JS &amp; TS </option>
-    <option value="/coding/java/" >
-  - 
-   Java</option>
-    <option value="/coding/python/" >
-  - 
-   Python</option>
-    <option value="/coding/rustlang/" >
-  - 
-   Rustlang</option> 
-      <option value="/coding/rustlang/rust-note-1/" >-- Data Types &amp; Ownership</option>
-      <option value="/coding/rustlang/rust-note-2/"  selected>-- Project, Vector, String &amp; Hashmap</option>
-      <option value="/coding/rustlang/rust-note-3/" >-- Error handling</option>
-      <option value="/coding/rustlang/rust-note-4/" >-- Generic Type &amp; Trait </option>
-  
-    <option value="/coding/shell/" >
-  - 
-   Shell</option>
-  
-    <option value="/cloud/" >
-   Cloud</option>
-    <option value="/hacks/" >
-   Hacks</option>
-    <option value="/management/" >
-   Management</option>
-    <option value="/os/" >
-   OS</option>
-    <option value="/blogs/" >
-   Blogs</option>
-    <option value="/frameworks/" >
-   Frameworks</option>
-
-
-
-        </select>
-      </center>
-    </div>
-
-
-    
-
-
-    
-    
-    
-<div class="main-page">
-    <div class="flex-item main-content">
-            <h1>Project, Vector, String &amp; Hashmap</h1>
-        
-
-<h3 id="project-management">Project management</h3>
-
-<ul>
-<li><p>Rust has a number of features that allow you to manage your code’s organization, including which details are exposed, which details are private, and what names are in each scope in your programs.</p>
-
-<ul>
-<li>Packages: A Cargo feature that lets you build, test, and share crates</li>
-<li>Crates: A tree of modules that produces a library or executable</li>
-<li>Modules and use: Let you control the organization, scope, and privacy of paths</li>
-<li>Paths: A way of naming an item, such as a struct, function, or module</li>
-</ul></li>
-</ul>
-
-<h4 id="package-crate">Package &amp; Crate</h4>
-
-<ul>
-<li><p>A package is one or more crates that provide a set of functionality. A package contains a Cargo.toml file that describes how to build those crates.</p></li>
-
-<li><p>A crate will group related functionality together in a scope so the functionality is easy to share between multiple projects.</p></li>
-</ul>
-
-<h4 id="module">Module</h4>
-
-<ul>
-<li>Modules let us organize code within a crate into groups for readability and easy reuse. Modules also control the privacy of items, which is whether an item can be used by outside code (public) or is an internal implementation detail and not available for outside use (private).</li>
-</ul>
-
-<h4 id="path">Path</h4>
-
-<ul>
-<li><p>A path can take two forms:</p>
-
-<ul>
-<li>An absolute path starts from a crate root by using a crate name or a literal crate.</li>
-<li>A relative path starts from the current module and uses self, super, or an identifier in the current module.</li>
-</ul></li>
-</ul>
-
-<h3 id="vector">Vector</h3>
-
-<ul>
-<li><p>Vectors allow you to store more than one value in a single data structure that puts all the values next to each other in memory.</p>
-
-<pre><code class="language-rs">let v = vec![1, 2, 3, 4, 5];
-
-let third: &amp;i32 = &amp;v[2];
-println!(&quot;The third element is {}&quot;, third);
-
-match v.get(2) {
-    Some(third) =&gt; println!(&quot;The third element is {}&quot;, third),
-    None =&gt; println!(&quot;There is no third element.&quot;),
-}
-</code></pre></li>
-</ul>
-
-<h4 id="iterating-over-the-values">Iterating over the Values</h4>
-
-<ul>
-<li><p>Immutable</p>
-
-<pre><code class="language-rs">let v = vec![100, 32, 57];
-for i in &amp;v {
-    println!(&quot;{}&quot;, i);
-}
-</code></pre></li>
-
-<li><p>Mutable</p>
-
-<pre><code class="language-rs">let mut v = vec![100, 32, 57];
-for i in &amp;mut v {
-    *i += 50;
-}
-</code></pre></li>
-</ul>
-
-<h3 id="string">String</h3>
-
-<ul>
-<li><p>Rust has only one string type in the core language, which is the string slice str that is usually seen in its borrowed form &amp;str.</p></li>
-
-<li><p>The String type, which is provided by Rust’s standard library rather than coded into the core language, is a growable, mutable, owned, UTF-8 encoded string type. When Rustaceans refer to “strings” in Rust, they usually mean the String and the string slice &amp;str types, not just one of those types.</p></li>
-
-<li><p>Rust’s standard library also includes a number of other string types, such as OsString, OsStr, CString, and CStr. Library crates can provide even more options for storing string data.</p></li>
-</ul>
-
-<h4 id="new-string">New string</h4>
-
-<ul>
-<li>use new function</li>
-</ul>
-
-<pre><code class="language-rs">let mut s = String::new();
-</code></pre>
-
-<h4 id="updating-a-string">Updating a String</h4>
-
-<ul>
-<li><p>A String can grow in size and its contents by using the push_str method to append a string slice.</p></li>
-
-<li><p>The push method takes a single character as a parameter and adds it to the String.</p></li>
-</ul>
-
-<pre><code class="language-rs">let mut s1 = String::from(&quot;foo&quot;);
-let s2 = &quot;bar&quot;;
-s1.push_str(s2);
-println!(&quot;s1 is {}&quot;, s1);
-println!(&quot;s2 is {}&quot;, s2);
-   
-let mut s3 = String::from(&quot;lo&quot;);
-s3.push('l'); 
-println!(&quot;s3 is {}&quot;, s3);
-</code></pre>
-
-<ul>
-<li>Concatenation with the + Operator or the format! Macro</li>
-</ul>
-
-<pre><code class="language-rs">let s1 = String::from(&quot;Hello, &quot;);
-let s2 = String::from(&quot;world!&quot;);
-let s3 = s1 + &amp;s2; // note s1 has been moved here and can no longer be used
-</code></pre>
-
-<ul>
-<li>Iterates char of string</li>
-</ul>
-
-<pre><code class="language-rs">for c in &quot;नमस्ते&quot;.chars() {
-    println!(&quot;{}&quot;, c);
-}
-
-for b in &quot;नमस्ते&quot;.bytes() {
-    println!(&quot;{}&quot;, b);
-}
-</code></pre>
-
-<h4 id="strings-are-not-so-simple">Strings Are Not So Simple</h4>
-
-<ul>
-<li>To summarize, strings are complicated. Different programming languages make different choices about how to present this complexity to the programmer. Rust has chosen to make the correct handling of String data the default behavior for all Rust programs, which means programmers have to put more thought into handling UTF-8 data upfront.</li>
-</ul>
-
-<h3 id="hashmap">Hashmap</h3>
-
-<ul>
-<li><p>The type HashMap<K, V> stores a mapping of keys of type K to values of type V. It does this via a hashing function, which determines how it places these keys and values into memory.</p></li>
-
-<li><p>Hash maps are useful when you want to look up data not by using an index, as you can with vectors, but by using a key that can be of any type.</p></li>
-</ul>
-
-<h4 id="new-hashmap">New hashmap</h4>
-
-<ul>
-<li>create an empty hash map with new and add elements with insert.</li>
-</ul>
-
-<pre><code class="language-rs">use std::collections::HashMap;
-
-let mut scores = HashMap::new();
-
-scores.insert(String::from(&quot;Blue&quot;), 10);
-scores.insert(String::from(&quot;Yellow&quot;), 50);
-</code></pre>
-
-<ul>
-<li>Another way of constructing a hash map is by using the collect method on a vector of tuples, where each tuple consists of a key and its value. The collect method gathers data into a number of collection types, including HashMap.</li>
-</ul>
-
-<pre><code class="language-rs">use std::collections::HashMap;
-
-let teams  = vec![String::from(&quot;Blue&quot;), String::from(&quot;Yellow&quot;)];
-let initial_scores = vec![10, 50];
-
-let scores: HashMap&lt;_, _&gt; = teams.iter().zip(initial_scores.iter()).collect();
-</code></pre>
-
-<h4 id="hash-maps-and-ownership">Hash Maps and Ownership</h4>
-
-<ul>
-<li>For types that implement the Copy trait, like i32, the values are copied into the hash map. For owned values like String, the values will be moved and the hash map will be the owner of those values.</li>
-</ul>
-
-<pre><code class="language-rs">use std::collections::HashMap;
-
-let field_name = String::from(&quot;Favorite color&quot;);
-let field_value = String::from(&quot;Blue&quot;);
-
-let mut map = HashMap::new();
-map.insert(field_name, field_value);
-
-println!(&quot;field_name: {} field_value: {}&quot;, field_name, field_value);
-// error[E0382]: borrow of moved value: `field_name`
-// error[E0382]: borrow of moved value: `field_value`
-</code></pre>
-
-<h4 id="accessing-values-in-a-hash-map">Accessing Values in a Hash Map</h4>
-
-<ul>
-<li>get a value out of the hash map by providing its key to the get method</li>
-</ul>
-
-<pre><code class="language-rs">use std::collections::HashMap;
-
-let mut scores = HashMap::new();
-
-scores.insert(String::from(&quot;Blue&quot;), 10);
-scores.insert(String::from(&quot;Yellow&quot;), 50);
-
-for (key, value) in &amp;scores {
-    println!(&quot;{}: {}&quot;, key, value);
-}
-</code></pre>
-
-<h4 id="updating-a-hash-map">Updating a Hash Map</h4>
-
-<p><strong>Overwrites value</strong></p>
-
-<p>If we insert a key and a value into a hash map and then insert that same key with a different value, the value associated with that key will be replaced.</p>
-
-<pre><code class="language-rs">
-use std::collections::HashMap;
-
-let mut scores = HashMap::new();
-
-scores.insert(String::from(&quot;Blue&quot;), 10);
-scores.insert(String::from(&quot;Blue&quot;), 25);
-
-println!(&quot;{:?}&quot;, scores);
-</code></pre>
-
-<p><strong>Only Inserting a Value If the Key Has No Value</strong></p>
-
-<ul>
-<li>It’s common to check whether a particular key has a value and, if it doesn’t, insert a value for it. Hash maps have a special API for this called entry that takes the key you want to check as a parameter. The return value of the entry method is an enum called Entry that represents a value that might or might not exist.</li>
-</ul>
-
-<pre><code class="language-rs">#![allow(unused_variables)]
-fn main() {
-    use std::collections::HashMap;
-
-    let mut scores = HashMap::new();
-    scores.insert(String::from(&quot;Blue&quot;), 10);
-
-    scores.entry(String::from(&quot;Yellow&quot;)).or_insert(50);
-    scores.entry(String::from(&quot;Blue&quot;)).or_insert(50);
-
-    println!(&quot;{:?}&quot;, scores);
-    // {&quot;Blue&quot;: 10, &quot;Yellow&quot;: 50}
-}
-</code></pre>
-
-<p><strong>Updating a Value Based on the Old Value</strong></p>
-
-<p>Another common use case for hash maps is to look up a key’s value and then update it based on the old value.</p>
-
-<pre><code class="language-rs">use std::collections::HashMap;
-
-let text = &quot;hello world wonderful world&quot;;
-
-let mut map = HashMap::new();
-
-for word in text.split_whitespace() {
-    let count = map.entry(word).or_insert(0);
-    *count += 1;
-}
-
-println!(&quot;{:?}&quot;, map);
-</code></pre>
-
-<h3 id="hashing-functions">Hashing Functions</h3>
-
-<ul>
-<li><p>By default, HashMap uses a “cryptographically strong”1 hashing function that can provide resistance to Denial of Service (DoS) attacks. This is not the fastest hashing algorithm available, but the trade-off for better security that comes with the drop in performance is worth it.</p></li>
-
-<li><p>A hasher is a type that implements the BuildHasher trait.</p></li>
-</ul>
-
-    </div>
-
-    <div class="toc toc-fixed" >
-        <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li>
-<ul>
-<li><a href="#project-management">Project management</a>
-<ul>
-<li><a href="#package-crate">Package &amp; Crate</a></li>
-<li><a href="#module">Module</a></li>
-<li><a href="#path">Path</a></li>
-</ul></li>
-<li><a href="#vector">Vector</a>
-<ul>
-<li><a href="#iterating-over-the-values">Iterating over the Values</a></li>
-</ul></li>
-<li><a href="#string">String</a>
-<ul>
-<li><a href="#new-string">New string</a></li>
-<li><a href="#updating-a-string">Updating a String</a></li>
-<li><a href="#strings-are-not-so-simple">Strings Are Not So Simple</a></li>
-</ul></li>
-<li><a href="#hashmap">Hashmap</a>
-<ul>
-<li><a href="#new-hashmap">New hashmap</a></li>
-<li><a href="#hash-maps-and-ownership">Hash Maps and Ownership</a></li>
-<li><a href="#accessing-values-in-a-hash-map">Accessing Values in a Hash Map</a></li>
-<li><a href="#updating-a-hash-map">Updating a Hash Map</a></li>
-</ul></li>
-<li><a href="#hashing-functions">Hashing Functions</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-    </div>
-
-</div>
-
-    
-    
-        <div class="chevrons">
-    <div id="navigation">
-<a class="nav nav-prev" href="/coding/rustlang/rust-note-1/" title="Data Types &amp; Ownership"> <i class="fa fa-chevron-left"></i><label>Data Types &amp; Ownership</label></a>
-    <a class="nav nav-next" href="/coding/rustlang/rust-note-3/" title="Error handling" style="margin-right: 0px;"><label>Error handling</label><i class="fa fa-chevron-right"></i></a></div>
-  </div>
-
-  </section>
-</article>
-
-<footer>
-
-<div class="footline">
-    
-
-    
-
-    
-
-    
-  </div>
-
-
-	<div>
-
-
-  
-    
-  
-
-
-
-	</div>
-</footer>
-
-<script src="/js/clipboard.min.js"></script>
-
-<link href="/css/featherlight.min.css" rel="stylesheet">
-<script src="/js/featherlight.min.js"></script>
-
-
-<link href="/css/github.css" rel="stylesheet">
-<script src="/js/highlight.pack.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
-
-
-<script src="/theme-flex/script.js"></script>
-
-
-    
-
-    
-    
-
-    
-  </body>
-</html>
+<!doctype html><html lang=en-us dir=ltr><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Rustlang Introduction: Project management, Vector, String and Hashmap"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#2e3440"><meta name=color-scheme content="light dark"><meta property="og:url" content="https://harryho.github.io/coding/rustlang/rust-note-2/"><meta property="og:site_name" content="Hello World"><meta property="og:title" content="Project, Vector, String & Hashmap"><meta property="og:description" content="Rustlang Introduction: Project management, Vector, String and Hashmap"><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="coding"><meta itemprop=name content="Project, Vector, String & Hashmap"><meta itemprop=description content="Rustlang Introduction: Project management, Vector, String and Hashmap"><meta itemprop=wordCount content="1150"><title>Project, Vector, String & Hashmap • Hello World</title><link rel=icon href=/favicon.png><link rel=manifest href=/manifest.json><link rel=canonical href=https://harryho.github.io/coding/rustlang/rust-note-2/><link rel=stylesheet href=/book.min.98c83e4c8e1c8661368bcb29bbaf4dcc9d31b8164f76aae322d82d86a9750c65.css integrity="sha256-mMg+TI4chmE2i8spu69NzJ0xuBZPdqrjItgthql1DGU=" crossorigin=anonymous><script defer type=module src=/en.search.min.7fbf4187066da394b8f1623db39e68e7c532d306bfaaa7c87d8699c8fc0c4108.js integrity="sha256-f79BhwZto5S48WI9s55o58Uy0wa/qqfIfYaZyPwMQQg=" crossorigin=anonymous></script></head><body dir=ltr class="book-kind-page book-type-coding"><input type=checkbox class="hidden toggle" id=menu-control>
+<input type=checkbox class="hidden toggle" id=toc-control><main class="container flex"><aside class=book-menu><div class=book-menu-content><nav><h2 class=book-brand><a class="flex align-center" href=/><span>Hello World</span></a></h2><div class="book-search hidden"><input id=book-search-input type=text placeholder=Search aria-label=Search maxlength=64><div class="book-search-spinner hidden"></div><ul id=book-search-results></ul></div><script>document.querySelector(".book-search").classList.remove("hidden")</script><ul><li><input type=checkbox id=section-328d31d9ab50bee217cc1d58cf0ed075 class=toggle>
+<label for=section-328d31d9ab50bee217cc1d58cf0ed075 class=flex><a role=button>Projects</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/projects/angular-crm/>Angular 9 CRM Starter Project</a></li><li><a href=/projects/docker-toolkits/>Docker Kits</a></li><li><a href=/projects/python-flat-api/>FlatApi - Restful API for python dev</a></li><li><a href=/projects/angular4-crm/>Angular 4 CRM Project</a></li><li><a href=/projects/laravel-mvc-starter/>Laravel MVC Starter</a></li><li><a href=/projects/react-crm/>React Redux CRM Project</a></li><li><a href=/projects/vue2-admin/>Vue 2 Admin Project</a></li><li><a href=/projects/vue2-crm/>Vue 2 CRM Project</a></li><li><a href=/projects/angularjs-webpack-es6-starter/>Angularjs Webpack ES6 Starter</a></li><li><a href=/projects/zf2-mvc-starter/>Zend Framework 2 MVC Starter</a></li><li><a href=/projects/kube-cluster/>Kubernetes Cluster in 5min</a></li></ul></li><li><input type=checkbox id=section-e90097db3d10590e80ba50d5e059d74c class=toggle checked>
+<label for=section-e90097db3d10590e80ba50d5e059d74c class=flex><a role=button>Coding</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-44cae73f83a3fb1a492b51eb9eba1a65 class=toggle>
+<label for=section-44cae73f83a3fb1a492b51eb9eba1a65 class=flex><a role=button>C </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c/lcthw-lectures.1/>C Lecture - 1</a></li><li><a href=/coding/c/lcthw-lectures.2/>C Lecture - 2</a></li><li><a href=/coding/c/lcthw-lectures.3/>C Lecture - 3</a></li><li><a href=/coding/c/lcthw-lectures.4/>C Lecture - 4</a></li></ul></li><li><input type=checkbox id=section-14eb704834f6c07546758317002ab570 class=toggle>
+<label for=section-14eb704834f6c07546758317002ab570 class=flex><a role=button>C#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c-sharp/csharp-note-1/>C# Console App</a></li><li><a href=/coding/c-sharp/csharp-note-4/>Generic Predicate & Expression</a></li><li><a href=/coding/c-sharp/csharp-note-2/>Scheduled task with window service</a></li><li><a href=/coding/c-sharp/csharp-note-3/>Thread & Task</a></li></ul></li><li><input type=checkbox id=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=toggle>
+<label for=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=flex><a role=button>DB & SQL</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/db-sql/mysql-note-2/>MySql: DDL & DML</a></li><li><a href=/coding/db-sql/mysql-note-1/>MySql: Getting Started</a></li><li><a href=/coding/db-sql/mysql-note-5/>MySql: JSON</a></li><li><a href=/coding/db-sql/mysql-note-4/>MySql: Schema & Metadata</a></li><li><a href=/coding/db-sql/mysql-note-3/>MySql: SP & Func</a></li><li><a href=/coding/db-sql/pgsql-note-1/>PostgresQL Note - 1</a></li><li><a href=/coding/db-sql/mssql-note-1/>Sql Server Note - 1</a></li></ul></li><li><input type=checkbox id=section-b548e403c040b9a188f0832480ed0b9a class=toggle>
+<label for=section-b548e403c040b9a188f0832480ed0b9a class=flex><a role=button>F#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/f-sharp/fsharp-note-1/>F# Overview</a></li><li><a href=/coding/f-sharp/fsharp-note-3/>F# Functions</a></li><li><a href=/coding/f-sharp/fsharp-note-4/>F# C.U.R.S.</a></li><li><a href=/coding/f-sharp/fsharp-note-5/>F# Collections 1</a></li><li><a href=/coding/f-sharp/fsharp-note-6/>F# Collections 2</a></li><li><a href=/coding/f-sharp/fsharp-note-7/>F# Collections 3</a></li><li><a href=/coding/f-sharp/fsharp-note-8/>F# Pattern Matching</a></li><li><a href=/coding/f-sharp/fsharp-note-9/>F# Active Patterns</a></li><li><a href=/coding/f-sharp/fsharp-note-10/>F# Computations 1</a></li><li><a href=/coding/f-sharp/fsharp-note-11/>F# Computations 2</a></li><li><a href=/coding/f-sharp/fsharp-note-12/>F# Async</a></li><li><a href=/coding/f-sharp/fsharp-note-13/>F# Task</a></li><li><a href=/coding/f-sharp/fsharp-note-14/>F# Lazy</a></li><li><a href=/coding/f-sharp/fsharp-note-2/>F# Namespace, Module & Import</a></li></ul></li><li><input type=checkbox id=section-630f420fd1d9da54823f97bd9d00c5bd class=toggle>
+<label for=section-630f420fd1d9da54823f97bd9d00c5bd class=flex><a role=button>Golang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/golang/go-note-1/>Getting started</a></li><li><a href=/coding/golang/go-note-2/>Map, Function & Closure</a></li><li><a href=/coding/golang/go-note-3/>Struct & Interface</a></li><li><a href=/coding/golang/go-note-4/>IO, Json & XML</a></li><li><a href=/coding/golang/go-note-5/>Error handling</a></li><li><a href=/coding/golang/go-note-6/>Goroutine & Channel - 1</a></li><li><a href=/coding/golang/go-note-7/>Goroutine & Channel - 2</a></li><li><a href=/coding/golang/go-note-8/>Packaging</a></li><li><a href=/coding/golang/go-note-9/>Pitfalls</a></li><li><a href=/coding/golang/go-note-10/>Template</a></li><li><a href=/coding/golang/go-note-20/>Good practice - 1</a></li><li><a href=/coding/golang/go-note-21/>Good practice - 2</a></li><li><a href=/coding/golang/go-note-22/>Good practice - 3</a></li><li><a href=/coding/golang/go-note-99/>Golang snippets</a></li></ul></li><li><input type=checkbox id=section-99b0d6c3c333fb1831a183fdbaf10d94 class=toggle>
+<label for=section-99b0d6c3c333fb1831a183fdbaf10d94 class=flex><a role=button>Java</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/java/java-note-1/>Java Note - 1: Enum</a></li><li><a href=/coding/java/java-note-2/>Java Note - 2: Concurrency</a></li><li><a href=/coding/java/java-note-3/>Java Note - 3: Path and Files</a></li><li><a href=/coding/java/java-note-4/>Java Note - 4: Date Time</a></li><li><a href=/coding/java/java-note-5/>Java Note - 5: Lambda</a></li><li><a href=/coding/java/java-note-7/>Java Note - 7: Stream API</a></li><li><a href=/coding/java/java-note-6/>Java Note - Part 6: Lambda & Collection</a></li></ul></li><li><input type=checkbox id=section-811d6e7fe85c396961a313cc13b43771 class=toggle>
+<label for=section-811d6e7fe85c396961a313cc13b43771 class=flex><a role=button>JS & TS </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/js-ts/js-note-1/>JS & ES Note - 1</a></li><li><a href=/coding/js-ts/js-note-2/>JS & ES Note - 2</a></li><li><a href=/coding/js-ts/js-note-3/>JS & ES Note - 3</a></li><li><a href=/coding/js-ts/js-note-99/>JS & ES snippet</a></li><li><a href=/coding/js-ts/ts-note-1/>TS: Basic Types</a></li></ul></li><li><input type=checkbox id=section-d33dd52f2d835ac0e3347e965ca14ff1 class=toggle>
+<label for=section-d33dd52f2d835ac0e3347e965ca14ff1 class=flex><a role=button>Python</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/python/python-note-1/>Package & Module</a></li><li><a href=/coding/python/python-note-2/>Closure & Decorator</a></li><li><a href=/coding/python/python-note-3/>String & Representation</a></li><li><a href=/coding/python/python-note-4/>Iteration</a></li><li><a href=/coding/python/python-note-5/>Inheritance & Polymorphism</a></li><li><a href=/coding/python/python-note-6/>Collection</a></li><li><a href=/coding/python/python-note-7/>Exception & Assertion</a></li><li><a href=/coding/python/python-note-8/>Context</a></li><li><a href=/coding/python/python-note-9/>ABC</a></li></ul></li><li><input type=checkbox id=section-97e5aeaa573248d76372435910fc092b class=toggle checked>
+<label for=section-97e5aeaa573248d76372435910fc092b class=flex><a role=button>Rustlang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/rustlang/rust-note-1/>Data Types & Ownership</a></li><li><a href=/coding/rustlang/rust-note-2/ class=active>Project, Vector, String & Hashmap</a></li><li><a href=/coding/rustlang/rust-note-3/>Error handling</a></li><li><a href=/coding/rustlang/rust-note-4/>Generic Type & Trait</a></li></ul></li><li><input type=checkbox id=section-fb23e39152c5202b99b5c5c9d20c686d class=toggle>
+<label for=section-fb23e39152c5202b99b5c5c9d20c686d class=flex><a role=button>Shell</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/shell/bash-note-1/>Adv Bash - 1</a></li><li><a href=/coding/shell/bash-note-2/>Adv Bash - 2</a></li><li><a href=/coding/shell/bash-note-3/>Adv Bash - 3</a></li><li><a href=/coding/shell/cron-note-1/>Cron Job Note - 1</a></li><li><a href=/coding/shell/cron-note-2/>Cron Job Note - 2</a></li><li><a href=/coding/shell/ps-note-1/>Powershell Note - 1</a></li></ul></li></ul></li><li><input type=checkbox id=section-f388df9afcd67e5276af7e7137d32e59 class=toggle>
+<label for=section-f388df9afcd67e5276af7e7137d32e59 class=flex><a role=button>Cloud</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-3b088f78217be821a2da8c4021930d0b class=toggle>
+<label for=section-3b088f78217be821a2da8c4021930d0b class=flex><a role=button>Azure</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/azure/az-01-caf-01/>Azure: CAF - 1</a></li><li><a href=/cloud/azure/az-01-caf-02/>Azure: CAF - 2</a></li><li><a href=/cloud/azure/az-01-caf-03/>Azure: CAF - 3</a></li><li><a href=/cloud/azure/az-02-rbac-01/>Azure: RBAC - 1</a></li><li><a href=/cloud/azure/az-02-rbac-02/>Azure: RBAC - 2</a></li><li><a href=/cloud/azure/az-02-rbac-03/>Azure: RBAC - 3</a></li><li><a href=/cloud/azure/az-03-app-01/>Azure: App - 1</a></li><li><a href=/cloud/azure/az-04-cli-01/>Azure: CLI - 1</a></li></ul></li><li><input type=checkbox id=section-f0d166f391c899a89abda646edc5bbdc class=toggle>
+<label for=section-f0d166f391c899a89abda646edc5bbdc class=flex><a role=button>AWS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/aws/aws-01-iam/>AWS: IAM</a></li><li><a href=/cloud/aws/aws-02-cli-1/>AWS : CLI - 1</a></li><li><a href=/cloud/aws/aws-02-cli-2/>AWS : CLI - 2</a></li><li><a href=/cloud/aws/aws-02-cli-3/>AWS : CLI - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-1/>AWS: VPC - 1</a></li><li><a href=/cloud/aws/aws-03-vpc-2/>AWS: VPC - 2</a></li><li><a href=/cloud/aws/aws-03-vpc-3/>AWS: VPC - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-4/>AWS: VPC - 4</a></li><li><a href=/cloud/aws/aws-03-vpc-5/>AWS: VPC - 5</a></li><li><a href=/cloud/aws/aws-04-s3-1/>AWS: S3 - 1</a></li><li><a href=/cloud/aws/aws-04-s3-2/>AWS: S3 - 2</a></li><li><a href=/cloud/aws/aws-04-s3-3/>AWS: S3 - 3</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-1/>AWS: SQS,SNS,SES - 1</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-2/>AWS: SQS,SNS,SES - 2</a></li><li><a href=/cloud/aws/aws-11-eks-1/>AWS: EKS - 1</a></li><li><a href=/cloud/aws/aws-11-eks-2/>AWS: EKS - 2</a></li><li><a href=/cloud/aws/aws-11-eks-3/>AWS: EKS - 3</a></li><li><a href=/cloud/aws/aws-11-eks-4/>AWS: EKS - 4</a></li><li><a href=/cloud/aws/aws-11-eks-5/>AWS: EKS - 5</a></li><li><a href=/cloud/aws/aws-21-rds-1/>AWS: RDS - 1</a></li></ul></li><li><input type=checkbox id=section-701e488edfe5f18ca08cd2c7e58f94c1 class=toggle>
+<label for=section-701e488edfe5f18ca08cd2c7e58f94c1 class=flex><a role=button>Digital Ocean</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/digito/digito-note-1/>DigitialOcean: Droplet</a></li><li><a href=/cloud/digito/digito-note-2/>DigitialOcean: Get Started</a></li><li><a href=/cloud/digito/digito-note-3/>DigitialOcean: First Web Host</a></li><li><a href=/cloud/digito/digito-note-4/>DigitialOcean: Lets Encrypt</a></li></ul></li></ul></li><li><input type=checkbox id=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=toggle>
+<label for=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=flex><a role=button>Hacks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/hacks/windows-command-1/>Windows cmd & hotkey - 1</a></li><li><a href=/hacks/windows-command-2/>Windows cmd & hotkey - 2</a></li><li><a href=/hacks/windows-command-3/>Windows cmd & hotkey - 3</a></li><li><a href=/hacks/sftp-pgp/>SFTP & GPG</a></li><li><a href=/hacks/git-notes/>Git Practices</a></li><li><a href=/hacks/cass-note/>Cassandra Practices</a></li><li><a href=/hacks/php-debug/>Debug PHP with Free IDE</a></li><li><a href=/hacks/docker-note/>Docker Practices</a></li><li><a href=/hacks/qemu-notes/>Qemu & Virtual Machine</a></li><li><a href=/hacks/vbox-notes/>VirtualBox Notes</a></li></ul></li><li><input type=checkbox id=section-fceffd2b5b814a5f5e2986a01409a44f class=toggle>
+<label for=section-fceffd2b5b814a5f5e2986a01409a44f class=flex><a role=button>Management</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/management/cmmi/>CMMI</a></li><li><a href=/management/cmmi_v2/>CMMI 2.0</a></li><li><a href=/management/cobit_5/>COBIT 5</a></li><li><a href=/management/scrum_vs_kanban/>Scrum VS Kanban</a></li></ul></li><li><input type=checkbox id=section-b14578cd05988fcc949754d5145f4ace class=toggle>
+<label for=section-b14578cd05988fcc949754d5145f4ace class=flex><a role=button>OS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/os/ubuntu-desktop-20/>Ubuntu Desktop 20 LTS note</a></li><li><a href=/os/amazon-linux-2/>Amazon Linux 2</a></li><li><a href=/os/vpn-strongswam/>VPN StrongSwam setup</a></li><li><a href=/os/vpn-vyos/>VPN VyOS setup</a></li><li><a href=/os/dual-boot-win10-ubuntu18/>Dual Boot Windows 10 & Ubuntu 18</a></li><li><a href=/os/ubuntu-desktop-18/>Ubuntu Desktop 18 LTS note</a></li><li><a href=/os/raspberrypi-notes/>Raspberry Pi setup</a></li><li><a href=/os/lubuntu16-desktop/>Lubuntu 16 desktop</a></li><li><a href=/os/grub-trouble-shooting/>Grub Trouble Shooting</a></li><li><a href=/os/ubuntu-server-16/>Ubuntu 16 server note</a></li><li><a href=/os/centos-server-7/>CentOS 7 Server</a></li><li><a href=/os/ubuntu-server-14/>Ubuntu 14 -- server setup</a></li><li><a href=/os/ubuntu-desktop-14/>Ubuntu 14 -- desktop setup & dual boot</a></li><li><a href=/os/ubuntu-desktop-14-extra-tools/>Ubuntu 14 -- desktop, extra tools</a></li><li><a href=/os/mac-intel64/>Macbook Notes - Intel X64</a></li><li><a href=/os/centos-fedora-desktop/>CentOS 6/7 Multi-Boot Setup</a></li><li><a href=/os/neovim/>NeoVim</a></li><li><a href=/os/powershell-7/>PowerShell 7</a></li><li><a href=/os/windows-terminal/>Windows Terminal</a></li></ul></li><li><input type=checkbox id=section-82c2c387ed15058675899dd9566cf1bb class=toggle>
+<label for=section-82c2c387ed15058675899dd9566cf1bb class=flex><a role=button>Blogs</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/blogs/k8s-on-vm/>Try Minikube</a></li><li><a href=/blogs/vue-ng-react/>Angular vs React vs Vue</a></li><li><a href=/blogs/create-a-blog-on-github/>Create a blog site on GitHub Pages</a></li><li><a href=/blogs/build-mobile-app/>Build mobile app with web tech</a></li><li><a href=/blogs/azure-notes/>Azure Practices</a></li><li><a href=/blogs/javascript-oop/>JavaScript and OOP</a></li></ul></li><li><input type=checkbox id=section-0df830de8939a8a3d2d8d272dd132aab class=toggle>
+<label for=section-0df830de8939a8a3d2d8d272dd132aab class=flex><a role=button>Frameworks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/frameworks/cntk-notes-1/>CNTK Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-1/>Tensorflow Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-2/>Tensorflow Note - 2</a></li><li><a href=/frameworks/php-web/>PHP Web Framework</a></li><li><a href=/frameworks/python-django/>Python Web Framework</a></li></ul></li></ul></nav><script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script></div></aside><div class=book-page><header class="book-header hidden"><div class="flex align-center justify-between"><label for=menu-control><img src=/icons/menu.svg class=book-icon alt=Menu></label><h3>Project, Vector, String & Hashmap</h3><label for=toc-control><img src=/icons/toc.svg class=book-icon alt="Table of Contents"></label></div><aside class=hidden><nav id=TableOfContents><ul><li><ul><li><ul><li><a href=#project-management>Project management</a></li><li><a href=#vector>Vector</a></li><li><a href=#string>String</a></li><li><a href=#hashmap>Hashmap</a></li><li><a href=#hashing-functions>Hashing Functions</a></li></ul></li></ul></li></ul></nav></aside></header><article class="markdown book-article"><h3 id=project-management>Project management<a class=anchor href=#project-management>#</a></h3><ul><li><p>Rust has a number of features that allow you to manage your code’s organization, including which details are exposed, which details are private, and what names are in each scope in your programs.</p><ul><li>Packages: A Cargo feature that lets you build, test, and share crates</li><li>Crates: A tree of modules that produces a library or executable</li><li>Modules and use: Let you control the organization, scope, and privacy of paths</li><li>Paths: A way of naming an item, such as a struct, function, or module</li></ul></li></ul><h4 id=package--crate>Package & Crate<a class=anchor href=#package--crate>#</a></h4><ul><li><p>A package is one or more crates that provide a set of functionality. A package contains a Cargo.toml file that describes how to build those crates.</p></li><li><p>A crate will group related functionality together in a scope so the functionality is easy to share between multiple projects.</p></li></ul><h4 id=module>Module<a class=anchor href=#module>#</a></h4><ul><li>Modules let us organize code within a crate into groups for readability and easy reuse. Modules also control the privacy of items, which is whether an item can be used by outside code (public) or is an internal implementation detail and not available for outside use (private).</li></ul><h4 id=path>Path<a class=anchor href=#path>#</a></h4><ul><li><p>A path can take two forms:</p><ul><li>An absolute path starts from a crate root by using a crate name or a literal crate.</li><li>A relative path starts from the current module and uses self, super, or an identifier in the current module.</li></ul></li></ul><h3 id=vector>Vector<a class=anchor href=#vector>#</a></h3><ul><li><p>Vectors allow you to store more than one value in a single data structure that puts all the values next to each other in memory.</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>v<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>vec!</span><span style=color:#1f2328>[</span><span style=color:#0550ae>1</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>2</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>3</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>4</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>5</span><span style=color:#1f2328>];</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>third: <span style=color:#cf222e>&amp;</span><span style=color:#cf222e>i32</span> <span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#0550ae>&amp;</span>v<span style=color:#1f2328>[</span><span style=color:#0550ae>2</span><span style=color:#1f2328>];</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;The third element is </span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>third<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>match</span><span style=color:#fff> </span>v<span style=color:#1f2328>.</span>get<span style=color:#1f2328>(</span><span style=color:#0550ae>2</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>Some</span><span style=color:#1f2328>(</span>third<span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#0550ae>=&gt;</span><span style=color:#fff> </span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;The third element is </span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>third<span style=color:#1f2328>),</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>None</span><span style=color:#fff> </span><span style=color:#0550ae>=&gt;</span><span style=color:#fff> </span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;There is no third element.&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div></li></ul><h4 id=iterating-over-the-values>Iterating over the Values<a class=anchor href=#iterating-over-the-values>#</a></h4><ul><li><p>Immutable</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>v<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>vec!</span><span style=color:#1f2328>[</span><span style=color:#0550ae>100</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>32</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>57</span><span style=color:#1f2328>];</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>for</span><span style=color:#fff> </span>i<span style=color:#fff> </span><span style=color:#cf222e>in</span><span style=color:#fff> </span><span style=color:#0550ae>&amp;</span>v<span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;</span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>i<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div></li><li><p>Mutable</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>v<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>vec!</span><span style=color:#1f2328>[</span><span style=color:#0550ae>100</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>32</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>57</span><span style=color:#1f2328>];</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>for</span><span style=color:#fff> </span>i<span style=color:#fff> </span><span style=color:#cf222e>in</span><span style=color:#fff> </span><span style=color:#0550ae>&amp;</span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>v<span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#0550ae>*</span>i<span style=color:#fff> </span><span style=color:#0550ae>+=</span><span style=color:#fff> </span><span style=color:#0550ae>50</span><span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div></li></ul><h3 id=string>String<a class=anchor href=#string>#</a></h3><ul><li><p>Rust has only one string type in the core language, which is the string slice str that is usually seen in its borrowed form &amp;str.</p></li><li><p>The String type, which is provided by Rust’s standard library rather than coded into the core language, is a growable, mutable, owned, UTF-8 encoded string type. When Rustaceans refer to “strings” in Rust, they usually mean the String and the string slice &amp;str types, not just one of those types.</p></li><li><p>Rust’s standard library also includes a number of other string types, such as OsString, OsStr, CString, and CStr. Library crates can provide even more options for storing string data.</p></li></ul><h4 id=new-string>New string<a class=anchor href=#new-string>#</a></h4><ul><li>use new function</li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>s<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>String</span>::new<span style=color:#1f2328>();</span></span></span></code></pre></div><h4 id=updating-a-string>Updating a String<a class=anchor href=#updating-a-string>#</a></h4><ul><li><p>A String can grow in size and its contents by using the push_str method to append a string slice.</p></li><li><p>The push method takes a single character as a parameter and adds it to the String.</p></li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>s1<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;foo&#34;</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>s2<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;bar&#34;</span><span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>s1<span style=color:#1f2328>.</span>push_str<span style=color:#1f2328>(</span>s2<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;s1 is </span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>s1<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;s2 is </span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>s2<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>   
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>s3<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;lo&#34;</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>s3<span style=color:#1f2328>.</span>push<span style=color:#1f2328>(</span><span style=color:#0a3069>&#39;l&#39;</span><span style=color:#1f2328>);</span><span style=color:#fff> 
+</span></span></span><span style=display:flex><span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;s3 is </span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>s3<span style=color:#1f2328>);</span></span></span></code></pre></div><ul><li>Concatenation with the + Operator or the format! Macro</li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>s1<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Hello, &#34;</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>s2<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;world!&#34;</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>s3<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>s1<span style=color:#fff> </span><span style=color:#0550ae>+</span><span style=color:#fff> </span><span style=color:#0550ae>&amp;</span>s2<span style=color:#1f2328>;</span><span style=color:#fff> </span><span style=color:#57606a>// note s1 has been moved here and can no longer be used
+</span></span></span></code></pre></div><ul><li>Iterates char of string</li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>for</span><span style=color:#fff> </span>c<span style=color:#fff> </span><span style=color:#cf222e>in</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;नमस्ते&#34;</span><span style=color:#1f2328>.</span>chars<span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;</span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>c<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>for</span><span style=color:#fff> </span>b<span style=color:#fff> </span><span style=color:#cf222e>in</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;नमस्ते&#34;</span><span style=color:#1f2328>.</span>bytes<span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;</span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>b<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div><h4 id=strings-are-not-so-simple>Strings Are Not So Simple<a class=anchor href=#strings-are-not-so-simple>#</a></h4><ul><li>To summarize, strings are complicated. Different programming languages make different choices about how to present this complexity to the programmer. Rust has chosen to make the correct handling of String data the default behavior for all Rust programs, which means programmers have to put more thought into handling UTF-8 data upfront.</li></ul><h3 id=hashmap>Hashmap<a class=anchor href=#hashmap>#</a></h3><ul><li><p>The type HashMap&lt;K, V> stores a mapping of keys of type K to values of type V. It does this via a hashing function, which determines how it places these keys and values into memory.</p></li><li><p>Hash maps are useful when you want to look up data not by using an index, as you can with vectors, but by using a key that can be of any type.</p></li></ul><h4 id=new-hashmap>New hashmap<a class=anchor href=#new-hashmap>#</a></h4><ul><li>create an empty hash map with new and add elements with insert.</li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>use</span><span style=color:#fff> </span>std::collections::HashMap<span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>scores<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>HashMap::new<span style=color:#1f2328>();</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>scores<span style=color:#1f2328>.</span>insert<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Blue&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff> </span><span style=color:#0550ae>10</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>scores<span style=color:#1f2328>.</span>insert<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Yellow&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff> </span><span style=color:#0550ae>50</span><span style=color:#1f2328>);</span></span></span></code></pre></div><ul><li>Another way of constructing a hash map is by using the collect method on a vector of tuples, where each tuple consists of a key and its value. The collect method gathers data into a number of collection types, including HashMap.</li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>use</span><span style=color:#fff> </span>std::collections::HashMap<span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>teams<span style=color:#fff>  </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>vec!</span><span style=color:#1f2328>[</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Blue&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff> </span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Yellow&#34;</span><span style=color:#1f2328>)];</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>initial_scores<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>vec!</span><span style=color:#1f2328>[</span><span style=color:#0550ae>10</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0550ae>50</span><span style=color:#1f2328>];</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>scores: <span style=color:#1f2328>HashMap</span><span style=color:#0550ae>&lt;</span>_<span style=color:#1f2328>,</span><span style=color:#fff> </span>_<span style=color:#0550ae>&gt;</span><span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>teams<span style=color:#1f2328>.</span>iter<span style=color:#1f2328>().</span>zip<span style=color:#1f2328>(</span>initial_scores<span style=color:#1f2328>.</span>iter<span style=color:#1f2328>()).</span>collect<span style=color:#1f2328>();</span></span></span></code></pre></div><h4 id=hash-maps-and-ownership>Hash Maps and Ownership<a class=anchor href=#hash-maps-and-ownership>#</a></h4><ul><li>For types that implement the Copy trait, like i32, the values are copied into the hash map. For owned values like String, the values will be moved and the hash map will be the owner of those values.</li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>use</span><span style=color:#fff> </span>std::collections::HashMap<span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>field_name<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Favorite color&#34;</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>field_value<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Blue&#34;</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>map<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>HashMap::new<span style=color:#1f2328>();</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>map<span style=color:#1f2328>.</span>insert<span style=color:#1f2328>(</span>field_name<span style=color:#1f2328>,</span><span style=color:#fff> </span>field_value<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;field_name: </span><span style=color:#0a3069>{}</span><span style=color:#0a3069> field_value: </span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>field_name<span style=color:#1f2328>,</span><span style=color:#fff> </span>field_value<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// error[E0382]: borrow of moved value: `field_name`
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// error[E0382]: borrow of moved value: `field_value`
+</span></span></span></code></pre></div><h4 id=accessing-values-in-a-hash-map>Accessing Values in a Hash Map<a class=anchor href=#accessing-values-in-a-hash-map>#</a></h4><ul><li>get a value out of the hash map by providing its key to the get method</li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>use</span><span style=color:#fff> </span>std::collections::HashMap<span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>scores<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>HashMap::new<span style=color:#1f2328>();</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>scores<span style=color:#1f2328>.</span>insert<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Blue&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff> </span><span style=color:#0550ae>10</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>scores<span style=color:#1f2328>.</span>insert<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Yellow&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff> </span><span style=color:#0550ae>50</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>for</span><span style=color:#fff> </span><span style=color:#1f2328>(</span>key<span style=color:#1f2328>,</span><span style=color:#fff> </span>value<span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#cf222e>in</span><span style=color:#fff> </span><span style=color:#0550ae>&amp;</span>scores<span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;</span><span style=color:#0a3069>{}</span><span style=color:#0a3069>: </span><span style=color:#0a3069>{}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>key<span style=color:#1f2328>,</span><span style=color:#fff> </span>value<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div><h4 id=updating-a-hash-map>Updating a Hash Map<a class=anchor href=#updating-a-hash-map>#</a></h4><p><strong>Overwrites value</strong></p><p>If we insert a key and a value into a hash map and then insert that same key with a different value, the value associated with that key will be replaced.</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>use</span><span style=color:#fff> </span>std::collections::HashMap<span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>scores<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>HashMap::new<span style=color:#1f2328>();</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>scores<span style=color:#1f2328>.</span>insert<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Blue&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff> </span><span style=color:#0550ae>10</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span>scores<span style=color:#1f2328>.</span>insert<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Blue&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff> </span><span style=color:#0550ae>25</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;</span><span style=color:#0a3069>{:?}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>scores<span style=color:#1f2328>);</span></span></span></code></pre></div><p><strong>Only Inserting a Value If the Key Has No Value</strong></p><ul><li>It’s common to check whether a particular key has a value and, if it doesn’t, insert a value for it. Hash maps have a special API for this called entry that takes the key you want to check as a parameter. The return value of the entry method is an enum called Entry that represents a value that might or might not exist.</li></ul><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#57606a>#![allow(unused_variables)]</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>fn</span> <span style=color:#6639ba>main</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>use</span><span style=color:#fff> </span>std::collections::HashMap<span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>scores<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>HashMap::new<span style=color:#1f2328>();</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span>scores<span style=color:#1f2328>.</span>insert<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Blue&#34;</span><span style=color:#1f2328>),</span><span style=color:#fff> </span><span style=color:#0550ae>10</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span>scores<span style=color:#1f2328>.</span>entry<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Yellow&#34;</span><span style=color:#1f2328>)).</span>or_insert<span style=color:#1f2328>(</span><span style=color:#0550ae>50</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span>scores<span style=color:#1f2328>.</span>entry<span style=color:#1f2328>(</span><span style=color:#6639ba>String</span>::from<span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Blue&#34;</span><span style=color:#1f2328>)).</span>or_insert<span style=color:#1f2328>(</span><span style=color:#0550ae>50</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;</span><span style=color:#0a3069>{:?}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>scores<span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>// {&#34;Blue&#34;: 10, &#34;Yellow&#34;: 50}
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div><p><strong>Updating a Value Based on the Old Value</strong></p><p>Another common use case for hash maps is to look up a key’s value and then update it based on the old value.</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-rs data-lang=rs><span style=display:flex><span><span style=color:#cf222e>use</span><span style=color:#fff> </span>std::collections::HashMap<span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span>text<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;hello world wonderful world&#34;</span><span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span><span style=color:#fff> </span><span style=color:#cf222e>mut</span><span style=color:#fff> </span>map<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>HashMap::new<span style=color:#1f2328>();</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>for</span><span style=color:#fff> </span>word<span style=color:#fff> </span><span style=color:#cf222e>in</span><span style=color:#fff> </span>text<span style=color:#1f2328>.</span>split_whitespace<span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>let</span><span style=color:#fff> </span>count<span style=color:#fff> </span><span style=color:#0550ae>=</span><span style=color:#fff> </span>map<span style=color:#1f2328>.</span>entry<span style=color:#1f2328>(</span>word<span style=color:#1f2328>).</span>or_insert<span style=color:#1f2328>(</span><span style=color:#0550ae>0</span><span style=color:#1f2328>);</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#0550ae>*</span>count<span style=color:#fff> </span><span style=color:#0550ae>+=</span><span style=color:#fff> </span><span style=color:#0550ae>1</span><span style=color:#1f2328>;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#6639ba>println!</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;</span><span style=color:#0a3069>{:?}</span><span style=color:#0a3069>&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span>map<span style=color:#1f2328>);</span></span></span></code></pre></div><h3 id=hashing-functions>Hashing Functions<a class=anchor href=#hashing-functions>#</a></h3><ul><li><p>By default, HashMap uses a “cryptographically strong”1 hashing function that can provide resistance to Denial of Service (DoS) attacks. This is not the fastest hashing algorithm available, but the trade-off for better security that comes with the drop in performance is worth it.</p></li><li><p>A hasher is a type that implements the BuildHasher trait.</p></li></ul></article><footer class=book-footer><div class="flex flex-wrap justify-between"><div></div><div></div></div><div class="flex flex-wrap justify-between"><span><a href=/coding/rustlang/rust-note-1/ class="flex align-center"><img src=/icons/backward.svg class=book-icon alt=Backward>
+<span>Data Types & Ownership</span>
+</a></span><span><a href=/coding/rustlang/rust-note-3/ class="flex align-center"><span>Error handling</span>
+<img src=/icons/forward.svg class=book-icon alt=Forward></a></span></div><div class=book-comments></div><script>(function(){document.querySelectorAll("pre:has(code)").forEach(e=>{e.addEventListener("click",e.focus),e.addEventListener("copy",function(t){if(t.preventDefault(),navigator.clipboard){const t=window.getSelection().toString()||e.textContent;navigator.clipboard.writeText(t)}})})})()</script></footer><label for=menu-control class="hidden book-menu-overlay"></label></div><aside class=book-toc><div class=book-toc-content><nav id=TableOfContents><ul><li><ul><li><ul><li><a href=#project-management>Project management</a></li><li><a href=#vector>Vector</a></li><li><a href=#string>String</a></li><li><a href=#hashmap>Hashmap</a></li><li><a href=#hashing-functions>Hashing Functions</a></li></ul></li></ul></li></ul></nav></div></aside></main></body></html>

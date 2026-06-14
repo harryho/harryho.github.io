@@ -1,1881 +1,345 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Hello World</title>
-    
-      <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="revised" content="2022-11-17T04:20:02 AEDT">
-<title>F# Collections 1 :: Hello World</title>
-<link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon" />
-<link href="/css/font-awesome.min.css" rel="stylesheet">
-<link href="/css/nucleus.css" rel="stylesheet">
-<link href="/theme-flex/style.css" rel="stylesheet">
-
-<link rel="stylesheet" href="/css/bootstrap.min.css">
-<script src="/js/jquery-2.x.min.js"></script>
-<script type="text/javascript">
-      var baseurl = "\/";
-</script>
-<meta name="description" content="F# Array &amp; Slicing">
-
-
-
-    
-  </head>
-  <body data-url="/coding/f-sharp/fsharp-note-5/">
-    
-      <header>
-  <div class="logo">
-    
-	
-  
-    <a class="baselink" href="/">Hello World</a>
-  
-
-
-  </div>
-  <div class="burger"><a href="javascript:void(0);" style="font-size:15px;">&#9776;</a></div>
-  <nav class="shortcuts">
-    <div>
-      <div class="searchbox">
-        <input data-search-input id="search-by" type="text" placeholder="Search...">
-      </div>
-      <script type="text/javascript" src="/js/lunr.min.js"></script>
-      <script type="text/javascript" src="/js/auto-complete.js"></script>
-      <link href="/css/auto-complete.css" rel="stylesheet">
-      <script type="text/javascript">
-        
-            var baseurl = "\/";
-        
-      </script>
-      <script type="text/javascript" src="/js/search.js"></script>
-    </div>
-  </nav>
-</header>
-<article>
-  <aside>
-    <ul class="menu">
-          <li data-nav-id="/" class="dd-item">
-          <a href="/">
-            <i class="fa fa-fw fa-home"></i>
-          </a>
-          </li>
-    <li data-nav-id="/projects/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/projects/">Projects</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/projects/angular-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular-crm/">
-            Angular 9 CRM Starter Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/docker-toolkits/" class="dd-item">
-        <div>
-          <a href="/projects/docker-toolkits/">
-             Docker Kits
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/python-flat-api/" class="dd-item">
-        <div>
-          <a href="/projects/python-flat-api/">
-            FlatApi - Restful API for python dev
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angular4-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular4-crm/">
-            Angular 4 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/laravel-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/laravel-mvc-starter/">
-            Laravel MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/react-crm/" class="dd-item">
-        <div>
-          <a href="/projects/react-crm/">
-            React Redux CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-admin/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-admin/">
-            Vue 2 Admin Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-crm/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-crm/">
-            Vue 2 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angularjs-webpack-es6-starter/" class="dd-item">
-        <div>
-          <a href="/projects/angularjs-webpack-es6-starter/">
-            Angularjs Webpack ES6 Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/zf2-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/zf2-mvc-starter/">
-            Zend Framework 2 MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/kube-cluster/" class="dd-item">
-        <div>
-          <a href="/projects/kube-cluster/">
-            Kubernetes Cluster in 5min
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/">Coding</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/coding/c/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/c/">C </a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/c/lcthw-lectures.1/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.1/">
-            C Lecture - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.2/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.2/">
-            C Lecture - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.3/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.3/">
-            C Lecture - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.4/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.4/">
-            C Lecture - 4
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/c-sharp/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/c-sharp/">C#</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/c-sharp/csharp-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-1/">
-            C# Console App
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-4/">
-             Generic Predicate &amp; Expression
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-2/">
-            Scheduled task with window service
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-3/">
-            Thread &amp; Task
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/db-sql/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/db-sql/">DB &amp; SQL</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/db-sql/mysql-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-2/">
-            MySql: DDL &amp; DML
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-1/">
-            MySql: Getting Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-5/">
-            MySql: JSON
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-3/">
-            MySql: SP &amp; Func
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-4/">
-            MySql: Schema &amp; Metadata
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/pgsql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/pgsql-note-1/">
-            PostgresQL Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mssql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mssql-note-1/">
-            Sql Server Note - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/f-sharp/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/f-sharp/">F#</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-1/">
-            F# Overview
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-3/">
-            F# Functions
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-4/">
-            F# C.U.R.S.
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-5/" class="dd-item active">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-5/">
-            F# Collections 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-6/">
-            F# Collections 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-7/">
-            F# Collections 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-8/">
-            F# Pattern Matching
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-9/">
-            F# Active Patterns
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-10/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-10/">
-            F# Computations 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-11/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-11/">
-            F# Computations 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-12/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-12/">
-            F# Async
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-13/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-13/">
-            F# Task
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-14/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-14/">
-            F# Lazy
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-2/">
-            F# Namespace, Module &amp; Import
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/golang/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/golang/">Golang</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/golang/go-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-1/">
-            Getting started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-2/">
-            Map, Function &amp; Closure
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-3/">
-            Struct &amp; Interface
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-4/">
-            IO, Json &amp; XML
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-5/">
-            Error handling
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-6/">
-            Goroutine &amp; Channel - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-7/">
-            Goroutine &amp; Channel - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-8/">
-            Packaging
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-9/">
-            Pitfalls
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-10/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-10/">
-            Template
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-20/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-20/">
-            Good practice - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-21/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-21/">
-            Good practice - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-22/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-22/">
-            Good practice - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-99/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-99/">
-            Golang snippets
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/js-ts/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/js-ts/">JS &amp; TS </a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/js-ts/js-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-1/">
-            JS &amp; ES Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-2/">
-            JS &amp; ES Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-3/">
-            JS &amp; ES Note - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-99/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-99/">
-            JS &amp; ES snippet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/ts-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/ts-note-1/">
-            TS: Basic Types
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/java/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/java/">Java</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/java/java-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-1/">
-            Java Note - 1: Enum
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-2/">
-            Java Note - 2: Concurrency
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-3/">
-            Java Note - 3: Path and Files
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-4/">
-            Java Note - 4: Date Time 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-5/">
-            Java Note - 5: Lambda 
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/python/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/python/">Python</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/python/python-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-1/">
-            Package &amp; Module
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-2/">
-            Closure &amp; Decorator
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-3/">
-            String &amp; Representation
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-4/">
-            Iteration
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-5/">
-            Inheritance &amp; Polymorphism
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-6/">
-            Collection
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-7/">
-            Exception &amp; Assertion
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-8/">
-            Context
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-9/">
-            ABC
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/rustlang/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/rustlang/">Rustlang</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/rustlang/rust-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-1/">
-            Data Types &amp; Ownership
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-2/">
-            Project, Vector, String &amp; Hashmap
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-3/">
-            Error handling
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-4/">
-            Generic Type &amp; Trait 
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/shell/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/shell/">Shell</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/shell/bash-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-1/">
-            Adv Bash - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/bash-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-2/">
-            Adv Bash - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/bash-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-3/">
-            Adv Bash - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/cron-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/cron-note-1/">
-            Cron Job Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/cron-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/shell/cron-note-2/">
-            Cron Job Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/ps-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/ps-note-1/">
-            Powershell Note - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/">Cloud</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/cloud/azure/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/azure/">Azure</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/azure/az-01-caf-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-01/">
-            Azure: CAF - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-02/">
-            Azure: CAF - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-03/">
-            Azure: CAF - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-01/">
-            Azure: RBAC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-02/">
-            Azure: RBAC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-03/">
-            Azure: RBAC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-03-app-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-03-app-01/">
-            Azure: App - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-04-cli-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-04-cli-01/">
-            Azure: CLI - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/aws/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/aws/">AWS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/aws/aws-01-iam/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-01-iam/">
-            AWS: IAM
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-1/">
-            AWS : CLI - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-2/">
-            AWS : CLI - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-3/">
-            AWS : CLI - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-1/">
-            AWS: VPC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-2/">
-            AWS: VPC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-3/">
-            AWS: VPC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-4/">
-            AWS: VPC - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-5/">
-            AWS: VPC - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-1/">
-            AWS: S3 - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-2/">
-            AWS: S3 - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-3/">
-            AWS: S3 - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-1/">
-            AWS: SQS,SNS,SES - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-2/">
-            AWS: SQS,SNS,SES - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-1/">
-            AWS: EKS - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-2/">
-            AWS: EKS - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-3/">
-            AWS: EKS - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-4/">
-            AWS: EKS - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-5/">
-            AWS: EKS - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-21-rds-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-21-rds-1/">
-            AWS: RDS - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/digito/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/digito/">Digital Ocean</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/digito/digito-note-1/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-1/">
-            DigitialOcean: Droplet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-2/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-2/">
-            DigitialOcean: Get Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-3/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-3/">
-            DigitialOcean: First Web Host
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-4/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-4/">
-            DigitialOcean: Lets Encrypt
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/hacks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/hacks/">Hacks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/hacks/windows-command-1/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-1/">
-            Windows cmd &amp; hotkey - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-2/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-2/">
-            Windows cmd &amp; hotkey - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-3/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-3/">
-            Windows cmd &amp; hotkey - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/sftp-pgp/" class="dd-item">
-        <div>
-          <a href="/hacks/sftp-pgp/">
-            SFTP &amp; GPG 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/git-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/git-notes/">
-            Git Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/cass-note/" class="dd-item">
-        <div>
-          <a href="/hacks/cass-note/">
-            Cassandra Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/php-debug/" class="dd-item">
-        <div>
-          <a href="/hacks/php-debug/">
-            Debug PHP with Free IDE
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/docker-note/" class="dd-item">
-        <div>
-          <a href="/hacks/docker-note/">
-            Docker Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/qemu-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/qemu-notes/">
-            Qemu &amp; Virtual Machine
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/vbox-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/vbox-notes/">
-            VirtualBox Notes
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/management/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/management/">Management</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/management/cmmi/" class="dd-item">
-        <div>
-          <a href="/management/cmmi/">
-            CMMI
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cmmi_v2/" class="dd-item">
-        <div>
-          <a href="/management/cmmi_v2/">
-            CMMI 2.0
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cobit_5/" class="dd-item">
-        <div>
-          <a href="/management/cobit_5/">
-            COBIT 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/scrum_vs_kanban/" class="dd-item">
-        <div>
-          <a href="/management/scrum_vs_kanban/">
-            Scrum VS Kanban
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/os/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/os/">OS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/os/ubuntu-desktop-20/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-20/">
-            Ubuntu Desktop 20 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/amazon-linux-2/" class="dd-item">
-        <div>
-          <a href="/os/amazon-linux-2/">
-            Amazon Linux 2 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-strongswam/" class="dd-item">
-        <div>
-          <a href="/os/vpn-strongswam/">
-            VPN StrongSwam setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-vyos/" class="dd-item">
-        <div>
-          <a href="/os/vpn-vyos/">
-            VPN VyOS setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/dual-boot-win10-ubuntu18/" class="dd-item">
-        <div>
-          <a href="/os/dual-boot-win10-ubuntu18/">
-            Dual Boot Windows 10 &amp; Ubuntu 18
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-18/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-18/">
-            Ubuntu Desktop 18 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/raspberrypi-notes/" class="dd-item">
-        <div>
-          <a href="/os/raspberrypi-notes/">
-            Raspberry Pi setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/lubuntu16-desktop/" class="dd-item">
-        <div>
-          <a href="/os/lubuntu16-desktop/">
-            Lubuntu 16 desktop
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/grub-trouble-shooting/" class="dd-item">
-        <div>
-          <a href="/os/grub-trouble-shooting/">
-            Grub Trouble Shooting
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-16/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-16/">
-            Ubuntu 16 server note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-server-7/" class="dd-item">
-        <div>
-          <a href="/os/centos-server-7/">
-            CentOS 7 Server
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-14/">
-            Ubuntu 14 -- server setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14/">
-            Ubuntu 14 -- desktop setup &amp; dual boot 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14-extra-tools/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14-extra-tools/">
-            Ubuntu 14 -- desktop, extra tools
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/mac-intel64/" class="dd-item">
-        <div>
-          <a href="/os/mac-intel64/">
-            Macbook Notes - Intel X64
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-fedora-desktop/" class="dd-item">
-        <div>
-          <a href="/os/centos-fedora-desktop/">
-            CentOS 6/7 Multi-Boot Setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/neovim/" class="dd-item">
-        <div>
-          <a href="/os/neovim/">
-            NeoVim
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/powershell-7/" class="dd-item">
-        <div>
-          <a href="/os/powershell-7/">
-            PowerShell 7
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/windows-terminal/" class="dd-item">
-        <div>
-          <a href="/os/windows-terminal/">
-            Windows Terminal
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/blogs/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/blogs/">Blogs</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/blogs/k8s-on-vm/" class="dd-item">
-        <div>
-          <a href="/blogs/k8s-on-vm/">
-            Try Minikube
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/vue-ng-react/" class="dd-item">
-        <div>
-          <a href="/blogs/vue-ng-react/">
-            Angular vs React vs Vue
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/create-a-blog-on-github/" class="dd-item">
-        <div>
-          <a href="/blogs/create-a-blog-on-github/">
-            Create a blog site on GitHub Pages
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/build-mobile-app/" class="dd-item">
-        <div>
-          <a href="/blogs/build-mobile-app/">
-            Build mobile app with web tech
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/azure-notes/" class="dd-item">
-        <div>
-          <a href="/blogs/azure-notes/">
-            Azure Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/javascript-oop/" class="dd-item">
-        <div>
-          <a href="/blogs/javascript-oop/">
-            JavaScript and OOP
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/frameworks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/frameworks/">Frameworks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/frameworks/cntk-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/cntk-notes-1/">
-            CNTK Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-1/">
-            Tensorflow Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-2/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-2/">
-            Tensorflow Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/php-web/" class="dd-item">
-        <div>
-          <a href="/frameworks/php-web/">
-            PHP Web Framework
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/python-django/" class="dd-item">
-        <div>
-          <a href="/frameworks/python-django/">
-            Python Web Framework
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-
-
-
-
-    </ul>
-    <section>
-    </section>
-  </aside>
-  <section class="page">
-    
-    <div class="nav-select">
-      <center>Navigation : 
-        <select onchange="javascript:location.href = this.value;">
-          
-    <option value="/projects/" >
-   Projects</option>
-    <option value="/coding/" >
-   Coding</option> 
-    <option value="/coding/c/" >
-  - 
-   C </option>
-    <option value="/coding/c-sharp/" >
-  - 
-   C#</option>
-    <option value="/coding/db-sql/" >
-  - 
-   DB &amp; SQL</option>
-    <option value="/coding/f-sharp/" >
-  - 
-   F#</option> 
-      <option value="/coding/f-sharp/fsharp-note-1/" >-- F# Overview</option>
-      <option value="/coding/f-sharp/fsharp-note-3/" >-- F# Functions</option>
-      <option value="/coding/f-sharp/fsharp-note-4/" >-- F# C.U.R.S.</option>
-      <option value="/coding/f-sharp/fsharp-note-5/"  selected>-- F# Collections 1</option>
-      <option value="/coding/f-sharp/fsharp-note-6/" >-- F# Collections 2</option>
-      <option value="/coding/f-sharp/fsharp-note-7/" >-- F# Collections 3</option>
-      <option value="/coding/f-sharp/fsharp-note-8/" >-- F# Pattern Matching</option>
-      <option value="/coding/f-sharp/fsharp-note-9/" >-- F# Active Patterns</option>
-      <option value="/coding/f-sharp/fsharp-note-10/" >-- F# Computations 1</option>
-      <option value="/coding/f-sharp/fsharp-note-11/" >-- F# Computations 2</option>
-      <option value="/coding/f-sharp/fsharp-note-12/" >-- F# Async</option>
-      <option value="/coding/f-sharp/fsharp-note-13/" >-- F# Task</option>
-      <option value="/coding/f-sharp/fsharp-note-14/" >-- F# Lazy</option>
-      <option value="/coding/f-sharp/fsharp-note-2/" >-- F# Namespace, Module &amp; Import</option>
-  
-    <option value="/coding/golang/" >
-  - 
-   Golang</option>
-    <option value="/coding/js-ts/" >
-  - 
-   JS &amp; TS </option>
-    <option value="/coding/java/" >
-  - 
-   Java</option>
-    <option value="/coding/python/" >
-  - 
-   Python</option>
-    <option value="/coding/rustlang/" >
-  - 
-   Rustlang</option>
-    <option value="/coding/shell/" >
-  - 
-   Shell</option>
-  
-    <option value="/cloud/" >
-   Cloud</option>
-    <option value="/hacks/" >
-   Hacks</option>
-    <option value="/management/" >
-   Management</option>
-    <option value="/os/" >
-   OS</option>
-    <option value="/blogs/" >
-   Blogs</option>
-    <option value="/frameworks/" >
-   Frameworks</option>
-
-
-
-        </select>
-      </center>
-    </div>
-
-
-    
-
-
-    
-    
-    
-<div class="main-page">
-    <div class="flex-item main-content">
-            <h1>F# Collections 1</h1>
-        
-
-<h2 id="array">Array</h2>
-
-<p>Arrays are fixed-size, zero-based, mutable collections of consecutive data elements that are all of the same type.</p>
-
-<h3 id="create-array">Create array</h3>
-
-<pre><code class="language-fsharp">// 
-let array1 = [| 1; 2; 3 |]
-
-// Put each element on a separate line, in which case the semicolon separator is optional.
-let array1 =
-    [|
-        1
-        2
-        3
-     |]
-
-// The type of the array elements is inferred from the literals used and must be consistent. 
-//  The following code causes an error because 1.0 is a float and 2 and 3 are integers.
-// Causes an error.
-// let array2 = [| 1.0; 2; 3 |]
-
-
-// Use sequence expressions to create arrays.
-let array3 = [| for i in 1 .. 10 -&gt; i * i |]
-
-// use Array.zeroCreate
-let arrayOfTenZeroes : int array = Array.zeroCreate 10
-
-// use Array.empty
-let myEmptyArray = Array.empty
-printfn &quot;Length of empty array: %d&quot; myEmptyArray.Length
-// Length of empty array: 0
-
-// use Array.create
-printfn &quot;Array of floats set to 5.0: %A&quot; (Array.create 10 5.0)
-//  Area of floats set to 5.0: [|5.0; 5.0; 5.0; 5.0; 5.0; 5.0; 5.0; 5.0; 5.0; 5.0|]
-
-// Array.init
-printfn &quot;Array of squares: %A&quot; (Array.init 10 (fun index -&gt; index * index))
-// Array of squares: [|0; 1; 4; 9; 16; 25; 36; 49; 64; 81|]
-</code></pre>
-
-<h3 id="copy">Copy</h3>
-
-<pre><code class="language-fsharp">open System.Text
-
-let firstArray : StringBuilder array = Array.init 3 (fun index -&gt; new StringBuilder(&quot;&quot;))
-let secondArray = Array.copy firstArray
-// Reset an element of the first array to a new value.
-firstArray[0] &lt;- new StringBuilder(&quot;Test1&quot;)
-// Change an element of the first array.
-firstArray[1].Insert(0, &quot;Test2&quot;) |&gt; ignore
-printfn &quot;%A&quot; firstArray
-printfn &quot;%A&quot; secondArray
-// output
-// [|Test1; Test2; |]
-// [|; Test2; |]
-</code></pre>
-
-<h3 id="access">Access</h3>
-
-<pre><code class="language-fsharp">// Accesses elements from 0 to 2.
-array1[0..2]
-
-// Accesses elements from the beginning of the array to 2.
-array1[..2]
-
-// Accesses elements from 2 to the end of the array.
-array1[2..]
-</code></pre>
-
-<h3 id="functions">Functions</h3>
-
-<pre><code class="language-fsharp">// Array.sub 
-let a1 = [| 0 .. 99 |]
-let a2 = Array.sub a1 5 10
-printfn &quot;%A&quot; a2
-// output
-// [|5; 6; 7; 8; 9; 10; 11; 12; 13; 14|]
-
-
-// Array.append creates a new array by combining two existing arrays.
-printfn &quot;%A&quot; (Array.append [| 1; 2; 3|] [| 4; 5; 6|])
-// output
-// [|1; 2; 3; 4; 5; 6|]
-
-
-
-
-// Array.choose selects elements of an array to include in a new array. 
-printfn &quot;%A&quot; (Array.choose (fun elem -&gt; if elem % 2 = 0 then
-                                            Some(float (elem*elem - 1))
-                                        else
-                                            None) [| 1 .. 10 |])
-// output
-// [|3.0; 15.0; 35.0; 63.0; 99.0|]
-
-
-// Array.collect runs a specified function on each array element of an existing array and then collects the elements generated by the function and combines them into a new array. 
-printfn &quot;%A&quot; (Array.collect (fun elem -&gt; [| 0 .. elem |]) [| 1; 5; 10|])
-// output
-// [|0; 1; 0; 1; 2; 3; 4; 5; 0; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10|]
-
-
-Array.concat takes a sequence of arrays and combines them into a single array. The following code demonstrates Array.concat.
-
-F#
-
-Copy
-Array.concat [ [|0..3|] ; [|4|] ]
-//output [|0; 1; 2; 3; 4|]
-
-Array.concat [| [|0..3|] ; [|4|] |]
-//output [|0; 1; 2; 3; 4|]
-
-
-
-// Array.filter takes a Boolean condition function and generates a new array that contains only those elements from the input array for which the condition is true.
-printfn &quot;%A&quot; (Array.filter (fun elem -&gt; elem % 2 = 0) [| 1 .. 10|])
-// The output
-// [|2; 4; 6; 8; 10|]
-
-
-// Array.rev generates a new array by reversing the order of an existing array. 
-let stringReverse (s: string) =
-    System.String(Array.rev (s.ToCharArray()))
-
-printfn &quot;%A&quot; (stringReverse(&quot;!dlrow olleH&quot;))
-// The output 
-// &quot;Hello world!&quot;
-
-// You can easily combine functions in the array module that transform arrays by using the pipeline operator (|&gt;)
-[| 1 .. 10 |]
-|&gt; Array.filter (fun elem -&gt; elem % 2 = 0)
-|&gt; Array.choose (fun elem -&gt; if (elem &lt;&gt; 8) then Some(elem*elem) else None)
-|&gt; Array.rev
-|&gt; printfn &quot;%A&quot;
-// output
-// [|100; 36; 16; 4|]
-</code></pre>
-
-<h3 id="multidimensional-arrays">Multidimensional arrays</h3>
-
-<pre><code class="language-fsharp">let my2DArray = array2D [ [ 1; 0]; [0; 1] ]
-let arrayOfArrays = [| [| 1.0; 0.0 |]; [|0.0; 1.0 |] |]
-let twoDimensionalArray = Array2D.init 2 2 (fun i j -&gt; arrayOfArrays[i][j])
-</code></pre>
-
-<h3 id="slicing">Slicing</h3>
-
-<pre><code class="language-fsharp">// Get rows 1 to N from an NxM matrix (returns a matrix):
-matrix[1.., *]
-
-// Get rows 1 to 3 from a matrix (returns a matrix):
-matrix[1..3, *]
-
-// Get columns 1 to 3 from a matrix (returns a matrix):
-matrix[*, 1..3]
-
-// Get a 3x3 submatrix:
-matrix[1..3, 1..3]
-
-// Get row 3 from a matrix as a vector:
-matrix[3, *]
-
-// Get column 3 from a matrix as a vector:
-matrix[*, 3]
-</code></pre>
-
-<h3 id="matrix-slicing">Matrix &amp; slicing</h3>
-
-<pre><code class="language-fsharp">
-type Matrix&lt;'T&gt;(N: int, M: int) =
-    let internalArray = Array2D.zeroCreate&lt;'T&gt; N M
-
-    member this.Item
-        with get(a: int, b: int) = internalArray[a, b]
-        and set(a: int, b: int) (value:'T) = internalArray[a, b] &lt;- value
-
-    member this.GetSlice(rowStart: int option, rowFinish : int option, colStart: int option, colFinish : int option) =
-        let rowStart =
-            match rowStart with
-            | Some(v) -&gt; v
-            | None -&gt; 0
-        let rowFinish =
-            match rowFinish with
-            | Some(v) -&gt; v
-            | None -&gt; internalArray.GetLength(0) - 1
-        let colStart =
-            match colStart with
-            | Some(v) -&gt; v
-            | None -&gt; 0
-        let colFinish =
-            match colFinish with
-            | Some(v) -&gt; v
-            | None -&gt; internalArray.GetLength(1) - 1
-        internalArray[rowStart..rowFinish, colStart..colFinish]
-
-    member this.GetSlice(row: int, colStart: int option, colFinish: int option) =
-        let colStart =
-            match colStart with
-            | Some(v) -&gt; v
-            | None -&gt; 0
-        let colFinish =
-            match colFinish with
-            | Some(v) -&gt; v
-            | None -&gt; internalArray.GetLength(1) - 1
-        internalArray[row, colStart..colFinish]
-
-    member this.GetSlice(rowStart: int option, rowFinish: int option, col: int) =
-        let rowStart =
-            match rowStart with
-            | Some(v) -&gt; v
-            | None -&gt; 0
-        let rowFinish =
-            match rowFinish with
-            | Some(v) -&gt; v
-            | None -&gt; internalArray.GetLength(0) - 1
-        internalArray[rowStart..rowFinish, col]
-
-module test =
-    let generateTestMatrix x y =
-        let matrix = new Matrix&lt;float&gt;(3, 3)
-        for i in 0..2 do
-            for j in 0..2 do
-                matrix[i, j] &lt;- float(i) * x - float(j) * y
-        matrix
-
-    let test1 = generateTestMatrix 2.3 1.1
-    let submatrix = test1[0..1, 0..1]
-    printfn $&quot;{submatrix}&quot;
-
-    let firstRow = test1[0,*]
-    let secondRow = test1[1,*]
-    let firstCol = test1[*,0]
-    printfn $&quot;{firstCol}&quot;
-</code></pre>
-
-<h3 id="search">Search</h3>
-
-<pre><code class="language-fsharp">
-// Array.find takes a Boolean function and returns the first element for which 
-// the function returns true, or raises a 
-// System.Collections.Generic.KeyNotFoundException if no element that satisfies
-// the conditionis found. 
-// Array.findIndex is like Array.find, except that it returns the index of 
-// the element instead of the element itself.
-
-// The following code uses Array.find and Array.findIndex to locate a number that 
-// is both a perfect square and perfect cube.
-
-let arrayA = [| 2 .. 100 |]
-let delta = 1.0e-10
-let isPerfectSquare (x:int) =
-    let y = sqrt (float x)
-    abs(y - round y) &lt; delta
-let isPerfectCube (x:int) =
-    let y = System.Math.Pow(float x, 1.0/3.0)
-    abs(y - round y) &lt; delta
-let element = Array.find (fun elem -&gt; isPerfectSquare elem &amp;&amp; isPerfectCube elem) arrayA
-let index = Array.findIndex (fun elem -&gt; isPerfectSquare elem &amp;&amp; isPerfectCube elem) arrayA
-printfn &quot;The first element that is both a square and a cube is %d and its index is %d.&quot; element index
-// The output is as follows.
-// The first element that is both a square and a cube is 64 and its index is 62.
-
-// ----------------------------------------------------------------------------
-// Array.tryFind is like Array.find, except that its result is an option type, 
-// and it returns None if no element is found. Array.tryFind should be used 
-// instead of Array.find when you do not know whether a matching element is 
-// in the array. Similarly, Array.tryFindIndex is like Array.findIndex except 
-// that the option type is the return value. If no element is found, the option is None.
-
-let delta = 1.0e-10
-let isPerfectSquare (x:int) =
-    let y = sqrt (float x)
-    abs(y - round y) &lt; delta
-let isPerfectCube (x:int) =
-    let y = System.Math.Pow(float x, 1.0/3.0)
-    abs(y - round y) &lt; delta
-let lookForCubeAndSquare array1 =
-    let result = Array.tryFind (fun elem -&gt; isPerfectSquare elem &amp;&amp; isPerfectCube elem) array1
-    match result with
-    | Some x -&gt; printfn &quot;Found an element: %d&quot; x
-    | None -&gt; printfn &quot;Failed to find a matching element.&quot;
-
-lookForCubeAndSquare [| 1 .. 10 |]
-lookForCubeAndSquare [| 100 .. 1000 |]
-lookForCubeAndSquare [| 2 .. 50 |]
-// The output is as follows.
-// Found an element: 1
-// Found an element: 729
-// Failed to find a matching element.
-
-
-// ----------------------------------------------------------------------------
-// Use Array.tryPick when you need to transform an element in addition to finding it. 
-// The result is the first element for which the function returns the transformed 
-// element as an option value, or None if no such element is found.
-// The following code shows the use of Array.tryPick. In this case, instead of
-// a lambda expression, several local helper functions are defined to simplify the code.
-
-let findPerfectSquareAndCube array1 =
-    let delta = 1.0e-10
-    let isPerfectSquare (x:int) =
-        let y = sqrt (float x)
-        abs(y - round y) &lt; delta
-    let isPerfectCube (x:int) =
-        let y = System.Math.Pow(float x, 1.0/3.0)
-        abs(y - round y) &lt; delta
-    // intFunction : (float -&gt; float) -&gt; int -&gt; int
-    // Allows the use of a floating point function with integers.
-    let intFunction function1 number = int (round (function1 (float number)))
-    let cubeRoot x = System.Math.Pow(x, 1.0/3.0)
-    // testElement: int -&gt; (int * int * int) option
-    // Test an element to see whether it is a perfect square and a perfect
-    // cube, and, if so, return the element, square root, and cube root
-    // as an option value. Otherwise, return None.
-    let testElement elem =
-        if isPerfectSquare elem &amp;&amp; isPerfectCube elem then
-            Some(elem, intFunction sqrt elem, intFunction cubeRoot elem)
-        else None
-    match Array.tryPick testElement array1 with
-    | Some (n, sqrt, cuberoot) -&gt; printfn &quot;Found an element %d with square root %d and cube root %d.&quot; n sqrt cuberoot
-    | None -&gt; printfn &quot;Did not find an element that is both a perfect square and a perfect cube.&quot;
-
-findPerfectSquareAndCube [| 1 .. 10 |]
-findPerfectSquareAndCube [| 2 .. 100 |]
-findPerfectSquareAndCube [| 100 .. 1000 |]
-findPerfectSquareAndCube [| 1000 .. 10000 |]
-findPerfectSquareAndCube [| 2 .. 50 |]
-// The output is as follows.
-// Found an element 1 with square root 1 and cube root 1.
-// Found an element 64 with square root 8 and cube root 4.
-// Found an element 729 with square root 27 and cube root 9.
-// Found an element 4096 with square root 64 and cube root 16.
-// Did not find an element that is both a perfect square and a perfect cube.
-</code></pre>
-
-<h3 id="modify-arrays">Modify arrays</h3>
-
-<p>Array.set sets an element to a specified value. Array.fill sets a range of elements in an array to a specified value. The following code provides an example of Array.fill.</p>
-
-<pre><code class="language-fsharp">let arrayFill1 = [| 1 .. 25 |]
-Array.fill arrayFill1 2 20 0
-printfn &quot;%A&quot; arrayFill1
-
-// output
-// [|1; 2; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 23; 24; 25|]
-</code></pre>
-
-<h3 id="convert-to-and-from-other-types">Convert to and from other types</h3>
-
-<p>Array.ofList creates an array from a list. Array.ofSeq creates an array from a sequence. Array.toList and Array.toSeq convert to these other collection types from the array type.</p>
-
-    </div>
-
-    <div class="toc toc-fixed" >
-        <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#array">Array</a>
-<ul>
-<li><a href="#create-array">Create array</a></li>
-<li><a href="#copy">Copy</a></li>
-<li><a href="#access">Access</a></li>
-<li><a href="#functions">Functions</a></li>
-<li><a href="#multidimensional-arrays">Multidimensional arrays</a></li>
-<li><a href="#slicing">Slicing</a></li>
-<li><a href="#matrix-slicing">Matrix &amp; slicing</a></li>
-<li><a href="#search">Search</a></li>
-<li><a href="#modify-arrays">Modify arrays</a></li>
-<li><a href="#convert-to-and-from-other-types">Convert to and from other types</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-    </div>
-
-</div>
-
-    
-    
-        <div class="chevrons">
-    <div id="navigation">
-<a class="nav nav-prev" href="/coding/f-sharp/fsharp-note-4/" title="F# C.U.R.S."> <i class="fa fa-chevron-left"></i><label>F# C.U.R.S.</label></a>
-    <a class="nav nav-next" href="/coding/f-sharp/fsharp-note-6/" title="F# Collections 2" style="margin-right: 0px;"><label>F# Collections 2</label><i class="fa fa-chevron-right"></i></a></div>
-  </div>
-
-  </section>
-</article>
-
-<footer>
-
-<div class="footline">
-    
-
-    
-
-    
-
-    
-  </div>
-
-
-	<div>
-
-
-  
-    
-  
-
-
-
-	</div>
-</footer>
-
-<script src="/js/clipboard.min.js"></script>
-
-<link href="/css/featherlight.min.css" rel="stylesheet">
-<script src="/js/featherlight.min.js"></script>
-
-
-<link href="/css/github.css" rel="stylesheet">
-<script src="/js/highlight.pack.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
-
-
-<script src="/theme-flex/script.js"></script>
-
-
-    
-
-    
-    
-
-    
-  </body>
-</html>
+<!doctype html><html lang=en-us dir=ltr><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="F# Array & Slicing"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#2e3440"><meta name=color-scheme content="light dark"><meta property="og:url" content="https://harryho.github.io/coding/f-sharp/fsharp-note-5/"><meta property="og:site_name" content="Hello World"><meta property="og:title" content="F# Collections 1"><meta property="og:description" content="F# Array & Slicing"><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="coding"><meta itemprop=name content="F# Collections 1"><meta itemprop=description content="F# Array & Slicing"><meta itemprop=wordCount content="1889"><title>F# Collections 1 • Hello World</title><link rel=icon href=/favicon.png><link rel=manifest href=/manifest.json><link rel=canonical href=https://harryho.github.io/coding/f-sharp/fsharp-note-5/><link rel=stylesheet href=/book.min.98c83e4c8e1c8661368bcb29bbaf4dcc9d31b8164f76aae322d82d86a9750c65.css integrity="sha256-mMg+TI4chmE2i8spu69NzJ0xuBZPdqrjItgthql1DGU=" crossorigin=anonymous><script defer type=module src=/en.search.min.7fbf4187066da394b8f1623db39e68e7c532d306bfaaa7c87d8699c8fc0c4108.js integrity="sha256-f79BhwZto5S48WI9s55o58Uy0wa/qqfIfYaZyPwMQQg=" crossorigin=anonymous></script></head><body dir=ltr class="book-kind-page book-type-coding"><input type=checkbox class="hidden toggle" id=menu-control>
+<input type=checkbox class="hidden toggle" id=toc-control><main class="container flex"><aside class=book-menu><div class=book-menu-content><nav><h2 class=book-brand><a class="flex align-center" href=/><span>Hello World</span></a></h2><div class="book-search hidden"><input id=book-search-input type=text placeholder=Search aria-label=Search maxlength=64><div class="book-search-spinner hidden"></div><ul id=book-search-results></ul></div><script>document.querySelector(".book-search").classList.remove("hidden")</script><ul><li><input type=checkbox id=section-328d31d9ab50bee217cc1d58cf0ed075 class=toggle>
+<label for=section-328d31d9ab50bee217cc1d58cf0ed075 class=flex><a role=button>Projects</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/projects/angular-crm/>Angular 9 CRM Starter Project</a></li><li><a href=/projects/docker-toolkits/>Docker Kits</a></li><li><a href=/projects/python-flat-api/>FlatApi - Restful API for python dev</a></li><li><a href=/projects/angular4-crm/>Angular 4 CRM Project</a></li><li><a href=/projects/laravel-mvc-starter/>Laravel MVC Starter</a></li><li><a href=/projects/react-crm/>React Redux CRM Project</a></li><li><a href=/projects/vue2-admin/>Vue 2 Admin Project</a></li><li><a href=/projects/vue2-crm/>Vue 2 CRM Project</a></li><li><a href=/projects/angularjs-webpack-es6-starter/>Angularjs Webpack ES6 Starter</a></li><li><a href=/projects/zf2-mvc-starter/>Zend Framework 2 MVC Starter</a></li><li><a href=/projects/kube-cluster/>Kubernetes Cluster in 5min</a></li></ul></li><li><input type=checkbox id=section-e90097db3d10590e80ba50d5e059d74c class=toggle checked>
+<label for=section-e90097db3d10590e80ba50d5e059d74c class=flex><a role=button>Coding</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-44cae73f83a3fb1a492b51eb9eba1a65 class=toggle>
+<label for=section-44cae73f83a3fb1a492b51eb9eba1a65 class=flex><a role=button>C </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c/lcthw-lectures.1/>C Lecture - 1</a></li><li><a href=/coding/c/lcthw-lectures.2/>C Lecture - 2</a></li><li><a href=/coding/c/lcthw-lectures.3/>C Lecture - 3</a></li><li><a href=/coding/c/lcthw-lectures.4/>C Lecture - 4</a></li></ul></li><li><input type=checkbox id=section-14eb704834f6c07546758317002ab570 class=toggle>
+<label for=section-14eb704834f6c07546758317002ab570 class=flex><a role=button>C#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c-sharp/csharp-note-1/>C# Console App</a></li><li><a href=/coding/c-sharp/csharp-note-4/>Generic Predicate & Expression</a></li><li><a href=/coding/c-sharp/csharp-note-2/>Scheduled task with window service</a></li><li><a href=/coding/c-sharp/csharp-note-3/>Thread & Task</a></li></ul></li><li><input type=checkbox id=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=toggle>
+<label for=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=flex><a role=button>DB & SQL</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/db-sql/mysql-note-2/>MySql: DDL & DML</a></li><li><a href=/coding/db-sql/mysql-note-1/>MySql: Getting Started</a></li><li><a href=/coding/db-sql/mysql-note-5/>MySql: JSON</a></li><li><a href=/coding/db-sql/mysql-note-4/>MySql: Schema & Metadata</a></li><li><a href=/coding/db-sql/mysql-note-3/>MySql: SP & Func</a></li><li><a href=/coding/db-sql/pgsql-note-1/>PostgresQL Note - 1</a></li><li><a href=/coding/db-sql/mssql-note-1/>Sql Server Note - 1</a></li></ul></li><li><input type=checkbox id=section-b548e403c040b9a188f0832480ed0b9a class=toggle checked>
+<label for=section-b548e403c040b9a188f0832480ed0b9a class=flex><a role=button>F#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/f-sharp/fsharp-note-1/>F# Overview</a></li><li><a href=/coding/f-sharp/fsharp-note-3/>F# Functions</a></li><li><a href=/coding/f-sharp/fsharp-note-4/>F# C.U.R.S.</a></li><li><a href=/coding/f-sharp/fsharp-note-5/ class=active>F# Collections 1</a></li><li><a href=/coding/f-sharp/fsharp-note-6/>F# Collections 2</a></li><li><a href=/coding/f-sharp/fsharp-note-7/>F# Collections 3</a></li><li><a href=/coding/f-sharp/fsharp-note-8/>F# Pattern Matching</a></li><li><a href=/coding/f-sharp/fsharp-note-9/>F# Active Patterns</a></li><li><a href=/coding/f-sharp/fsharp-note-10/>F# Computations 1</a></li><li><a href=/coding/f-sharp/fsharp-note-11/>F# Computations 2</a></li><li><a href=/coding/f-sharp/fsharp-note-12/>F# Async</a></li><li><a href=/coding/f-sharp/fsharp-note-13/>F# Task</a></li><li><a href=/coding/f-sharp/fsharp-note-14/>F# Lazy</a></li><li><a href=/coding/f-sharp/fsharp-note-2/>F# Namespace, Module & Import</a></li></ul></li><li><input type=checkbox id=section-630f420fd1d9da54823f97bd9d00c5bd class=toggle>
+<label for=section-630f420fd1d9da54823f97bd9d00c5bd class=flex><a role=button>Golang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/golang/go-note-1/>Getting started</a></li><li><a href=/coding/golang/go-note-2/>Map, Function & Closure</a></li><li><a href=/coding/golang/go-note-3/>Struct & Interface</a></li><li><a href=/coding/golang/go-note-4/>IO, Json & XML</a></li><li><a href=/coding/golang/go-note-5/>Error handling</a></li><li><a href=/coding/golang/go-note-6/>Goroutine & Channel - 1</a></li><li><a href=/coding/golang/go-note-7/>Goroutine & Channel - 2</a></li><li><a href=/coding/golang/go-note-8/>Packaging</a></li><li><a href=/coding/golang/go-note-9/>Pitfalls</a></li><li><a href=/coding/golang/go-note-10/>Template</a></li><li><a href=/coding/golang/go-note-20/>Good practice - 1</a></li><li><a href=/coding/golang/go-note-21/>Good practice - 2</a></li><li><a href=/coding/golang/go-note-22/>Good practice - 3</a></li><li><a href=/coding/golang/go-note-99/>Golang snippets</a></li></ul></li><li><input type=checkbox id=section-99b0d6c3c333fb1831a183fdbaf10d94 class=toggle>
+<label for=section-99b0d6c3c333fb1831a183fdbaf10d94 class=flex><a role=button>Java</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/java/java-note-1/>Java Note - 1: Enum</a></li><li><a href=/coding/java/java-note-2/>Java Note - 2: Concurrency</a></li><li><a href=/coding/java/java-note-3/>Java Note - 3: Path and Files</a></li><li><a href=/coding/java/java-note-4/>Java Note - 4: Date Time</a></li><li><a href=/coding/java/java-note-5/>Java Note - 5: Lambda</a></li><li><a href=/coding/java/java-note-7/>Java Note - 7: Stream API</a></li><li><a href=/coding/java/java-note-6/>Java Note - Part 6: Lambda & Collection</a></li></ul></li><li><input type=checkbox id=section-811d6e7fe85c396961a313cc13b43771 class=toggle>
+<label for=section-811d6e7fe85c396961a313cc13b43771 class=flex><a role=button>JS & TS </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/js-ts/js-note-1/>JS & ES Note - 1</a></li><li><a href=/coding/js-ts/js-note-2/>JS & ES Note - 2</a></li><li><a href=/coding/js-ts/js-note-3/>JS & ES Note - 3</a></li><li><a href=/coding/js-ts/js-note-99/>JS & ES snippet</a></li><li><a href=/coding/js-ts/ts-note-1/>TS: Basic Types</a></li></ul></li><li><input type=checkbox id=section-d33dd52f2d835ac0e3347e965ca14ff1 class=toggle>
+<label for=section-d33dd52f2d835ac0e3347e965ca14ff1 class=flex><a role=button>Python</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/python/python-note-1/>Package & Module</a></li><li><a href=/coding/python/python-note-2/>Closure & Decorator</a></li><li><a href=/coding/python/python-note-3/>String & Representation</a></li><li><a href=/coding/python/python-note-4/>Iteration</a></li><li><a href=/coding/python/python-note-5/>Inheritance & Polymorphism</a></li><li><a href=/coding/python/python-note-6/>Collection</a></li><li><a href=/coding/python/python-note-7/>Exception & Assertion</a></li><li><a href=/coding/python/python-note-8/>Context</a></li><li><a href=/coding/python/python-note-9/>ABC</a></li></ul></li><li><input type=checkbox id=section-97e5aeaa573248d76372435910fc092b class=toggle>
+<label for=section-97e5aeaa573248d76372435910fc092b class=flex><a role=button>Rustlang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/rustlang/rust-note-1/>Data Types & Ownership</a></li><li><a href=/coding/rustlang/rust-note-2/>Project, Vector, String & Hashmap</a></li><li><a href=/coding/rustlang/rust-note-3/>Error handling</a></li><li><a href=/coding/rustlang/rust-note-4/>Generic Type & Trait</a></li></ul></li><li><input type=checkbox id=section-fb23e39152c5202b99b5c5c9d20c686d class=toggle>
+<label for=section-fb23e39152c5202b99b5c5c9d20c686d class=flex><a role=button>Shell</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/shell/bash-note-1/>Adv Bash - 1</a></li><li><a href=/coding/shell/bash-note-2/>Adv Bash - 2</a></li><li><a href=/coding/shell/bash-note-3/>Adv Bash - 3</a></li><li><a href=/coding/shell/cron-note-1/>Cron Job Note - 1</a></li><li><a href=/coding/shell/cron-note-2/>Cron Job Note - 2</a></li><li><a href=/coding/shell/ps-note-1/>Powershell Note - 1</a></li></ul></li></ul></li><li><input type=checkbox id=section-f388df9afcd67e5276af7e7137d32e59 class=toggle>
+<label for=section-f388df9afcd67e5276af7e7137d32e59 class=flex><a role=button>Cloud</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-3b088f78217be821a2da8c4021930d0b class=toggle>
+<label for=section-3b088f78217be821a2da8c4021930d0b class=flex><a role=button>Azure</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/azure/az-01-caf-01/>Azure: CAF - 1</a></li><li><a href=/cloud/azure/az-01-caf-02/>Azure: CAF - 2</a></li><li><a href=/cloud/azure/az-01-caf-03/>Azure: CAF - 3</a></li><li><a href=/cloud/azure/az-02-rbac-01/>Azure: RBAC - 1</a></li><li><a href=/cloud/azure/az-02-rbac-02/>Azure: RBAC - 2</a></li><li><a href=/cloud/azure/az-02-rbac-03/>Azure: RBAC - 3</a></li><li><a href=/cloud/azure/az-03-app-01/>Azure: App - 1</a></li><li><a href=/cloud/azure/az-04-cli-01/>Azure: CLI - 1</a></li></ul></li><li><input type=checkbox id=section-f0d166f391c899a89abda646edc5bbdc class=toggle>
+<label for=section-f0d166f391c899a89abda646edc5bbdc class=flex><a role=button>AWS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/aws/aws-01-iam/>AWS: IAM</a></li><li><a href=/cloud/aws/aws-02-cli-1/>AWS : CLI - 1</a></li><li><a href=/cloud/aws/aws-02-cli-2/>AWS : CLI - 2</a></li><li><a href=/cloud/aws/aws-02-cli-3/>AWS : CLI - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-1/>AWS: VPC - 1</a></li><li><a href=/cloud/aws/aws-03-vpc-2/>AWS: VPC - 2</a></li><li><a href=/cloud/aws/aws-03-vpc-3/>AWS: VPC - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-4/>AWS: VPC - 4</a></li><li><a href=/cloud/aws/aws-03-vpc-5/>AWS: VPC - 5</a></li><li><a href=/cloud/aws/aws-04-s3-1/>AWS: S3 - 1</a></li><li><a href=/cloud/aws/aws-04-s3-2/>AWS: S3 - 2</a></li><li><a href=/cloud/aws/aws-04-s3-3/>AWS: S3 - 3</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-1/>AWS: SQS,SNS,SES - 1</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-2/>AWS: SQS,SNS,SES - 2</a></li><li><a href=/cloud/aws/aws-11-eks-1/>AWS: EKS - 1</a></li><li><a href=/cloud/aws/aws-11-eks-2/>AWS: EKS - 2</a></li><li><a href=/cloud/aws/aws-11-eks-3/>AWS: EKS - 3</a></li><li><a href=/cloud/aws/aws-11-eks-4/>AWS: EKS - 4</a></li><li><a href=/cloud/aws/aws-11-eks-5/>AWS: EKS - 5</a></li><li><a href=/cloud/aws/aws-21-rds-1/>AWS: RDS - 1</a></li></ul></li><li><input type=checkbox id=section-701e488edfe5f18ca08cd2c7e58f94c1 class=toggle>
+<label for=section-701e488edfe5f18ca08cd2c7e58f94c1 class=flex><a role=button>Digital Ocean</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/digito/digito-note-1/>DigitialOcean: Droplet</a></li><li><a href=/cloud/digito/digito-note-2/>DigitialOcean: Get Started</a></li><li><a href=/cloud/digito/digito-note-3/>DigitialOcean: First Web Host</a></li><li><a href=/cloud/digito/digito-note-4/>DigitialOcean: Lets Encrypt</a></li></ul></li></ul></li><li><input type=checkbox id=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=toggle>
+<label for=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=flex><a role=button>Hacks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/hacks/windows-command-1/>Windows cmd & hotkey - 1</a></li><li><a href=/hacks/windows-command-2/>Windows cmd & hotkey - 2</a></li><li><a href=/hacks/windows-command-3/>Windows cmd & hotkey - 3</a></li><li><a href=/hacks/sftp-pgp/>SFTP & GPG</a></li><li><a href=/hacks/git-notes/>Git Practices</a></li><li><a href=/hacks/cass-note/>Cassandra Practices</a></li><li><a href=/hacks/php-debug/>Debug PHP with Free IDE</a></li><li><a href=/hacks/docker-note/>Docker Practices</a></li><li><a href=/hacks/qemu-notes/>Qemu & Virtual Machine</a></li><li><a href=/hacks/vbox-notes/>VirtualBox Notes</a></li></ul></li><li><input type=checkbox id=section-fceffd2b5b814a5f5e2986a01409a44f class=toggle>
+<label for=section-fceffd2b5b814a5f5e2986a01409a44f class=flex><a role=button>Management</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/management/cmmi/>CMMI</a></li><li><a href=/management/cmmi_v2/>CMMI 2.0</a></li><li><a href=/management/cobit_5/>COBIT 5</a></li><li><a href=/management/scrum_vs_kanban/>Scrum VS Kanban</a></li></ul></li><li><input type=checkbox id=section-b14578cd05988fcc949754d5145f4ace class=toggle>
+<label for=section-b14578cd05988fcc949754d5145f4ace class=flex><a role=button>OS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/os/ubuntu-desktop-20/>Ubuntu Desktop 20 LTS note</a></li><li><a href=/os/amazon-linux-2/>Amazon Linux 2</a></li><li><a href=/os/vpn-strongswam/>VPN StrongSwam setup</a></li><li><a href=/os/vpn-vyos/>VPN VyOS setup</a></li><li><a href=/os/dual-boot-win10-ubuntu18/>Dual Boot Windows 10 & Ubuntu 18</a></li><li><a href=/os/ubuntu-desktop-18/>Ubuntu Desktop 18 LTS note</a></li><li><a href=/os/raspberrypi-notes/>Raspberry Pi setup</a></li><li><a href=/os/lubuntu16-desktop/>Lubuntu 16 desktop</a></li><li><a href=/os/grub-trouble-shooting/>Grub Trouble Shooting</a></li><li><a href=/os/ubuntu-server-16/>Ubuntu 16 server note</a></li><li><a href=/os/centos-server-7/>CentOS 7 Server</a></li><li><a href=/os/ubuntu-server-14/>Ubuntu 14 -- server setup</a></li><li><a href=/os/ubuntu-desktop-14/>Ubuntu 14 -- desktop setup & dual boot</a></li><li><a href=/os/ubuntu-desktop-14-extra-tools/>Ubuntu 14 -- desktop, extra tools</a></li><li><a href=/os/mac-intel64/>Macbook Notes - Intel X64</a></li><li><a href=/os/centos-fedora-desktop/>CentOS 6/7 Multi-Boot Setup</a></li><li><a href=/os/neovim/>NeoVim</a></li><li><a href=/os/powershell-7/>PowerShell 7</a></li><li><a href=/os/windows-terminal/>Windows Terminal</a></li></ul></li><li><input type=checkbox id=section-82c2c387ed15058675899dd9566cf1bb class=toggle>
+<label for=section-82c2c387ed15058675899dd9566cf1bb class=flex><a role=button>Blogs</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/blogs/k8s-on-vm/>Try Minikube</a></li><li><a href=/blogs/vue-ng-react/>Angular vs React vs Vue</a></li><li><a href=/blogs/create-a-blog-on-github/>Create a blog site on GitHub Pages</a></li><li><a href=/blogs/build-mobile-app/>Build mobile app with web tech</a></li><li><a href=/blogs/azure-notes/>Azure Practices</a></li><li><a href=/blogs/javascript-oop/>JavaScript and OOP</a></li></ul></li><li><input type=checkbox id=section-0df830de8939a8a3d2d8d272dd132aab class=toggle>
+<label for=section-0df830de8939a8a3d2d8d272dd132aab class=flex><a role=button>Frameworks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/frameworks/cntk-notes-1/>CNTK Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-1/>Tensorflow Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-2/>Tensorflow Note - 2</a></li><li><a href=/frameworks/php-web/>PHP Web Framework</a></li><li><a href=/frameworks/python-django/>Python Web Framework</a></li></ul></li></ul></nav><script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script></div></aside><div class=book-page><header class="book-header hidden"><div class="flex align-center justify-between"><label for=menu-control><img src=/icons/menu.svg class=book-icon alt=Menu></label><h3>F# Collections 1</h3><label for=toc-control><img src=/icons/toc.svg class=book-icon alt="Table of Contents"></label></div><aside class=hidden><nav id=TableOfContents><ul><li><ul><li><a href=#array>Array</a><ul><li><a href=#create-array>Create array</a></li><li><a href=#copy>Copy</a></li><li><a href=#access>Access</a></li><li><a href=#functions>Functions</a></li><li><a href=#multidimensional-arrays>Multidimensional arrays</a></li><li><a href=#slicing>Slicing</a></li><li><a href=#matrix--slicing>Matrix & slicing</a></li><li><a href=#search>Search</a></li><li><a href=#modify-arrays>Modify arrays</a></li><li><a href=#convert-to-and-from-other-types>Convert to and from other types</a></li></ul></li></ul></li></ul></nav></aside></header><article class="markdown book-article"><h2 id=array>Array<a class=anchor href=#array>#</a></h2><p>Arrays are fixed-size, zero-based, mutable collections of consecutive data elements that are all of the same type.</p><h3 id=create-array>Create array<a class=anchor href=#create-array>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// 
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>array1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[|</span> 1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Put each element on a separate line, in which case the semicolon separator is optional.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>array1</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>[|</span>
+</span></span><span style=display:flex><span>        1
+</span></span><span style=display:flex><span>        2
+</span></span><span style=display:flex><span>        3
+</span></span><span style=display:flex><span>     <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The type of the array elements is inferred from the literals used and must be consistent. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>//  The following code causes an error because 1.0 is a float and 2 and 3 are integers.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Causes an error.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// let array2 = [| 1.0; 2; 3 |]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Use sequence expressions to create arrays.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>array3</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[|</span> <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>-&gt;</span> i <span style=color:#0550ae>*</span> i <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use Array.zeroCreate
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>arrayOfTenZeroes</span> <span style=color:#0550ae>:</span> int array <span style=color:#0550ae>=</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>zeroCreate 10
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use Array.empty
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>myEmptyArray</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>empty
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Length of empty array: %d&#34;</span> myEmptyArray<span style=color:#0550ae>.</span>Length
+</span></span><span style=display:flex><span><span style=color:#57606a>// Length of empty array: 0
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use Array.create
+</span></span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Array of floats set to 5.0: %A&#34;</span> <span style=color:#0550ae>(</span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>create 10 5<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>//  Area of floats set to 5.0: [|5.0; 5.0; 5.0; 5.0; 5.0; 5.0; 5.0; 5.0; 5.0; 5.0|]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Array.init
+</span></span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Array of squares: %A&#34;</span> <span style=color:#0550ae>(</span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>init 10 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> index <span style=color:#0550ae>-&gt;</span> index <span style=color:#0550ae>*</span> index<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>//</span> Array <span style=color:#cf222e>of</span> squares<span style=color:#0550ae>:</span> <span style=color:#0550ae>[|</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>;</span> 4<span style=color:#0550ae>;</span> 9<span style=color:#0550ae>;</span> 16<span style=color:#0550ae>;</span> 25<span style=color:#0550ae>;</span> 36<span style=color:#0550ae>;</span> 49<span style=color:#0550ae>;</span> 64<span style=color:#0550ae>;</span> 81<span style=color:#0550ae>|]</span></span></span></code></pre></div><h3 id=copy>Copy<a class=anchor href=#copy>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#cf222e>open</span> <span style=color:#24292e>System.Text</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>firstArray</span> <span style=color:#0550ae>:</span> StringBuilder array <span style=color:#0550ae>=</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>init 3 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> index <span style=color:#0550ae>-&gt;</span> <span style=color:#cf222e>new</span> StringBuilder<span style=color:#0550ae>(</span><span style=color:#0a3069>&#34;&#34;</span><span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>secondArray</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>copy firstArray
+</span></span><span style=display:flex><span><span style=color:#57606a>// Reset an element of the first array to a new value.
+</span></span></span><span style=display:flex><span>firstArray<span style=color:#0550ae>[</span>0<span style=color:#0550ae>]</span> <span style=color:#0550ae>&lt;-</span> <span style=color:#cf222e>new</span> StringBuilder<span style=color:#0550ae>(</span><span style=color:#0a3069>&#34;Test1&#34;</span><span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Change an element of the first array.
+</span></span></span><span style=display:flex><span>firstArray<span style=color:#0550ae>[</span>1<span style=color:#0550ae>].</span>Insert<span style=color:#0550ae>(</span>0<span style=color:#0550ae>,</span> <span style=color:#0a3069>&#34;Test2&#34;</span><span style=color:#0550ae>)</span> <span style=color:#0550ae>|&gt;</span> ignore
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> firstArray
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> secondArray
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [|Test1; Test2; |]
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#0550ae>[|;</span> Test2<span style=color:#0550ae>;</span> <span style=color:#0550ae>|]</span></span></span></code></pre></div><h3 id=access>Access<a class=anchor href=#access>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// Accesses elements from 0 to 2.
+</span></span></span><span style=display:flex><span>array1<span style=color:#0550ae>[</span>0<span style=color:#0550ae>..</span>2<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Accesses elements from the beginning of the array to 2.
+</span></span></span><span style=display:flex><span>array1<span style=color:#0550ae>[..</span>2<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Accesses elements from 2 to the end of the array.
+</span></span></span><span style=display:flex><span>array1<span style=color:#0550ae>[</span>2<span style=color:#0550ae>..]</span></span></span></code></pre></div><h3 id=functions>Functions<a class=anchor href=#functions>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// Array.sub 
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>a1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[|</span> 0 <span style=color:#0550ae>..</span> 99 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>a2</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>sub a1 5 10
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> a2
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [|5; 6; 7; 8; 9; 10; 11; 12; 13; 14|]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Array.append creates a new array by combining two existing arrays.
+</span></span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> <span style=color:#0550ae>(</span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>append <span style=color:#0550ae>[|</span> 1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>|]</span> <span style=color:#0550ae>[|</span> 4<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>;</span> 6<span style=color:#0550ae>|])</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [|1; 2; 3; 4; 5; 6|]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Array.choose selects elements of an array to include in a new array. 
+</span></span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> <span style=color:#0550ae>(</span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>choose <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> <span style=color:#cf222e>if</span> elem <span style=color:#0550ae>%</span> 2 <span style=color:#0550ae>=</span> 0 <span style=color:#cf222e>then</span>
+</span></span><span style=display:flex><span>                                            Some<span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> <span style=color:#0550ae>(</span>elem<span style=color:#0550ae>*</span>elem <span style=color:#0550ae>-</span> 1<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>                                        <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>                                            None<span style=color:#0550ae>)</span> <span style=color:#0550ae>[|</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>|])</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [|3.0; 15.0; 35.0; 63.0; 99.0|]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Array.collect runs a specified function on each array element of an existing array and then collects the elements generated by the function and combines them into a new array. 
+</span></span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> <span style=color:#0550ae>(</span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>collect <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> <span style=color:#0550ae>[|</span> 0 <span style=color:#0550ae>..</span> elem <span style=color:#0550ae>|])</span> <span style=color:#0550ae>[|</span> 1<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>;</span> 10<span style=color:#0550ae>|])</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [|0; 1; 0; 1; 2; 3; 4; 5; 0; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10|]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>concat takes a sequence <span style=color:#cf222e>of</span> arrays <span style=color:#0550ae>and</span> combines them into a <span style=color:#cf222e>single</span> array<span style=color:#0550ae>.</span> The following code demonstrates <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>concat<span style=color:#0550ae>.</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>F<span style=color:#0550ae>#</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>Copy
+</span></span><span style=display:flex><span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>concat <span style=color:#0550ae>[</span> <span style=color:#0550ae>[|</span>0<span style=color:#0550ae>..</span>3<span style=color:#0550ae>|]</span> <span style=color:#0550ae>;</span> <span style=color:#0550ae>[|</span>4<span style=color:#0550ae>|]</span> <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>//output [|0; 1; 2; 3; 4|]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>concat <span style=color:#0550ae>[|</span> <span style=color:#0550ae>[|</span>0<span style=color:#0550ae>..</span>3<span style=color:#0550ae>|]</span> <span style=color:#0550ae>;</span> <span style=color:#0550ae>[|</span>4<span style=color:#0550ae>|]</span> <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>//output [|0; 1; 2; 3; 4|]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Array.filter takes a Boolean condition function and generates a new array that contains only those elements from the input array for which the condition is true.
+</span></span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> <span style=color:#0550ae>(</span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>filter <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> elem <span style=color:#0550ae>%</span> 2 <span style=color:#0550ae>=</span> 0<span style=color:#0550ae>)</span> <span style=color:#0550ae>[|</span> 1 <span style=color:#0550ae>..</span> 10<span style=color:#0550ae>|])</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [|2; 4; 6; 8; 10|]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Array.rev generates a new array by reversing the order of an existing array. 
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>stringReverse</span> <span style=color:#0550ae>(</span>s<span style=color:#0550ae>:</span> <span style=color:#cf222e>string</span><span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#24292e>System</span><span style=color:#1f2328>.</span>String<span style=color:#0550ae>(</span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>rev <span style=color:#0550ae>(</span>s<span style=color:#0550ae>.</span>ToCharArray<span style=color:#6a737d>()</span><span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> <span style=color:#0550ae>(</span>stringReverse<span style=color:#0550ae>(</span><span style=color:#0a3069>&#34;!dlrow olleH&#34;</span><span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// &#34;Hello world!&#34;
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// You can easily combine functions in the array module that transform arrays by using the pipeline operator (|&gt;)
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>[|</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>filter <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> elem <span style=color:#0550ae>%</span> 2 <span style=color:#0550ae>=</span> 0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>choose <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> <span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>elem <span style=color:#0550ae>&lt;&gt;</span> 8<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span> Some<span style=color:#0550ae>(</span>elem<span style=color:#0550ae>*</span>elem<span style=color:#0550ae>)</span> <span style=color:#cf222e>else</span> None<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>rev
+</span></span><span style=display:flex><span><span style=color:#0550ae>|&gt;</span> printfn <span style=color:#0a3069>&#34;%A&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#0550ae>[|</span>100<span style=color:#0550ae>;</span> 36<span style=color:#0550ae>;</span> 16<span style=color:#0550ae>;</span> 4<span style=color:#0550ae>|]</span></span></span></code></pre></div><h3 id=multidimensional-arrays>Multidimensional arrays<a class=anchor href=#multidimensional-arrays>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>my2DArray</span> <span style=color:#0550ae>=</span> array2D <span style=color:#0550ae>[</span> <span style=color:#0550ae>[</span> 1<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>];</span> <span style=color:#0550ae>[</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>]</span> <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>arrayOfArrays</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[|</span> <span style=color:#0550ae>[|</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>.</span>0 <span style=color:#0550ae>|];</span> <span style=color:#0550ae>[|</span>0<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>.</span>0 <span style=color:#0550ae>|]</span> <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>twoDimensionalArray</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Array2D</span><span style=color:#1f2328>.</span>init 2 2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> i j <span style=color:#0550ae>-&gt;</span> arrayOfArrays<span style=color:#0550ae>[</span>i<span style=color:#0550ae>][</span>j<span style=color:#0550ae>])</span></span></span></code></pre></div><h3 id=slicing>Slicing<a class=anchor href=#slicing>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// Get rows 1 to N from an NxM matrix (returns a matrix):
+</span></span></span><span style=display:flex><span>matrix<span style=color:#0550ae>[</span>1<span style=color:#0550ae>..,</span> <span style=color:#0550ae>*]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Get rows 1 to 3 from a matrix (returns a matrix):
+</span></span></span><span style=display:flex><span>matrix<span style=color:#0550ae>[</span>1<span style=color:#0550ae>..</span>3<span style=color:#0550ae>,</span> <span style=color:#0550ae>*]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Get columns 1 to 3 from a matrix (returns a matrix):
+</span></span></span><span style=display:flex><span>matrix<span style=color:#0550ae>[*,</span> 1<span style=color:#0550ae>..</span>3<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Get a 3x3 submatrix:
+</span></span></span><span style=display:flex><span>matrix<span style=color:#0550ae>[</span>1<span style=color:#0550ae>..</span>3<span style=color:#0550ae>,</span> 1<span style=color:#0550ae>..</span>3<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Get row 3 from a matrix as a vector:
+</span></span></span><span style=display:flex><span>matrix<span style=color:#0550ae>[</span>3<span style=color:#0550ae>,</span> <span style=color:#0550ae>*]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Get column 3 from a matrix as a vector:
+</span></span></span><span style=display:flex><span>matrix<span style=color:#0550ae>[*,</span> 3<span style=color:#0550ae>]</span></span></span></code></pre></div><h3 id=matrix--slicing>Matrix & slicing<a class=anchor href=#matrix--slicing>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>type</span> <span style=color:#1f2328>Matrix</span><span style=color:#0550ae>&lt;</span><span style=color:#cf222e>&#39;</span>T<span style=color:#0550ae>&gt;(</span>N<span style=color:#0550ae>:</span> int<span style=color:#0550ae>,</span> M<span style=color:#0550ae>:</span> int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>internalArray</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Array2D</span><span style=color:#1f2328>.</span>zeroCreate<span style=color:#0550ae>&lt;</span><span style=color:#cf222e>&#39;</span>T<span style=color:#0550ae>&gt;</span> N M
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>member</span> this<span style=color:#1f2328>.</span><span style=color:#6639ba>Item</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>with</span> get<span style=color:#0550ae>(</span>a<span style=color:#0550ae>:</span> int<span style=color:#0550ae>,</span> b<span style=color:#0550ae>:</span> int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span> internalArray<span style=color:#0550ae>[</span>a<span style=color:#0550ae>,</span> b<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>        <span style=color:#0550ae>and</span> set<span style=color:#0550ae>(</span>a<span style=color:#0550ae>:</span> int<span style=color:#0550ae>,</span> b<span style=color:#0550ae>:</span> int<span style=color:#0550ae>)</span> <span style=color:#0550ae>(</span>value<span style=color:#0550ae>:</span><span style=color:#cf222e>&#39;</span>T<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span> internalArray<span style=color:#0550ae>[</span>a<span style=color:#0550ae>,</span> b<span style=color:#0550ae>]</span> <span style=color:#0550ae>&lt;-</span> value
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>member</span> this<span style=color:#1f2328>.</span><span style=color:#6639ba>GetSlice</span><span style=color:#0550ae>(</span>rowStart<span style=color:#0550ae>:</span> int option<span style=color:#0550ae>,</span> rowFinish <span style=color:#0550ae>:</span> int option<span style=color:#0550ae>,</span> colStart<span style=color:#0550ae>:</span> int option<span style=color:#0550ae>,</span> colFinish <span style=color:#0550ae>:</span> int option<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>rowStart</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>match</span> rowStart <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> Some<span style=color:#0550ae>(</span>v<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> v
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> 0
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>rowFinish</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>match</span> rowFinish <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> Some<span style=color:#0550ae>(</span>v<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> v
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> internalArray<span style=color:#0550ae>.</span>GetLength<span style=color:#0550ae>(</span>0<span style=color:#0550ae>)</span> <span style=color:#0550ae>-</span> 1
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>colStart</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>match</span> colStart <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> Some<span style=color:#0550ae>(</span>v<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> v
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> 0
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>colFinish</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>match</span> colFinish <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> Some<span style=color:#0550ae>(</span>v<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> v
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> internalArray<span style=color:#0550ae>.</span>GetLength<span style=color:#0550ae>(</span>1<span style=color:#0550ae>)</span> <span style=color:#0550ae>-</span> 1
+</span></span><span style=display:flex><span>        internalArray<span style=color:#0550ae>[</span>rowStart<span style=color:#0550ae>..</span>rowFinish<span style=color:#0550ae>,</span> colStart<span style=color:#0550ae>..</span>colFinish<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>member</span> this<span style=color:#1f2328>.</span><span style=color:#6639ba>GetSlice</span><span style=color:#0550ae>(</span>row<span style=color:#0550ae>:</span> int<span style=color:#0550ae>,</span> colStart<span style=color:#0550ae>:</span> int option<span style=color:#0550ae>,</span> colFinish<span style=color:#0550ae>:</span> int option<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>colStart</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>match</span> colStart <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> Some<span style=color:#0550ae>(</span>v<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> v
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> 0
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>colFinish</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>match</span> colFinish <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> Some<span style=color:#0550ae>(</span>v<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> v
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> internalArray<span style=color:#0550ae>.</span>GetLength<span style=color:#0550ae>(</span>1<span style=color:#0550ae>)</span> <span style=color:#0550ae>-</span> 1
+</span></span><span style=display:flex><span>        internalArray<span style=color:#0550ae>[</span>row<span style=color:#0550ae>,</span> colStart<span style=color:#0550ae>..</span>colFinish<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>member</span> this<span style=color:#1f2328>.</span><span style=color:#6639ba>GetSlice</span><span style=color:#0550ae>(</span>rowStart<span style=color:#0550ae>:</span> int option<span style=color:#0550ae>,</span> rowFinish<span style=color:#0550ae>:</span> int option<span style=color:#0550ae>,</span> col<span style=color:#0550ae>:</span> int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>rowStart</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>match</span> rowStart <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> Some<span style=color:#0550ae>(</span>v<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> v
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> 0
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>rowFinish</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>match</span> rowFinish <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> Some<span style=color:#0550ae>(</span>v<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> v
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> internalArray<span style=color:#0550ae>.</span>GetLength<span style=color:#0550ae>(</span>0<span style=color:#0550ae>)</span> <span style=color:#0550ae>-</span> 1
+</span></span><span style=display:flex><span>        internalArray<span style=color:#0550ae>[</span>rowStart<span style=color:#0550ae>..</span>rowFinish<span style=color:#0550ae>,</span> col<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>module</span> <span style=color:#24292e>test</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>generateTestMatrix</span> x y <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>matrix</span> <span style=color:#0550ae>=</span> <span style=color:#cf222e>new</span> Matrix<span style=color:#0550ae>&lt;</span><span style=color:#cf222e>float</span><span style=color:#0550ae>&gt;(</span>3<span style=color:#0550ae>,</span> 3<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 0<span style=color:#0550ae>..</span>2 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>for</span> j <span style=color:#cf222e>in</span> 0<span style=color:#0550ae>..</span>2 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>                matrix<span style=color:#0550ae>[</span>i<span style=color:#0550ae>,</span> j<span style=color:#0550ae>]</span> <span style=color:#0550ae>&lt;-</span> <span style=color:#cf222e>float</span><span style=color:#0550ae>(</span>i<span style=color:#0550ae>)</span> <span style=color:#0550ae>*</span> x <span style=color:#0550ae>-</span> <span style=color:#cf222e>float</span><span style=color:#0550ae>(</span>j<span style=color:#0550ae>)</span> <span style=color:#0550ae>*</span> y
+</span></span><span style=display:flex><span>        matrix
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>test1</span> <span style=color:#0550ae>=</span> generateTestMatrix 2<span style=color:#0550ae>.</span>3 1<span style=color:#0550ae>.</span>1
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>submatrix</span> <span style=color:#0550ae>=</span> test1<span style=color:#0550ae>[</span>0<span style=color:#0550ae>..</span>1<span style=color:#0550ae>,</span> 0<span style=color:#0550ae>..</span>1<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>    printfn <span style=color:#0550ae>$</span><span style=color:#0a3069>&#34;{submatrix}&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>firstRow</span> <span style=color:#0550ae>=</span> test1<span style=color:#0550ae>[</span>0<span style=color:#0550ae>,*]</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>secondRow</span> <span style=color:#0550ae>=</span> test1<span style=color:#0550ae>[</span>1<span style=color:#0550ae>,*]</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>firstCol</span> <span style=color:#0550ae>=</span> test1<span style=color:#0550ae>[*,</span>0<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>    printfn <span style=color:#0550ae>$</span><span style=color:#0a3069>&#34;{firstCol}&#34;</span></span></span></code></pre></div><h3 id=search>Search<a class=anchor href=#search>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Array.find takes a Boolean function and returns the first element for which 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the function returns true, or raises a 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// System.Collections.Generic.KeyNotFoundException if no element that satisfies
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the conditionis found. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Array.findIndex is like Array.find, except that it returns the index of 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the element instead of the element itself.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The following code uses Array.find and Array.findIndex to locate a number that 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// is both a perfect square and perfect cube.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>arrayA</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[|</span> 2 <span style=color:#0550ae>..</span> 100 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>delta</span> <span style=color:#0550ae>=</span> 1<span style=color:#0550ae>.</span>0e<span style=color:#0550ae>-</span>10
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isPerfectSquare</span> <span style=color:#0550ae>(</span>x<span style=color:#0550ae>:</span>int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>y</span> <span style=color:#0550ae>=</span> sqrt <span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> x<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    abs<span style=color:#0550ae>(</span>y <span style=color:#0550ae>-</span> round y<span style=color:#0550ae>)</span> <span style=color:#0550ae>&lt;</span> delta
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isPerfectCube</span> <span style=color:#0550ae>(</span>x<span style=color:#0550ae>:</span>int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>y</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>System</span><span style=color:#1f2328>.</span><span style=color:#24292e>Math</span><span style=color:#1f2328>.</span>Pow<span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> x<span style=color:#0550ae>,</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>/</span>3<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    abs<span style=color:#0550ae>(</span>y <span style=color:#0550ae>-</span> round y<span style=color:#0550ae>)</span> <span style=color:#0550ae>&lt;</span> delta
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>element</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>find <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> isPerfectSquare elem <span style=color:#0550ae>&amp;&amp;</span> isPerfectCube elem<span style=color:#0550ae>)</span> arrayA
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>index</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>findIndex <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> isPerfectSquare elem <span style=color:#0550ae>&amp;&amp;</span> isPerfectCube elem<span style=color:#0550ae>)</span> arrayA
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;The first element that is both a square and a cube is %d and its index is %d.&#34;</span> element index
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The first element that is both a square and a cube is 64 and its index is 62.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// ----------------------------------------------------------------------------
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Array.tryFind is like Array.find, except that its result is an option type, 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// and it returns None if no element is found. Array.tryFind should be used 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// instead of Array.find when you do not know whether a matching element is 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// in the array. Similarly, Array.tryFindIndex is like Array.findIndex except 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// that the option type is the return value. If no element is found, the option is None.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>delta</span> <span style=color:#0550ae>=</span> 1<span style=color:#0550ae>.</span>0e<span style=color:#0550ae>-</span>10
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isPerfectSquare</span> <span style=color:#0550ae>(</span>x<span style=color:#0550ae>:</span>int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>y</span> <span style=color:#0550ae>=</span> sqrt <span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> x<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    abs<span style=color:#0550ae>(</span>y <span style=color:#0550ae>-</span> round y<span style=color:#0550ae>)</span> <span style=color:#0550ae>&lt;</span> delta
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isPerfectCube</span> <span style=color:#0550ae>(</span>x<span style=color:#0550ae>:</span>int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>y</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>System</span><span style=color:#1f2328>.</span><span style=color:#24292e>Math</span><span style=color:#1f2328>.</span>Pow<span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> x<span style=color:#0550ae>,</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>/</span>3<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    abs<span style=color:#0550ae>(</span>y <span style=color:#0550ae>-</span> round y<span style=color:#0550ae>)</span> <span style=color:#0550ae>&lt;</span> delta
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>lookForCubeAndSquare</span> array1 <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>result</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>tryFind <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> isPerfectSquare elem <span style=color:#0550ae>&amp;&amp;</span> isPerfectCube elem<span style=color:#0550ae>)</span> array1
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>match</span> result <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> Some x <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;Found an element: %d&#34;</span> x
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;Failed to find a matching element.&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>lookForCubeAndSquare <span style=color:#0550ae>[|</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>lookForCubeAndSquare <span style=color:#0550ae>[|</span> 100 <span style=color:#0550ae>..</span> 1000 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>lookForCubeAndSquare <span style=color:#0550ae>[|</span> 2 <span style=color:#0550ae>..</span> 50 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Found an element: 1
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Found an element: 729
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Failed to find a matching element.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// ----------------------------------------------------------------------------
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Use Array.tryPick when you need to transform an element in addition to finding it. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The result is the first element for which the function returns the transformed 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// element as an option value, or None if no such element is found.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The following code shows the use of Array.tryPick. In this case, instead of
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// a lambda expression, several local helper functions are defined to simplify the code.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>findPerfectSquareAndCube</span> array1 <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>delta</span> <span style=color:#0550ae>=</span> 1<span style=color:#0550ae>.</span>0e<span style=color:#0550ae>-</span>10
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>isPerfectSquare</span> <span style=color:#0550ae>(</span>x<span style=color:#0550ae>:</span>int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>y</span> <span style=color:#0550ae>=</span> sqrt <span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> x<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>        abs<span style=color:#0550ae>(</span>y <span style=color:#0550ae>-</span> round y<span style=color:#0550ae>)</span> <span style=color:#0550ae>&lt;</span> delta
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>isPerfectCube</span> <span style=color:#0550ae>(</span>x<span style=color:#0550ae>:</span>int<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>y</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>System</span><span style=color:#1f2328>.</span><span style=color:#24292e>Math</span><span style=color:#1f2328>.</span>Pow<span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> x<span style=color:#0550ae>,</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>/</span>3<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>        abs<span style=color:#0550ae>(</span>y <span style=color:#0550ae>-</span> round y<span style=color:#0550ae>)</span> <span style=color:#0550ae>&lt;</span> delta
+</span></span><span style=display:flex><span>    <span style=color:#57606a>// intFunction : (float -&gt; float) -&gt; int -&gt; int
+</span></span></span><span style=display:flex><span>    <span style=color:#57606a>// Allows the use of a floating point function with integers.
+</span></span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>intFunction</span> function1 number <span style=color:#0550ae>=</span> int <span style=color:#0550ae>(</span>round <span style=color:#0550ae>(</span>function1 <span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> number<span style=color:#0550ae>)))</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>cubeRoot</span> x <span style=color:#0550ae>=</span> <span style=color:#24292e>System</span><span style=color:#1f2328>.</span><span style=color:#24292e>Math</span><span style=color:#1f2328>.</span>Pow<span style=color:#0550ae>(</span>x<span style=color:#0550ae>,</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>/</span>3<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    <span style=color:#57606a>// testElement: int -&gt; (int * int * int) option
+</span></span></span><span style=display:flex><span>    <span style=color:#57606a>// Test an element to see whether it is a perfect square and a perfect
+</span></span></span><span style=display:flex><span>    <span style=color:#57606a>// cube, and, if so, return the element, square root, and cube root
+</span></span></span><span style=display:flex><span>    <span style=color:#57606a>// as an option value. Otherwise, return None.
+</span></span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>testElement</span> elem <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>if</span> isPerfectSquare elem <span style=color:#0550ae>&amp;&amp;</span> isPerfectCube elem <span style=color:#cf222e>then</span>
+</span></span><span style=display:flex><span>            Some<span style=color:#0550ae>(</span>elem<span style=color:#0550ae>,</span> intFunction sqrt elem<span style=color:#0550ae>,</span> intFunction cubeRoot elem<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>else</span> None
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>match</span> <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>tryPick testElement array1 <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> Some <span style=color:#0550ae>(</span>n<span style=color:#0550ae>,</span> sqrt<span style=color:#0550ae>,</span> cuberoot<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;Found an element %d with square root %d and cube root %d.&#34;</span> n sqrt cuberoot
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;Did not find an element that is both a perfect square and a perfect cube.&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>findPerfectSquareAndCube <span style=color:#0550ae>[|</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>findPerfectSquareAndCube <span style=color:#0550ae>[|</span> 2 <span style=color:#0550ae>..</span> 100 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>findPerfectSquareAndCube <span style=color:#0550ae>[|</span> 100 <span style=color:#0550ae>..</span> 1000 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>findPerfectSquareAndCube <span style=color:#0550ae>[|</span> 1000 <span style=color:#0550ae>..</span> 10000 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span>findPerfectSquareAndCube <span style=color:#0550ae>[|</span> 2 <span style=color:#0550ae>..</span> 50 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Found an element 1 with square root 1 and cube root 1.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Found an element 64 with square root 8 and cube root 4.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Found an element 729 with square root 27 and cube root 9.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Found an element 4096 with square root 64 and cube root 16.
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> Did <span style=color:#0550ae>not</span> find an element that is both a perfect square <span style=color:#0550ae>and</span> a perfect cube<span style=color:#0550ae>.</span></span></span></code></pre></div><h3 id=modify-arrays>Modify arrays<a class=anchor href=#modify-arrays>#</a></h3><p>Array.set sets an element to a specified value. Array.fill sets a range of elements in an array to a specified value. The following code provides an example of Array.fill.</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>arrayFill1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[|</span> 1 <span style=color:#0550ae>..</span> 25 <span style=color:#0550ae>|]</span>
+</span></span><span style=display:flex><span><span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>fill arrayFill1 2 20 0
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> arrayFill1
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#0550ae>[|</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 23<span style=color:#0550ae>;</span> 24<span style=color:#0550ae>;</span> 25<span style=color:#0550ae>|]</span></span></span></code></pre></div><h3 id=convert-to-and-from-other-types>Convert to and from other types<a class=anchor href=#convert-to-and-from-other-types>#</a></h3><p>Array.ofList creates an array from a list. Array.ofSeq creates an array from a sequence. Array.toList and Array.toSeq convert to these other collection types from the array type.</p></article><footer class=book-footer><div class="flex flex-wrap justify-between"><div></div><div></div></div><div class="flex flex-wrap justify-between"><span><a href=/coding/f-sharp/fsharp-note-4/ class="flex align-center"><img src=/icons/backward.svg class=book-icon alt=Backward>
+<span>F# C.U.R.S.</span>
+</a></span><span><a href=/coding/f-sharp/fsharp-note-6/ class="flex align-center"><span>F# Collections 2</span>
+<img src=/icons/forward.svg class=book-icon alt=Forward></a></span></div><div class=book-comments></div><script>(function(){document.querySelectorAll("pre:has(code)").forEach(e=>{e.addEventListener("click",e.focus),e.addEventListener("copy",function(t){if(t.preventDefault(),navigator.clipboard){const t=window.getSelection().toString()||e.textContent;navigator.clipboard.writeText(t)}})})})()</script></footer><label for=menu-control class="hidden book-menu-overlay"></label></div><aside class=book-toc><div class=book-toc-content><nav id=TableOfContents><ul><li><ul><li><a href=#array>Array</a><ul><li><a href=#create-array>Create array</a></li><li><a href=#copy>Copy</a></li><li><a href=#access>Access</a></li><li><a href=#functions>Functions</a></li><li><a href=#multidimensional-arrays>Multidimensional arrays</a></li><li><a href=#slicing>Slicing</a></li><li><a href=#matrix--slicing>Matrix & slicing</a></li><li><a href=#search>Search</a></li><li><a href=#modify-arrays>Modify arrays</a></li><li><a href=#convert-to-and-from-other-types>Convert to and from other types</a></li></ul></li></ul></li></ul></nav></div></aside></main></body></html>

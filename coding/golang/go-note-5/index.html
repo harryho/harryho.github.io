@@ -1,1800 +1,234 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Hello World</title>
-    
-      <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="revised" content="2022-11-17T04:20:02 AEDT">
-<title>Error handling :: Hello World</title>
-<link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon" />
-<link href="/css/font-awesome.min.css" rel="stylesheet">
-<link href="/css/nucleus.css" rel="stylesheet">
-<link href="/theme-flex/style.css" rel="stylesheet">
-
-<link rel="stylesheet" href="/css/bootstrap.min.css">
-<script src="/js/jquery-2.x.min.js"></script>
-<script type="text/javascript">
-      var baseurl = "\/";
-</script>
-<meta name="description" content="Error handling">
-
-
-
-    
-  </head>
-  <body data-url="/coding/golang/go-note-5/">
-    
-      <header>
-  <div class="logo">
-    
-	
-  
-    <a class="baselink" href="/">Hello World</a>
-  
-
-
-  </div>
-  <div class="burger"><a href="javascript:void(0);" style="font-size:15px;">&#9776;</a></div>
-  <nav class="shortcuts">
-    <div>
-      <div class="searchbox">
-        <input data-search-input id="search-by" type="text" placeholder="Search...">
-      </div>
-      <script type="text/javascript" src="/js/lunr.min.js"></script>
-      <script type="text/javascript" src="/js/auto-complete.js"></script>
-      <link href="/css/auto-complete.css" rel="stylesheet">
-      <script type="text/javascript">
-        
-            var baseurl = "\/";
-        
-      </script>
-      <script type="text/javascript" src="/js/search.js"></script>
-    </div>
-  </nav>
-</header>
-<article>
-  <aside>
-    <ul class="menu">
-          <li data-nav-id="/" class="dd-item">
-          <a href="/">
-            <i class="fa fa-fw fa-home"></i>
-          </a>
-          </li>
-    <li data-nav-id="/projects/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/projects/">Projects</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/projects/angular-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular-crm/">
-            Angular 9 CRM Starter Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/docker-toolkits/" class="dd-item">
-        <div>
-          <a href="/projects/docker-toolkits/">
-             Docker Kits
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/python-flat-api/" class="dd-item">
-        <div>
-          <a href="/projects/python-flat-api/">
-            FlatApi - Restful API for python dev
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angular4-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular4-crm/">
-            Angular 4 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/laravel-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/laravel-mvc-starter/">
-            Laravel MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/react-crm/" class="dd-item">
-        <div>
-          <a href="/projects/react-crm/">
-            React Redux CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-admin/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-admin/">
-            Vue 2 Admin Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-crm/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-crm/">
-            Vue 2 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angularjs-webpack-es6-starter/" class="dd-item">
-        <div>
-          <a href="/projects/angularjs-webpack-es6-starter/">
-            Angularjs Webpack ES6 Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/zf2-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/zf2-mvc-starter/">
-            Zend Framework 2 MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/kube-cluster/" class="dd-item">
-        <div>
-          <a href="/projects/kube-cluster/">
-            Kubernetes Cluster in 5min
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/">Coding</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/coding/c/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/c/">C </a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/c/lcthw-lectures.1/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.1/">
-            C Lecture - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.2/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.2/">
-            C Lecture - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.3/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.3/">
-            C Lecture - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.4/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.4/">
-            C Lecture - 4
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/c-sharp/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/c-sharp/">C#</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/c-sharp/csharp-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-1/">
-            C# Console App
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-4/">
-             Generic Predicate &amp; Expression
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-2/">
-            Scheduled task with window service
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-3/">
-            Thread &amp; Task
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/db-sql/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/db-sql/">DB &amp; SQL</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/db-sql/mysql-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-2/">
-            MySql: DDL &amp; DML
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-1/">
-            MySql: Getting Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-5/">
-            MySql: JSON
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-3/">
-            MySql: SP &amp; Func
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-4/">
-            MySql: Schema &amp; Metadata
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/pgsql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/pgsql-note-1/">
-            PostgresQL Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mssql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mssql-note-1/">
-            Sql Server Note - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/f-sharp/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/f-sharp/">F#</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-1/">
-            F# Overview
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-3/">
-            F# Functions
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-4/">
-            F# C.U.R.S.
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-5/">
-            F# Collections 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-6/">
-            F# Collections 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-7/">
-            F# Collections 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-8/">
-            F# Pattern Matching
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-9/">
-            F# Active Patterns
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-10/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-10/">
-            F# Computations 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-11/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-11/">
-            F# Computations 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-12/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-12/">
-            F# Async
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-13/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-13/">
-            F# Task
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-14/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-14/">
-            F# Lazy
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-2/">
-            F# Namespace, Module &amp; Import
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/golang/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/golang/">Golang</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/golang/go-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-1/">
-            Getting started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-2/">
-            Map, Function &amp; Closure
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-3/">
-            Struct &amp; Interface
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-4/">
-            IO, Json &amp; XML
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-5/" class="dd-item active">
-        <div>
-          <a href="/coding/golang/go-note-5/">
-            Error handling
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-6/">
-            Goroutine &amp; Channel - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-7/">
-            Goroutine &amp; Channel - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-8/">
-            Packaging
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-9/">
-            Pitfalls
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-10/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-10/">
-            Template
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-20/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-20/">
-            Good practice - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-21/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-21/">
-            Good practice - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-22/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-22/">
-            Good practice - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-99/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-99/">
-            Golang snippets
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/js-ts/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/js-ts/">JS &amp; TS </a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/js-ts/js-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-1/">
-            JS &amp; ES Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-2/">
-            JS &amp; ES Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-3/">
-            JS &amp; ES Note - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-99/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-99/">
-            JS &amp; ES snippet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/ts-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/ts-note-1/">
-            TS: Basic Types
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/java/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/java/">Java</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/java/java-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-1/">
-            Java Note - 1: Enum
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-2/">
-            Java Note - 2: Concurrency
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-3/">
-            Java Note - 3: Path and Files
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-4/">
-            Java Note - 4: Date Time 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-5/">
-            Java Note - 5: Lambda 
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/python/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/python/">Python</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/python/python-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-1/">
-            Package &amp; Module
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-2/">
-            Closure &amp; Decorator
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-3/">
-            String &amp; Representation
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-4/">
-            Iteration
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-5/">
-            Inheritance &amp; Polymorphism
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-6/">
-            Collection
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-7/">
-            Exception &amp; Assertion
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-8/">
-            Context
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-9/">
-            ABC
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/rustlang/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/rustlang/">Rustlang</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/rustlang/rust-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-1/">
-            Data Types &amp; Ownership
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-2/">
-            Project, Vector, String &amp; Hashmap
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-3/">
-            Error handling
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-4/">
-            Generic Type &amp; Trait 
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/shell/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/shell/">Shell</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/shell/bash-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-1/">
-            Adv Bash - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/bash-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-2/">
-            Adv Bash - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/bash-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-3/">
-            Adv Bash - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/cron-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/cron-note-1/">
-            Cron Job Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/cron-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/shell/cron-note-2/">
-            Cron Job Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/ps-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/ps-note-1/">
-            Powershell Note - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/">Cloud</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/cloud/azure/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/azure/">Azure</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/azure/az-01-caf-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-01/">
-            Azure: CAF - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-02/">
-            Azure: CAF - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-03/">
-            Azure: CAF - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-01/">
-            Azure: RBAC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-02/">
-            Azure: RBAC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-03/">
-            Azure: RBAC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-03-app-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-03-app-01/">
-            Azure: App - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-04-cli-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-04-cli-01/">
-            Azure: CLI - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/aws/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/aws/">AWS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/aws/aws-01-iam/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-01-iam/">
-            AWS: IAM
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-1/">
-            AWS : CLI - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-2/">
-            AWS : CLI - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-3/">
-            AWS : CLI - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-1/">
-            AWS: VPC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-2/">
-            AWS: VPC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-3/">
-            AWS: VPC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-4/">
-            AWS: VPC - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-5/">
-            AWS: VPC - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-1/">
-            AWS: S3 - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-2/">
-            AWS: S3 - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-3/">
-            AWS: S3 - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-1/">
-            AWS: SQS,SNS,SES - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-2/">
-            AWS: SQS,SNS,SES - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-1/">
-            AWS: EKS - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-2/">
-            AWS: EKS - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-3/">
-            AWS: EKS - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-4/">
-            AWS: EKS - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-5/">
-            AWS: EKS - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-21-rds-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-21-rds-1/">
-            AWS: RDS - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/digito/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/digito/">Digital Ocean</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/digito/digito-note-1/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-1/">
-            DigitialOcean: Droplet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-2/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-2/">
-            DigitialOcean: Get Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-3/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-3/">
-            DigitialOcean: First Web Host
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-4/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-4/">
-            DigitialOcean: Lets Encrypt
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/hacks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/hacks/">Hacks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/hacks/windows-command-1/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-1/">
-            Windows cmd &amp; hotkey - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-2/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-2/">
-            Windows cmd &amp; hotkey - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-3/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-3/">
-            Windows cmd &amp; hotkey - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/sftp-pgp/" class="dd-item">
-        <div>
-          <a href="/hacks/sftp-pgp/">
-            SFTP &amp; GPG 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/git-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/git-notes/">
-            Git Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/cass-note/" class="dd-item">
-        <div>
-          <a href="/hacks/cass-note/">
-            Cassandra Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/php-debug/" class="dd-item">
-        <div>
-          <a href="/hacks/php-debug/">
-            Debug PHP with Free IDE
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/docker-note/" class="dd-item">
-        <div>
-          <a href="/hacks/docker-note/">
-            Docker Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/qemu-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/qemu-notes/">
-            Qemu &amp; Virtual Machine
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/vbox-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/vbox-notes/">
-            VirtualBox Notes
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/management/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/management/">Management</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/management/cmmi/" class="dd-item">
-        <div>
-          <a href="/management/cmmi/">
-            CMMI
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cmmi_v2/" class="dd-item">
-        <div>
-          <a href="/management/cmmi_v2/">
-            CMMI 2.0
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cobit_5/" class="dd-item">
-        <div>
-          <a href="/management/cobit_5/">
-            COBIT 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/scrum_vs_kanban/" class="dd-item">
-        <div>
-          <a href="/management/scrum_vs_kanban/">
-            Scrum VS Kanban
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/os/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/os/">OS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/os/ubuntu-desktop-20/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-20/">
-            Ubuntu Desktop 20 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/amazon-linux-2/" class="dd-item">
-        <div>
-          <a href="/os/amazon-linux-2/">
-            Amazon Linux 2 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-strongswam/" class="dd-item">
-        <div>
-          <a href="/os/vpn-strongswam/">
-            VPN StrongSwam setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-vyos/" class="dd-item">
-        <div>
-          <a href="/os/vpn-vyos/">
-            VPN VyOS setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/dual-boot-win10-ubuntu18/" class="dd-item">
-        <div>
-          <a href="/os/dual-boot-win10-ubuntu18/">
-            Dual Boot Windows 10 &amp; Ubuntu 18
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-18/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-18/">
-            Ubuntu Desktop 18 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/raspberrypi-notes/" class="dd-item">
-        <div>
-          <a href="/os/raspberrypi-notes/">
-            Raspberry Pi setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/lubuntu16-desktop/" class="dd-item">
-        <div>
-          <a href="/os/lubuntu16-desktop/">
-            Lubuntu 16 desktop
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/grub-trouble-shooting/" class="dd-item">
-        <div>
-          <a href="/os/grub-trouble-shooting/">
-            Grub Trouble Shooting
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-16/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-16/">
-            Ubuntu 16 server note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-server-7/" class="dd-item">
-        <div>
-          <a href="/os/centos-server-7/">
-            CentOS 7 Server
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-14/">
-            Ubuntu 14 -- server setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14/">
-            Ubuntu 14 -- desktop setup &amp; dual boot 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14-extra-tools/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14-extra-tools/">
-            Ubuntu 14 -- desktop, extra tools
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/mac-intel64/" class="dd-item">
-        <div>
-          <a href="/os/mac-intel64/">
-            Macbook Notes - Intel X64
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-fedora-desktop/" class="dd-item">
-        <div>
-          <a href="/os/centos-fedora-desktop/">
-            CentOS 6/7 Multi-Boot Setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/neovim/" class="dd-item">
-        <div>
-          <a href="/os/neovim/">
-            NeoVim
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/powershell-7/" class="dd-item">
-        <div>
-          <a href="/os/powershell-7/">
-            PowerShell 7
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/windows-terminal/" class="dd-item">
-        <div>
-          <a href="/os/windows-terminal/">
-            Windows Terminal
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/blogs/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/blogs/">Blogs</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-        </ul>
-    </li>
-    <li data-nav-id="/frameworks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/frameworks/">Frameworks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/frameworks/cntk-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/cntk-notes-1/">
-            CNTK Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-1/">
-            Tensorflow Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-2/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-2/">
-            Tensorflow Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/php-web/" class="dd-item">
-        <div>
-          <a href="/frameworks/php-web/">
-            PHP Web Framework
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/python-django/" class="dd-item">
-        <div>
-          <a href="/frameworks/python-django/">
-            Python Web Framework
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-
-
-
-
-    </ul>
-    <section>
-    </section>
-  </aside>
-  <section class="page">
-    
-    <div class="nav-select">
-      <center>Navigation : 
-        <select onchange="javascript:location.href = this.value;">
-          
-    <option value="/projects/" >
-   Projects</option>
-    <option value="/coding/" >
-   Coding</option> 
-    <option value="/coding/c/" >
-  - 
-   C </option>
-    <option value="/coding/c-sharp/" >
-  - 
-   C#</option>
-    <option value="/coding/db-sql/" >
-  - 
-   DB &amp; SQL</option>
-    <option value="/coding/f-sharp/" >
-  - 
-   F#</option>
-    <option value="/coding/golang/" >
-  - 
-   Golang</option> 
-      <option value="/coding/golang/go-note-1/" >-- Getting started</option>
-      <option value="/coding/golang/go-note-2/" >-- Map, Function &amp; Closure</option>
-      <option value="/coding/golang/go-note-3/" >-- Struct &amp; Interface</option>
-      <option value="/coding/golang/go-note-4/" >-- IO, Json &amp; XML</option>
-      <option value="/coding/golang/go-note-5/"  selected>-- Error handling</option>
-      <option value="/coding/golang/go-note-6/" >-- Goroutine &amp; Channel - 1</option>
-      <option value="/coding/golang/go-note-7/" >-- Goroutine &amp; Channel - 2</option>
-      <option value="/coding/golang/go-note-8/" >-- Packaging</option>
-      <option value="/coding/golang/go-note-9/" >-- Pitfalls</option>
-      <option value="/coding/golang/go-note-10/" >-- Template</option>
-      <option value="/coding/golang/go-note-20/" >-- Good practice - 1</option>
-      <option value="/coding/golang/go-note-21/" >-- Good practice - 2</option>
-      <option value="/coding/golang/go-note-22/" >-- Good practice - 3</option>
-      <option value="/coding/golang/go-note-99/" >-- Golang snippets</option>
-  
-    <option value="/coding/js-ts/" >
-  - 
-   JS &amp; TS </option>
-    <option value="/coding/java/" >
-  - 
-   Java</option>
-    <option value="/coding/python/" >
-  - 
-   Python</option>
-    <option value="/coding/rustlang/" >
-  - 
-   Rustlang</option>
-    <option value="/coding/shell/" >
-  - 
-   Shell</option>
-  
-    <option value="/cloud/" >
-   Cloud</option>
-    <option value="/hacks/" >
-   Hacks</option>
-    <option value="/management/" >
-   Management</option>
-    <option value="/os/" >
-   OS</option>
-    <option value="/blogs/" >
-   Blogs</option>
-    <option value="/frameworks/" >
-   Frameworks</option>
-
-
-
-        </select>
-      </center>
-    </div>
-
-
-    
-
-
-    
-    
-    
-<div class="main-page">
-    <div class="flex-item main-content">
-            <h1>Error handling</h1>
-        
-
-<h3 id="error-handling">Error handling</h3>
-
-<ul>
-<li><p>Go does not have an exception mechanism, like the try/catch in Java or .NET for instance: you cannot throw exceptions. Instead it has a defer-panic-and-recover mechanism.</p></li>
-
-<li><p>The Go way to handle errors is for functions and methods to return an error object as their only or last return value—or nil if no error occurred—and for calling functions to always check the error they receive.</p></li>
-
-<li><p>Handle the errors and return from the function in which the error occurred with an error message to the user: that way if something does go wrong, your program will continue to function and the user will be notified. The purpose of panic-and-recover is to deal with genuinely exceptional (so unexpected) problems and not with normal errors.</p></li>
-
-<li><p>The idiomatic way in Go to detect and report error-conditions</p>
-
-<ul>
-<li>A function which can result in an error returns two variables, a value and an error-code; the latter is nil in case of success, and != nil in case of an error-condition.</li>
-<li>After the function call the error is checked, in case of an error ( if error != nil) the execution of the actual function (or if necessary the entire program) is stopped.</li>
-</ul></li>
-</ul>
-
-<p><strong>!!Never ignore errors, because ignoring them can lead to program crashes!!</strong></p>
-
-<h4 id="error-interface">Error interface</h4>
-
-<ul>
-<li><p>Go has a predefined error interface type:</p>
-
-<pre><code class="language-go">type error interface {
-    Error() string
-}
-</code></pre></li>
-
-<li><p>Defining errors</p>
-
-<pre><code class="language-go">err := errors.New(&quot;math - square root of negative number&quot;)
-</code></pre></li>
-
-<li><p>Making an error-object with fmt</p>
-
-<pre><code class="language-go">if f &lt; 0 {
-    return 0, fmt.Errorf(&quot;math: square root of negative number %g&quot;, f)
-}
-</code></pre></li>
-</ul>
-
-<h3 id="run-time-exceptions-panicking">Run-time exceptions &amp; panicking</h3>
-
-<ul>
-<li><p>When execution errors occur, such as attempting to index an array out of bounds or a type assertion failing, the Go runtime triggers a run-time panic with a value of the interface type runtime.Error, and the program crashes with a message of the error; this value has a RuntimeError()-method, to distinguish it from a normal error.</p></li>
-
-<li><p>A panic can also be initiated from code with the panic function is used, which effectively creates a run-time error that will stop the program. It takes 1 argument of any type, usually a string, to be printed out when the program dies. The Go runtime takes care to stop the program and issuing some debug information.</p></li>
-
-<li><p>If panic is called from a nested function, it immediately stops execution of the current function, all defer statements are guaranteed to execute and then control is given to the function caller, which receives this call to panic. This bubbles up to the top level, executing defers, and at the top of the stack the program crashes and the error condition is reported on the command-line using the value given to panic: this termination sequence is called <strong>panicking</strong>.</p></li>
-</ul>
-
-<h3 id="error-handling-panicking-in-custom-package">Error-handling &amp; panicking in custom package</h3>
-
-<ul>
-<li><p>Best practice for custom package</p>
-
-<p>a. Always recover from panic in your package: no explicit panic() should be allowed to cross a package boundary</p>
-
-<p>b. Return errors as error values to the callers of your package.</p></li>
-
-<li><p>Sample</p>
-
-<ul>
-<li><p>Parse package</p>
-
-<pre><code class="language-go">package parse
-import (
-    &quot;fmt&quot;
-    &quot;strings&quot;
-    &quot;strconv&quot;
-)
-// A ParseError indicates an error in converting a word into an integer.
-type ParseError struct {
-    Index int // The index into the space-separated list of words.
-    Word string // The word that generated the parse error.
-    // The raw error that precipitated this error, if any.
-    Error err
-}
-// String returns a human-readable error message.
-func (e *ParseError) String() string {
-    return fmt.Sprintf(&quot;pkg parse: error parsing %q as int&quot;, e.Word)
-}
-// Parse parses the space-separated words in in put as integers.
-func Parse(input string) (numbers []int, err error) {
-    defer func() {
-        if r := recover(); r != nil {
-            var ok bool
-            err, ok = r.(error)
-            if !ok {
-            err = fmt.Errorf(&quot;pkg: %v&quot;, r)
-            }
-        }
-    }()
-    fields := strings.Fields(input)
-    numbers = fields2numbers(fields) // here panic can occur
-    return
-}
-            
-func fields2numbers(fields []string) (numbers []int) {
-    if len(fields) == 0 {
-        panic(&quot;no words to parse&quot;)
-    }
-    for idx, field := range fields {
-        num, err := strconv.Atoi(field)
-        if err != nil {
-        panic(&amp;ParseError{idx, field, err})
-        }
-    numbers = append(numbers, num)
-}
-return
-}
-</code></pre></li>
-
-<li><p>main package</p>
-
-<pre><code class="language-go">func main() {
-    var examples = []string{
-        &quot;1 2 3 4 5&quot;,
-        &quot;100 50 25 12.5 6.25&quot;,
-        &quot;2 + 2 = 4&quot;,
-        &quot;1st class&quot;,
-        &quot;&quot;
-    }
-
-    for _, ex := range examples {
-        fmt.Printf(&quot;Parsing %q:\n &quot;, ex)
-        nums, err := parse.Parse(ex)
-        if err != nil {
-            // here String() method from ParseError is used
-            fmt.Println(err)
-        continue
-    }
-
-    fmt.Println(nums)
-}
-
-/* Output:
-    Parsing &quot;w1 2 3 4 5&quot;:
-    360
-    Ivo Balbaert
-    [1 2 3 4 5]
-    Parsing &quot;100 50 25 12.5 6.25&quot;:
-    pkg parse: error parsing &quot;12.5&quot; as int
-    Parsing &quot;2 + 2 = 4&quot;:
-    pkg parse: error parsing &quot;+&quot; as int
-    Parsing &quot;1st class&quot;:
-    pkg parse: error parsing &quot;1st&quot; as int
-    Parsing &quot;&quot;:
-    pkg: no words to parse
-*/
-
-</code></pre></li>
-</ul></li>
-</ul>
-
-<h3 id="recover">Recover</h3>
-
-<ul>
-<li><p>recover is only useful when called inside a deferred function (see § 6.4) : it then retrieves the error value passed through the call of panic; when used in normal execution a call to recover will return nil and have no other effect.</p></li>
-
-<li><p>Summarized: panic causes the stack to unwind until a deferred recover() is found or the program terminates</p></li>
-</ul>
-
-<h4 id="similar-try-catch-block-in-go">Similar try-catch block in Go</h4>
-
-<pre><code class="language-go">func protect(g func()) {
-    defer func() {
-        log.Println(&quot;done&quot;)
-        // Println executes normally even if there is a panic
-        if err := recover(); err != nil {
-          log.Printf(&quot;run time panic: %v&quot;, err)
-        }
-    }()
-    log.Println(&quot;start&quot;)
-    g() // possible runtime-error
-}
-</code></pre>
-
-<h4 id="sample-of-panic-defer-recover">Sample of panic, defer &amp; recover</h4>
-
-<pre><code class="language-go">func badCall() {
-    panic(&quot;bad end&quot;)
-}
-
-func test() {
-    defer func() {
-        if e := recover(); e != nil {
-            fmt.Printf(&quot;Panicking %s\r\n&quot;, e)
-        }
-    }()
-    badCall()
-    fmt.Printf(&quot;After bad call\r\n&quot;)
-}
-
-func main() {
-    fmt.Printf(&quot;Calling test\r\n&quot;)
-    test()
-    fmt.Printf(&quot;Test completed\r\n&quot;)
-}
-</code></pre>
-
-<h3 id="an-error-handling-scheme-with-closures">An error-handling scheme with closures</h3>
-
-<ul>
-<li><p>Combining the defer/panic/recover mechanism with closures can result in a far more elegant scheme that we will now discuss. However it is only applicable when all functions have the same signature, which is rather restrictive.</p></li>
-
-<li><p>The scheme uses 2 helper functions:</p>
-
-<p>i) check: a function which tests whether an error occurred, and panics if so:</p>
-
-<pre><code class="language-go">func check(err error) { if err != nil { panic(err) } }
-</code></pre>
-
-<p>ii) errorhandler: this is a wrapper function. It takes a function fn of our type fType1 and returns such a function by calling fn. However it contains the defer/recover mechanism</p>
-
-<pre><code class="language-go">func errorHandler(fn fType1) fType1 {
-    return func(a type1, b type2) {
-        defer func() {
-        if e, ok := recover().(error); ok {
-           log.Printf(&quot;run time panic: %v&quot;, err)
-
-        }
-        }()
-        fn(a, b)
-    }
-}
-</code></pre></li>
-</ul>
-
-<h3 id="start-external-program">Start external program</h3>
-
-<pre><code class="language-go">func main() {
-    // 1) os.StartProcess //
-    /*********************/
-    /* Linux: */
-    env := os.Environ()
-    procAttr := &amp;os.ProcAttr{
-        Env: env,
-        Files: []*os.File{
-            os.Stdin,
-            os.Stdout,
-            os.Stderr,
-        },
-    }
-    pid, err := os.StartProcess(&quot;/bin/ls&quot;, []string{&quot;ls&quot;, &quot;-l&quot;}, procAttr)
-    if err != nil {
-        fmt.Printf(&quot;Error %v starting process!&quot;, err) //
-        os.Exit(1)
-    }
-    fmt.Printf(&quot;The process id is %v&quot;, pid)
-    /* Output:
-    The process id is &amp;{21275 0 0 {{0 0} 0 0 0 0}}The process id is &amp;{21276 0 0 {{0 0} 0 0 0 0}}total 54
-    -rwxrwxrwx 1 root root   250 Sep 21 19:33 csv_data.txt
-    -rwxrwxrwx 1 root root 25227 Oct  4 23:34 hello.go
-    -rwxrwxrwx 1 root root  6708 Sep 21 10:25 hello.go.txt
-    -rwxrwxrwx 1 root root   130 Sep 21 11:08 output.txt
-    -rwxrwxrwx 1 root root  8898 Sep 21 12:10 target_hello.txt
-    -rwxrwxrwx 1 root root  1619 Sep 22 14:40 urlshorten.go.txt
-    -rwxrwxrwx 1 root root   182 Sep 21 13:50 vcard.json
-    */
-    // 2nd example: show all processes
-    pid, err = os.StartProcess(&quot;/bin/ps&quot;, []string{&quot;-e&quot;, &quot;opid,ppid,comm&quot;}, procAttr)
-    if err != nil {
-        fmt.Printf(&quot;Error %v starting process!&quot;, err) //
-        os.Exit(1)
-    }
-    fmt.Printf(&quot;The process id is %v&quot;, pid)
-    // 2) cmd.Run //
-    /***************/
-    cmd := exec.Command(&quot;gedit&quot;) // this opens a gedit-window
-    err = cmd.Run()
-    if err != nil {
-        fmt.Printf(&quot;Error %v executing command!&quot;, err)
-        os.Exit(1)
-    }
-    fmt.Printf(&quot;The command is %v&quot;, cmd)
-}
-</code></pre>
-
-<h3 id="testing">Testing</h3>
-
-<ul>
-<li><p>Table-driven test</p>
-
-<pre><code class="language-go">var tests = [] struct {
-    in
-    // Test table
-    string
-    out string
-}{
-    {&quot;in1&quot;, &quot;exp1&quot;},
-    {&quot;in2&quot;, &quot;exp2&quot;},
-    {&quot;in3&quot;, &quot;exp3&quot;},
-// ....
-}
-
-func verify(t *testing.T, testnum int, testcase, input, output, expected string) {
-    if input != output {
-        t.Errorf(&quot;%d. %s with input = %s: output %s != %s&quot;, testnum, testcase, input, output, expected)
-    }
-}
-
-func TestFunction(t *testing.T) {
-    for i, tt := range tests {
-        s := FuncToBeTested(tt.in)
-        verify(t, i, &quot;FuncToBeTested: &quot;, tt.in, s, tt.out)
-    }
-}
-</code></pre></li>
-</ul>
-
-    </div>
-
-    <div class="toc toc-fixed" >
-        <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li>
-<ul>
-<li><a href="#error-handling">Error handling</a>
-<ul>
-<li><a href="#error-interface">Error interface</a></li>
-</ul></li>
-<li><a href="#run-time-exceptions-panicking">Run-time exceptions &amp; panicking</a></li>
-<li><a href="#error-handling-panicking-in-custom-package">Error-handling &amp; panicking in custom package</a></li>
-<li><a href="#recover">Recover</a>
-<ul>
-<li><a href="#similar-try-catch-block-in-go">Similar try-catch block in Go</a></li>
-<li><a href="#sample-of-panic-defer-recover">Sample of panic, defer &amp; recover</a></li>
-</ul></li>
-<li><a href="#an-error-handling-scheme-with-closures">An error-handling scheme with closures</a></li>
-<li><a href="#start-external-program">Start external program</a></li>
-<li><a href="#testing">Testing</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-    </div>
-
-</div>
-
-    
-    
-        <div class="chevrons">
-    <div id="navigation">
-<a class="nav nav-prev" href="/coding/golang/go-note-4/" title="IO, Json &amp; XML"> <i class="fa fa-chevron-left"></i><label>IO, Json &amp; XML</label></a>
-    <a class="nav nav-next" href="/coding/golang/go-note-6/" title="Goroutine &amp; Channel - 1" style="margin-right: 0px;"><label>Goroutine &amp; Channel - 1</label><i class="fa fa-chevron-right"></i></a></div>
-  </div>
-
-  </section>
-</article>
-
-<footer>
-
-<div class="footline">
-    
-
-    
-
-    
-
-    
-  </div>
-
-
-	<div>
-
-
-  
-    
-  
-
-
-
-	</div>
-</footer>
-
-<script src="/js/clipboard.min.js"></script>
-
-<link href="/css/featherlight.min.css" rel="stylesheet">
-<script src="/js/featherlight.min.js"></script>
-
-
-<link href="/css/github.css" rel="stylesheet">
-<script src="/js/highlight.pack.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
-
-
-<script src="/theme-flex/script.js"></script>
-
-
-    
-
-    
-    
-
-    
-  </body>
-</html>
+<!doctype html><html lang=en-us dir=ltr><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Error handling"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#2e3440"><meta name=color-scheme content="light dark"><meta property="og:url" content="https://harryho.github.io/coding/golang/go-note-5/"><meta property="og:site_name" content="Hello World"><meta property="og:title" content="Error handling"><meta property="og:description" content="Error handling"><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="coding"><meta itemprop=name content="Error handling"><meta itemprop=description content="Error handling"><meta itemprop=wordCount content="1378"><title>Error handling • Hello World</title><link rel=icon href=/favicon.png><link rel=manifest href=/manifest.json><link rel=canonical href=https://harryho.github.io/coding/golang/go-note-5/><link rel=stylesheet href=/book.min.98c83e4c8e1c8661368bcb29bbaf4dcc9d31b8164f76aae322d82d86a9750c65.css integrity="sha256-mMg+TI4chmE2i8spu69NzJ0xuBZPdqrjItgthql1DGU=" crossorigin=anonymous><script defer type=module src=/en.search.min.7fbf4187066da394b8f1623db39e68e7c532d306bfaaa7c87d8699c8fc0c4108.js integrity="sha256-f79BhwZto5S48WI9s55o58Uy0wa/qqfIfYaZyPwMQQg=" crossorigin=anonymous></script></head><body dir=ltr class="book-kind-page book-type-coding"><input type=checkbox class="hidden toggle" id=menu-control>
+<input type=checkbox class="hidden toggle" id=toc-control><main class="container flex"><aside class=book-menu><div class=book-menu-content><nav><h2 class=book-brand><a class="flex align-center" href=/><span>Hello World</span></a></h2><div class="book-search hidden"><input id=book-search-input type=text placeholder=Search aria-label=Search maxlength=64><div class="book-search-spinner hidden"></div><ul id=book-search-results></ul></div><script>document.querySelector(".book-search").classList.remove("hidden")</script><ul><li><input type=checkbox id=section-328d31d9ab50bee217cc1d58cf0ed075 class=toggle>
+<label for=section-328d31d9ab50bee217cc1d58cf0ed075 class=flex><a role=button>Projects</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/projects/angular-crm/>Angular 9 CRM Starter Project</a></li><li><a href=/projects/docker-toolkits/>Docker Kits</a></li><li><a href=/projects/python-flat-api/>FlatApi - Restful API for python dev</a></li><li><a href=/projects/angular4-crm/>Angular 4 CRM Project</a></li><li><a href=/projects/laravel-mvc-starter/>Laravel MVC Starter</a></li><li><a href=/projects/react-crm/>React Redux CRM Project</a></li><li><a href=/projects/vue2-admin/>Vue 2 Admin Project</a></li><li><a href=/projects/vue2-crm/>Vue 2 CRM Project</a></li><li><a href=/projects/angularjs-webpack-es6-starter/>Angularjs Webpack ES6 Starter</a></li><li><a href=/projects/zf2-mvc-starter/>Zend Framework 2 MVC Starter</a></li><li><a href=/projects/kube-cluster/>Kubernetes Cluster in 5min</a></li></ul></li><li><input type=checkbox id=section-e90097db3d10590e80ba50d5e059d74c class=toggle checked>
+<label for=section-e90097db3d10590e80ba50d5e059d74c class=flex><a role=button>Coding</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-44cae73f83a3fb1a492b51eb9eba1a65 class=toggle>
+<label for=section-44cae73f83a3fb1a492b51eb9eba1a65 class=flex><a role=button>C </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c/lcthw-lectures.1/>C Lecture - 1</a></li><li><a href=/coding/c/lcthw-lectures.2/>C Lecture - 2</a></li><li><a href=/coding/c/lcthw-lectures.3/>C Lecture - 3</a></li><li><a href=/coding/c/lcthw-lectures.4/>C Lecture - 4</a></li></ul></li><li><input type=checkbox id=section-14eb704834f6c07546758317002ab570 class=toggle>
+<label for=section-14eb704834f6c07546758317002ab570 class=flex><a role=button>C#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c-sharp/csharp-note-1/>C# Console App</a></li><li><a href=/coding/c-sharp/csharp-note-4/>Generic Predicate & Expression</a></li><li><a href=/coding/c-sharp/csharp-note-2/>Scheduled task with window service</a></li><li><a href=/coding/c-sharp/csharp-note-3/>Thread & Task</a></li></ul></li><li><input type=checkbox id=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=toggle>
+<label for=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=flex><a role=button>DB & SQL</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/db-sql/mysql-note-2/>MySql: DDL & DML</a></li><li><a href=/coding/db-sql/mysql-note-1/>MySql: Getting Started</a></li><li><a href=/coding/db-sql/mysql-note-5/>MySql: JSON</a></li><li><a href=/coding/db-sql/mysql-note-4/>MySql: Schema & Metadata</a></li><li><a href=/coding/db-sql/mysql-note-3/>MySql: SP & Func</a></li><li><a href=/coding/db-sql/pgsql-note-1/>PostgresQL Note - 1</a></li><li><a href=/coding/db-sql/mssql-note-1/>Sql Server Note - 1</a></li></ul></li><li><input type=checkbox id=section-b548e403c040b9a188f0832480ed0b9a class=toggle>
+<label for=section-b548e403c040b9a188f0832480ed0b9a class=flex><a role=button>F#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/f-sharp/fsharp-note-1/>F# Overview</a></li><li><a href=/coding/f-sharp/fsharp-note-3/>F# Functions</a></li><li><a href=/coding/f-sharp/fsharp-note-4/>F# C.U.R.S.</a></li><li><a href=/coding/f-sharp/fsharp-note-5/>F# Collections 1</a></li><li><a href=/coding/f-sharp/fsharp-note-6/>F# Collections 2</a></li><li><a href=/coding/f-sharp/fsharp-note-7/>F# Collections 3</a></li><li><a href=/coding/f-sharp/fsharp-note-8/>F# Pattern Matching</a></li><li><a href=/coding/f-sharp/fsharp-note-9/>F# Active Patterns</a></li><li><a href=/coding/f-sharp/fsharp-note-10/>F# Computations 1</a></li><li><a href=/coding/f-sharp/fsharp-note-11/>F# Computations 2</a></li><li><a href=/coding/f-sharp/fsharp-note-12/>F# Async</a></li><li><a href=/coding/f-sharp/fsharp-note-13/>F# Task</a></li><li><a href=/coding/f-sharp/fsharp-note-14/>F# Lazy</a></li><li><a href=/coding/f-sharp/fsharp-note-2/>F# Namespace, Module & Import</a></li></ul></li><li><input type=checkbox id=section-630f420fd1d9da54823f97bd9d00c5bd class=toggle checked>
+<label for=section-630f420fd1d9da54823f97bd9d00c5bd class=flex><a role=button>Golang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/golang/go-note-1/>Getting started</a></li><li><a href=/coding/golang/go-note-2/>Map, Function & Closure</a></li><li><a href=/coding/golang/go-note-3/>Struct & Interface</a></li><li><a href=/coding/golang/go-note-4/>IO, Json & XML</a></li><li><a href=/coding/golang/go-note-5/ class=active>Error handling</a></li><li><a href=/coding/golang/go-note-6/>Goroutine & Channel - 1</a></li><li><a href=/coding/golang/go-note-7/>Goroutine & Channel - 2</a></li><li><a href=/coding/golang/go-note-8/>Packaging</a></li><li><a href=/coding/golang/go-note-9/>Pitfalls</a></li><li><a href=/coding/golang/go-note-10/>Template</a></li><li><a href=/coding/golang/go-note-20/>Good practice - 1</a></li><li><a href=/coding/golang/go-note-21/>Good practice - 2</a></li><li><a href=/coding/golang/go-note-22/>Good practice - 3</a></li><li><a href=/coding/golang/go-note-99/>Golang snippets</a></li></ul></li><li><input type=checkbox id=section-99b0d6c3c333fb1831a183fdbaf10d94 class=toggle>
+<label for=section-99b0d6c3c333fb1831a183fdbaf10d94 class=flex><a role=button>Java</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/java/java-note-1/>Java Note - 1: Enum</a></li><li><a href=/coding/java/java-note-2/>Java Note - 2: Concurrency</a></li><li><a href=/coding/java/java-note-3/>Java Note - 3: Path and Files</a></li><li><a href=/coding/java/java-note-4/>Java Note - 4: Date Time</a></li><li><a href=/coding/java/java-note-5/>Java Note - 5: Lambda</a></li><li><a href=/coding/java/java-note-7/>Java Note - 7: Stream API</a></li><li><a href=/coding/java/java-note-6/>Java Note - Part 6: Lambda & Collection</a></li></ul></li><li><input type=checkbox id=section-811d6e7fe85c396961a313cc13b43771 class=toggle>
+<label for=section-811d6e7fe85c396961a313cc13b43771 class=flex><a role=button>JS & TS </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/js-ts/js-note-1/>JS & ES Note - 1</a></li><li><a href=/coding/js-ts/js-note-2/>JS & ES Note - 2</a></li><li><a href=/coding/js-ts/js-note-3/>JS & ES Note - 3</a></li><li><a href=/coding/js-ts/js-note-99/>JS & ES snippet</a></li><li><a href=/coding/js-ts/ts-note-1/>TS: Basic Types</a></li></ul></li><li><input type=checkbox id=section-d33dd52f2d835ac0e3347e965ca14ff1 class=toggle>
+<label for=section-d33dd52f2d835ac0e3347e965ca14ff1 class=flex><a role=button>Python</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/python/python-note-1/>Package & Module</a></li><li><a href=/coding/python/python-note-2/>Closure & Decorator</a></li><li><a href=/coding/python/python-note-3/>String & Representation</a></li><li><a href=/coding/python/python-note-4/>Iteration</a></li><li><a href=/coding/python/python-note-5/>Inheritance & Polymorphism</a></li><li><a href=/coding/python/python-note-6/>Collection</a></li><li><a href=/coding/python/python-note-7/>Exception & Assertion</a></li><li><a href=/coding/python/python-note-8/>Context</a></li><li><a href=/coding/python/python-note-9/>ABC</a></li></ul></li><li><input type=checkbox id=section-97e5aeaa573248d76372435910fc092b class=toggle>
+<label for=section-97e5aeaa573248d76372435910fc092b class=flex><a role=button>Rustlang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/rustlang/rust-note-1/>Data Types & Ownership</a></li><li><a href=/coding/rustlang/rust-note-2/>Project, Vector, String & Hashmap</a></li><li><a href=/coding/rustlang/rust-note-3/>Error handling</a></li><li><a href=/coding/rustlang/rust-note-4/>Generic Type & Trait</a></li></ul></li><li><input type=checkbox id=section-fb23e39152c5202b99b5c5c9d20c686d class=toggle>
+<label for=section-fb23e39152c5202b99b5c5c9d20c686d class=flex><a role=button>Shell</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/shell/bash-note-1/>Adv Bash - 1</a></li><li><a href=/coding/shell/bash-note-2/>Adv Bash - 2</a></li><li><a href=/coding/shell/bash-note-3/>Adv Bash - 3</a></li><li><a href=/coding/shell/cron-note-1/>Cron Job Note - 1</a></li><li><a href=/coding/shell/cron-note-2/>Cron Job Note - 2</a></li><li><a href=/coding/shell/ps-note-1/>Powershell Note - 1</a></li></ul></li></ul></li><li><input type=checkbox id=section-f388df9afcd67e5276af7e7137d32e59 class=toggle>
+<label for=section-f388df9afcd67e5276af7e7137d32e59 class=flex><a role=button>Cloud</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-3b088f78217be821a2da8c4021930d0b class=toggle>
+<label for=section-3b088f78217be821a2da8c4021930d0b class=flex><a role=button>Azure</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/azure/az-01-caf-01/>Azure: CAF - 1</a></li><li><a href=/cloud/azure/az-01-caf-02/>Azure: CAF - 2</a></li><li><a href=/cloud/azure/az-01-caf-03/>Azure: CAF - 3</a></li><li><a href=/cloud/azure/az-02-rbac-01/>Azure: RBAC - 1</a></li><li><a href=/cloud/azure/az-02-rbac-02/>Azure: RBAC - 2</a></li><li><a href=/cloud/azure/az-02-rbac-03/>Azure: RBAC - 3</a></li><li><a href=/cloud/azure/az-03-app-01/>Azure: App - 1</a></li><li><a href=/cloud/azure/az-04-cli-01/>Azure: CLI - 1</a></li></ul></li><li><input type=checkbox id=section-f0d166f391c899a89abda646edc5bbdc class=toggle>
+<label for=section-f0d166f391c899a89abda646edc5bbdc class=flex><a role=button>AWS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/aws/aws-01-iam/>AWS: IAM</a></li><li><a href=/cloud/aws/aws-02-cli-1/>AWS : CLI - 1</a></li><li><a href=/cloud/aws/aws-02-cli-2/>AWS : CLI - 2</a></li><li><a href=/cloud/aws/aws-02-cli-3/>AWS : CLI - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-1/>AWS: VPC - 1</a></li><li><a href=/cloud/aws/aws-03-vpc-2/>AWS: VPC - 2</a></li><li><a href=/cloud/aws/aws-03-vpc-3/>AWS: VPC - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-4/>AWS: VPC - 4</a></li><li><a href=/cloud/aws/aws-03-vpc-5/>AWS: VPC - 5</a></li><li><a href=/cloud/aws/aws-04-s3-1/>AWS: S3 - 1</a></li><li><a href=/cloud/aws/aws-04-s3-2/>AWS: S3 - 2</a></li><li><a href=/cloud/aws/aws-04-s3-3/>AWS: S3 - 3</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-1/>AWS: SQS,SNS,SES - 1</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-2/>AWS: SQS,SNS,SES - 2</a></li><li><a href=/cloud/aws/aws-11-eks-1/>AWS: EKS - 1</a></li><li><a href=/cloud/aws/aws-11-eks-2/>AWS: EKS - 2</a></li><li><a href=/cloud/aws/aws-11-eks-3/>AWS: EKS - 3</a></li><li><a href=/cloud/aws/aws-11-eks-4/>AWS: EKS - 4</a></li><li><a href=/cloud/aws/aws-11-eks-5/>AWS: EKS - 5</a></li><li><a href=/cloud/aws/aws-21-rds-1/>AWS: RDS - 1</a></li></ul></li><li><input type=checkbox id=section-701e488edfe5f18ca08cd2c7e58f94c1 class=toggle>
+<label for=section-701e488edfe5f18ca08cd2c7e58f94c1 class=flex><a role=button>Digital Ocean</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/digito/digito-note-1/>DigitialOcean: Droplet</a></li><li><a href=/cloud/digito/digito-note-2/>DigitialOcean: Get Started</a></li><li><a href=/cloud/digito/digito-note-3/>DigitialOcean: First Web Host</a></li><li><a href=/cloud/digito/digito-note-4/>DigitialOcean: Lets Encrypt</a></li></ul></li></ul></li><li><input type=checkbox id=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=toggle>
+<label for=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=flex><a role=button>Hacks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/hacks/windows-command-1/>Windows cmd & hotkey - 1</a></li><li><a href=/hacks/windows-command-2/>Windows cmd & hotkey - 2</a></li><li><a href=/hacks/windows-command-3/>Windows cmd & hotkey - 3</a></li><li><a href=/hacks/sftp-pgp/>SFTP & GPG</a></li><li><a href=/hacks/git-notes/>Git Practices</a></li><li><a href=/hacks/cass-note/>Cassandra Practices</a></li><li><a href=/hacks/php-debug/>Debug PHP with Free IDE</a></li><li><a href=/hacks/docker-note/>Docker Practices</a></li><li><a href=/hacks/qemu-notes/>Qemu & Virtual Machine</a></li><li><a href=/hacks/vbox-notes/>VirtualBox Notes</a></li></ul></li><li><input type=checkbox id=section-fceffd2b5b814a5f5e2986a01409a44f class=toggle>
+<label for=section-fceffd2b5b814a5f5e2986a01409a44f class=flex><a role=button>Management</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/management/cmmi/>CMMI</a></li><li><a href=/management/cmmi_v2/>CMMI 2.0</a></li><li><a href=/management/cobit_5/>COBIT 5</a></li><li><a href=/management/scrum_vs_kanban/>Scrum VS Kanban</a></li></ul></li><li><input type=checkbox id=section-b14578cd05988fcc949754d5145f4ace class=toggle>
+<label for=section-b14578cd05988fcc949754d5145f4ace class=flex><a role=button>OS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/os/ubuntu-desktop-20/>Ubuntu Desktop 20 LTS note</a></li><li><a href=/os/amazon-linux-2/>Amazon Linux 2</a></li><li><a href=/os/vpn-strongswam/>VPN StrongSwam setup</a></li><li><a href=/os/vpn-vyos/>VPN VyOS setup</a></li><li><a href=/os/dual-boot-win10-ubuntu18/>Dual Boot Windows 10 & Ubuntu 18</a></li><li><a href=/os/ubuntu-desktop-18/>Ubuntu Desktop 18 LTS note</a></li><li><a href=/os/raspberrypi-notes/>Raspberry Pi setup</a></li><li><a href=/os/lubuntu16-desktop/>Lubuntu 16 desktop</a></li><li><a href=/os/grub-trouble-shooting/>Grub Trouble Shooting</a></li><li><a href=/os/ubuntu-server-16/>Ubuntu 16 server note</a></li><li><a href=/os/centos-server-7/>CentOS 7 Server</a></li><li><a href=/os/ubuntu-server-14/>Ubuntu 14 -- server setup</a></li><li><a href=/os/ubuntu-desktop-14/>Ubuntu 14 -- desktop setup & dual boot</a></li><li><a href=/os/ubuntu-desktop-14-extra-tools/>Ubuntu 14 -- desktop, extra tools</a></li><li><a href=/os/mac-intel64/>Macbook Notes - Intel X64</a></li><li><a href=/os/centos-fedora-desktop/>CentOS 6/7 Multi-Boot Setup</a></li><li><a href=/os/neovim/>NeoVim</a></li><li><a href=/os/powershell-7/>PowerShell 7</a></li><li><a href=/os/windows-terminal/>Windows Terminal</a></li></ul></li><li><input type=checkbox id=section-82c2c387ed15058675899dd9566cf1bb class=toggle>
+<label for=section-82c2c387ed15058675899dd9566cf1bb class=flex><a role=button>Blogs</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/blogs/k8s-on-vm/>Try Minikube</a></li><li><a href=/blogs/vue-ng-react/>Angular vs React vs Vue</a></li><li><a href=/blogs/create-a-blog-on-github/>Create a blog site on GitHub Pages</a></li><li><a href=/blogs/build-mobile-app/>Build mobile app with web tech</a></li><li><a href=/blogs/azure-notes/>Azure Practices</a></li><li><a href=/blogs/javascript-oop/>JavaScript and OOP</a></li></ul></li><li><input type=checkbox id=section-0df830de8939a8a3d2d8d272dd132aab class=toggle>
+<label for=section-0df830de8939a8a3d2d8d272dd132aab class=flex><a role=button>Frameworks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/frameworks/cntk-notes-1/>CNTK Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-1/>Tensorflow Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-2/>Tensorflow Note - 2</a></li><li><a href=/frameworks/php-web/>PHP Web Framework</a></li><li><a href=/frameworks/python-django/>Python Web Framework</a></li></ul></li></ul></nav><script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script></div></aside><div class=book-page><header class="book-header hidden"><div class="flex align-center justify-between"><label for=menu-control><img src=/icons/menu.svg class=book-icon alt=Menu></label><h3>Error handling</h3><label for=toc-control><img src=/icons/toc.svg class=book-icon alt="Table of Contents"></label></div><aside class=hidden><nav id=TableOfContents><ul><li><ul><li><ul><li><a href=#error-handling>Error handling</a></li><li><a href=#run-time-exceptions--panicking>Run-time exceptions & panicking</a></li><li><a href=#error-handling--panicking-in-custom-package>Error-handling & panicking in custom package</a></li><li><a href=#recover>Recover</a></li><li><a href=#an-error-handling-scheme-with-closures>An error-handling scheme with closures</a></li><li><a href=#start-external-program>Start external program</a></li><li><a href=#testing>Testing</a></li></ul></li></ul></li></ul></nav></aside></header><article class="markdown book-article"><h3 id=error-handling>Error handling<a class=anchor href=#error-handling>#</a></h3><ul><li><p>Go does not have an exception mechanism, like the try/catch in Java or .NET for instance: you cannot throw exceptions. Instead it has a defer-panic-and-recover mechanism.</p></li><li><p>The Go way to handle errors is for functions and methods to return an error object as their only or last return value—or nil if no error occurred—and for calling functions to always check the error they receive.</p></li><li><p>Handle the errors and return from the function in which the error occurred with an error message to the user: that way if something does go wrong, your program will continue to function and the user will be notified. The purpose of panic-and-recover is to deal with genuinely exceptional (so unexpected) problems and not with normal errors.</p></li><li><p>The idiomatic way in Go to detect and report error-conditions</p><ul><li>A function which can result in an error returns two variables, a value and an error-code; the latter is nil in case of success, and != nil in case of an error-condition.</li><li>After the function call the error is checked, in case of an error ( if error != nil) the execution of the actual function (or if necessary the entire program) is stopped.</li></ul></li></ul><p><strong>!!Never ignore errors, because ignoring them can lead to program crashes!!</strong></p><h4 id=error-interface>Error interface<a class=anchor href=#error-interface>#</a></h4><ul><li><p>Go has a predefined error interface type:</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>type</span><span style=color:#fff> </span><span style=color:#cf222e>error</span><span style=color:#fff> </span><span style=color:#cf222e>interface</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>Error</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#cf222e>string</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div></li><li><p>Defining errors</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#1f2328>errors</span><span style=color:#1f2328>.</span><span style=color:#6639ba>New</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;math - square root of negative number&#34;</span><span style=color:#1f2328>)</span></span></span></code></pre></div></li><li><p>Making an error-object with fmt</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>f</span><span style=color:#fff> </span><span style=color:#1f2328>&lt;</span><span style=color:#fff> </span><span style=color:#0550ae>0</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>return</span><span style=color:#fff> </span><span style=color:#0550ae>0</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Errorf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;math: square root of negative number %g&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>f</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div></li></ul><h3 id=run-time-exceptions--panicking>Run-time exceptions & panicking<a class=anchor href=#run-time-exceptions--panicking>#</a></h3><ul><li><p>When execution errors occur, such as attempting to index an array out of bounds or a type assertion failing, the Go runtime triggers a run-time panic with a value of the interface type runtime.Error, and the program crashes with a message of the error; this value has a RuntimeError()-method, to distinguish it from a normal error.</p></li><li><p>A panic can also be initiated from code with the panic function is used, which effectively creates a run-time error that will stop the program. It takes 1 argument of any type, usually a string, to be printed out when the program dies. The Go runtime takes care to stop the program and issuing some debug information.</p></li><li><p>If panic is called from a nested function, it immediately stops execution of the current function, all defer statements are guaranteed to execute and then control is given to the function caller, which receives this call to panic. This bubbles up to the top level, executing defers, and at the top of the stack the program crashes and the error condition is reported on the command-line using the value given to panic: this termination sequence is called <strong>panicking</strong>.</p></li></ul><h3 id=error-handling--panicking-in-custom-package>Error-handling & panicking in custom package<a class=anchor href=#error-handling--panicking-in-custom-package>#</a></h3><ul><li><p>Best practice for custom package</p><p>a. Always recover from panic in your package: no explicit panic() should be allowed to cross a package boundary</p><p>b. Return errors as error values to the callers of your package.</p></li><li><p>Sample</p><ul><li><p>Parse package</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>package</span><span style=color:#fff> </span><span style=color:#1f2328>parse</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>import</span><span style=color:#fff> </span><span style=color:#1f2328>(</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#0a3069>&#34;fmt&#34;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#0a3069>&#34;strings&#34;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#0a3069>&#34;strconv&#34;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// A ParseError indicates an error in converting a word into an integer.</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>type</span><span style=color:#fff> </span><span style=color:#1f2328>ParseError</span><span style=color:#fff> </span><span style=color:#cf222e>struct</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>Index</span><span style=color:#fff> </span><span style=color:#cf222e>int</span><span style=color:#fff> </span><span style=color:#57606a>// The index into the space-separated list of words.</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>Word</span><span style=color:#fff> </span><span style=color:#cf222e>string</span><span style=color:#fff> </span><span style=color:#57606a>// The word that generated the parse error.</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>// The raw error that precipitated this error, if any.</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>Error</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// String returns a human-readable error message.</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#1f2328>(</span><span style=color:#1f2328>e</span><span style=color:#fff> </span><span style=color:#0550ae>*</span><span style=color:#1f2328>ParseError</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#6639ba>String</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#cf222e>string</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>return</span><span style=color:#fff> </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Sprintf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;pkg parse: error parsing %q as int&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>e</span><span style=color:#1f2328>.</span><span style=color:#1f2328>Word</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Parse parses the space-separated words in in put as integers.</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>Parse</span><span style=color:#1f2328>(</span><span style=color:#1f2328>input</span><span style=color:#fff> </span><span style=color:#cf222e>string</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>(</span><span style=color:#1f2328>numbers</span><span style=color:#fff> </span><span style=color:#1f2328>[]</span><span style=color:#cf222e>int</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#cf222e>error</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>defer</span><span style=color:#fff> </span><span style=color:#cf222e>func</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>r</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#6639ba>recover</span><span style=color:#1f2328>();</span><span style=color:#fff> </span><span style=color:#1f2328>r</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#cf222e>var</span><span style=color:#fff> </span><span style=color:#1f2328>ok</span><span style=color:#fff> </span><span style=color:#cf222e>bool</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#1f2328>err</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>ok</span><span style=color:#fff> </span><span style=color:#1f2328>=</span><span style=color:#fff> </span><span style=color:#1f2328>r</span><span style=color:#1f2328>.(</span><span style=color:#cf222e>error</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>!</span><span style=color:#1f2328>ok</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#1f2328>=</span><span style=color:#fff> </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Errorf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;pkg: %v&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>r</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}()</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>fields</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#1f2328>strings</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Fields</span><span style=color:#1f2328>(</span><span style=color:#1f2328>input</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>numbers</span><span style=color:#fff> </span><span style=color:#1f2328>=</span><span style=color:#fff> </span><span style=color:#6639ba>fields2numbers</span><span style=color:#1f2328>(</span><span style=color:#1f2328>fields</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#57606a>// here panic can occur</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>return</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>fields2numbers</span><span style=color:#1f2328>(</span><span style=color:#1f2328>fields</span><span style=color:#fff> </span><span style=color:#1f2328>[]</span><span style=color:#cf222e>string</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>(</span><span style=color:#1f2328>numbers</span><span style=color:#fff> </span><span style=color:#1f2328>[]</span><span style=color:#cf222e>int</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#6639ba>len</span><span style=color:#1f2328>(</span><span style=color:#1f2328>fields</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#0550ae>==</span><span style=color:#fff> </span><span style=color:#0550ae>0</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#6639ba>panic</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;no words to parse&#34;</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>for</span><span style=color:#fff> </span><span style=color:#1f2328>idx</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>field</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#cf222e>range</span><span style=color:#fff> </span><span style=color:#1f2328>fields</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>num</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#1f2328>strconv</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Atoi</span><span style=color:#1f2328>(</span><span style=color:#1f2328>field</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#6639ba>panic</span><span style=color:#1f2328>(</span><span style=color:#0550ae>&amp;</span><span style=color:#1f2328>ParseError</span><span style=color:#1f2328>{</span><span style=color:#1f2328>idx</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>field</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#1f2328>})</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>numbers</span><span style=color:#fff> </span><span style=color:#1f2328>=</span><span style=color:#fff> </span><span style=color:#6639ba>append</span><span style=color:#1f2328>(</span><span style=color:#1f2328>numbers</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>num</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>return</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div></li><li><p>main package</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>main</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>var</span><span style=color:#fff> </span><span style=color:#1f2328>examples</span><span style=color:#fff> </span><span style=color:#1f2328>=</span><span style=color:#fff> </span><span style=color:#1f2328>[]</span><span style=color:#cf222e>string</span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#0a3069>&#34;1 2 3 4 5&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#0a3069>&#34;100 50 25 12.5 6.25&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#0a3069>&#34;2 + 2 = 4&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#0a3069>&#34;1st class&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#0a3069>&#34;&#34;</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>for</span><span style=color:#fff> </span><span style=color:#1f2328>_</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>ex</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#cf222e>range</span><span style=color:#fff> </span><span style=color:#1f2328>examples</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Parsing %q:\n &#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>ex</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>nums</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#1f2328>parse</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Parse</span><span style=color:#1f2328>(</span><span style=color:#1f2328>ex</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#57606a>// here String() method from ParseError is used</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Println</span><span style=color:#1f2328>(</span><span style=color:#1f2328>err</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#cf222e>continue</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Println</span><span style=color:#1f2328>(</span><span style=color:#1f2328>nums</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#57606a>/* Output:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    Parsing &#34;w1 2 3 4 5&#34;:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    360
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    Ivo Balbaert
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    [1 2 3 4 5]
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    Parsing &#34;100 50 25 12.5 6.25&#34;:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    pkg parse: error parsing &#34;12.5&#34; as int
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    Parsing &#34;2 + 2 = 4&#34;:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    pkg parse: error parsing &#34;+&#34; as int
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    Parsing &#34;1st class&#34;:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    pkg parse: error parsing &#34;1st&#34; as int
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    Parsing &#34;&#34;:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    pkg: no words to parse
+</span></span></span><span style=display:flex><span><span style=color:#57606a>*/</span></span></span></code></pre></div></li></ul></li></ul><h3 id=recover>Recover<a class=anchor href=#recover>#</a></h3><ul><li><p>recover is only useful when called inside a deferred function (see § 6.4) : it then retrieves the error value passed through the call of panic; when used in normal execution a call to recover will return nil and have no other effect.</p></li><li><p>Summarized: panic causes the stack to unwind until a deferred recover() is found or the program terminates</p></li></ul><h4 id=similar-try-catch-block-in-go>Similar try-catch block in Go<a class=anchor href=#similar-try-catch-block-in-go>#</a></h4><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>protect</span><span style=color:#1f2328>(</span><span style=color:#1f2328>g</span><span style=color:#fff> </span><span style=color:#cf222e>func</span><span style=color:#1f2328>())</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>defer</span><span style=color:#fff> </span><span style=color:#cf222e>func</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>log</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Println</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;done&#34;</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#57606a>// Println executes normally even if there is a panic</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#6639ba>recover</span><span style=color:#1f2328>();</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>          </span><span style=color:#1f2328>log</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;run time panic: %v&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}()</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>log</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Println</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;start&#34;</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>g</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#57606a>// possible runtime-error</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div><h4 id=sample-of-panic-defer--recover>Sample of panic, defer & recover<a class=anchor href=#sample-of-panic-defer--recover>#</a></h4><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>badCall</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>panic</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;bad end&#34;</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>test</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>defer</span><span style=color:#fff> </span><span style=color:#cf222e>func</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>e</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#6639ba>recover</span><span style=color:#1f2328>();</span><span style=color:#fff> </span><span style=color:#1f2328>e</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Panicking %s\r\n&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>e</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}()</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>badCall</span><span style=color:#1f2328>()</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;After bad call\r\n&#34;</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>main</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Calling test\r\n&#34;</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#6639ba>test</span><span style=color:#1f2328>()</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Test completed\r\n&#34;</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div><h3 id=an-error-handling-scheme-with-closures>An error-handling scheme with closures<a class=anchor href=#an-error-handling-scheme-with-closures>#</a></h3><ul><li><p>Combining the defer/panic/recover mechanism with closures can result in a far more elegant scheme that we will now discuss. However it is only applicable when all functions have the same signature, which is rather restrictive.</p></li><li><p>The scheme uses 2 helper functions:</p><p>i) check: a function which tests whether an error occurred, and panics if so:</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>check</span><span style=color:#1f2328>(</span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#cf222e>error</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff> </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff> </span><span style=color:#6639ba>panic</span><span style=color:#1f2328>(</span><span style=color:#1f2328>err</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>}</span><span style=color:#fff> </span><span style=color:#1f2328>}</span></span></span></code></pre></div><p>ii) errorhandler: this is a wrapper function. It takes a function fn of our type fType1 and returns such a function by calling fn. However it contains the defer/recover mechanism</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>errorHandler</span><span style=color:#1f2328>(</span><span style=color:#1f2328>fn</span><span style=color:#fff> </span><span style=color:#1f2328>fType1</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>fType1</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>return</span><span style=color:#fff> </span><span style=color:#cf222e>func</span><span style=color:#1f2328>(</span><span style=color:#1f2328>a</span><span style=color:#fff> </span><span style=color:#1f2328>type1</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>b</span><span style=color:#fff> </span><span style=color:#1f2328>type2</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#cf222e>defer</span><span style=color:#fff> </span><span style=color:#cf222e>func</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>e</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>ok</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#6639ba>recover</span><span style=color:#1f2328>().(</span><span style=color:#cf222e>error</span><span style=color:#1f2328>);</span><span style=color:#fff> </span><span style=color:#1f2328>ok</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>           </span><span style=color:#1f2328>log</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;run time panic: %v&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>}()</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#6639ba>fn</span><span style=color:#1f2328>(</span><span style=color:#1f2328>a</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>b</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div></li></ul><h3 id=start-external-program>Start external program<a class=anchor href=#start-external-program>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>main</span><span style=color:#1f2328>()</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>// 1) os.StartProcess //</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>/*********************/</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>/* Linux: */</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>env</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Environ</span><span style=color:#1f2328>()</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>procAttr</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#0550ae>&amp;</span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#1f2328>ProcAttr</span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>Env</span><span style=color:#1f2328>:</span><span style=color:#fff> </span><span style=color:#1f2328>env</span><span style=color:#1f2328>,</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>Files</span><span style=color:#1f2328>:</span><span style=color:#fff> </span><span style=color:#1f2328>[]</span><span style=color:#0550ae>*</span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#1f2328>File</span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#1f2328>Stdin</span><span style=color:#1f2328>,</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#1f2328>Stdout</span><span style=color:#1f2328>,</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>            </span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#1f2328>Stderr</span><span style=color:#1f2328>,</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>},</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>pid</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#6639ba>StartProcess</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;/bin/ls&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>[]</span><span style=color:#cf222e>string</span><span style=color:#1f2328>{</span><span style=color:#0a3069>&#34;ls&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;-l&#34;</span><span style=color:#1f2328>},</span><span style=color:#fff> </span><span style=color:#1f2328>procAttr</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Error %v starting process!&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#57606a>//
+</span></span></span><span style=display:flex><span><span style=color:#57606a>        os.Exit(1)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;The process id is %v&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>pid</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>/* Output:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    The process id is &amp;{21275 0 0 {{0 0} 0 0 0 0}}The process id is &amp;{21276 0 0 {{0 0} 0 0 0 0}}total 54
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    -rwxrwxrwx 1 root root   250 Sep 21 19:33 csv_data.txt
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    -rwxrwxrwx 1 root root 25227 Oct  4 23:34 hello.go
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    -rwxrwxrwx 1 root root  6708 Sep 21 10:25 hello.go.txt
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    -rwxrwxrwx 1 root root   130 Sep 21 11:08 output.txt
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    -rwxrwxrwx 1 root root  8898 Sep 21 12:10 target_hello.txt
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    -rwxrwxrwx 1 root root  1619 Sep 22 14:40 urlshorten.go.txt
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    -rwxrwxrwx 1 root root   182 Sep 21 13:50 vcard.json
+</span></span></span><span style=display:flex><span><span style=color:#57606a>    */</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>// 2nd example: show all processes</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>pid</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#1f2328>=</span><span style=color:#fff> </span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#6639ba>StartProcess</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;/bin/ps&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>[]</span><span style=color:#cf222e>string</span><span style=color:#1f2328>{</span><span style=color:#0a3069>&#34;-e&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;opid,ppid,comm&#34;</span><span style=color:#1f2328>},</span><span style=color:#fff> </span><span style=color:#1f2328>procAttr</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Error %v starting process!&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#57606a>//
+</span></span></span><span style=display:flex><span><span style=color:#57606a>        os.Exit(1)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;The process id is %v&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>pid</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>// 2) cmd.Run //</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>/***************/</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>cmd</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#1f2328>exec</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Command</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;gedit&#34;</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#57606a>// this opens a gedit-window</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#1f2328>=</span><span style=color:#fff> </span><span style=color:#1f2328>cmd</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Run</span><span style=color:#1f2328>()</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#cf222e>nil</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;Error %v executing command!&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>err</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>os</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Exit</span><span style=color:#1f2328>(</span><span style=color:#0550ae>1</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>fmt</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Printf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;The command is %v&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>cmd</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div><h3 id=testing>Testing<a class=anchor href=#testing>#</a></h3><ul><li><p>Table-driven test</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#cf222e>var</span><span style=color:#fff> </span><span style=color:#1f2328>tests</span><span style=color:#fff> </span><span style=color:#1f2328>=</span><span style=color:#fff> </span><span style=color:#1f2328>[]</span><span style=color:#fff> </span><span style=color:#cf222e>struct</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>in</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#57606a>// Test table</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>string</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>out</span><span style=color:#fff> </span><span style=color:#cf222e>string</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>{</span><span style=color:#0a3069>&#34;in1&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;exp1&#34;</span><span style=color:#1f2328>},</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>{</span><span style=color:#0a3069>&#34;in2&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;exp2&#34;</span><span style=color:#1f2328>},</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>{</span><span style=color:#0a3069>&#34;in3&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;exp3&#34;</span><span style=color:#1f2328>},</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// ....</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>verify</span><span style=color:#1f2328>(</span><span style=color:#1f2328>t</span><span style=color:#fff> </span><span style=color:#0550ae>*</span><span style=color:#1f2328>testing</span><span style=color:#1f2328>.</span><span style=color:#1f2328>T</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>testnum</span><span style=color:#fff> </span><span style=color:#cf222e>int</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>testcase</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>input</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>output</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>expected</span><span style=color:#fff> </span><span style=color:#cf222e>string</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>if</span><span style=color:#fff> </span><span style=color:#1f2328>input</span><span style=color:#fff> </span><span style=color:#0550ae>!=</span><span style=color:#fff> </span><span style=color:#1f2328>output</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>t</span><span style=color:#1f2328>.</span><span style=color:#6639ba>Errorf</span><span style=color:#1f2328>(</span><span style=color:#0a3069>&#34;%d. %s with input = %s: output %s != %s&#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>testnum</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>testcase</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>input</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>output</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>expected</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>func</span><span style=color:#fff> </span><span style=color:#6639ba>TestFunction</span><span style=color:#1f2328>(</span><span style=color:#1f2328>t</span><span style=color:#fff> </span><span style=color:#0550ae>*</span><span style=color:#1f2328>testing</span><span style=color:#1f2328>.</span><span style=color:#1f2328>T</span><span style=color:#1f2328>)</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#cf222e>for</span><span style=color:#fff> </span><span style=color:#1f2328>i</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>tt</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#cf222e>range</span><span style=color:#fff> </span><span style=color:#1f2328>tests</span><span style=color:#fff> </span><span style=color:#1f2328>{</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#1f2328>s</span><span style=color:#fff> </span><span style=color:#0550ae>:=</span><span style=color:#fff> </span><span style=color:#6639ba>FuncToBeTested</span><span style=color:#1f2328>(</span><span style=color:#1f2328>tt</span><span style=color:#1f2328>.</span><span style=color:#1f2328>in</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>        </span><span style=color:#6639ba>verify</span><span style=color:#1f2328>(</span><span style=color:#1f2328>t</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>i</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#0a3069>&#34;FuncToBeTested: &#34;</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>tt</span><span style=color:#1f2328>.</span><span style=color:#1f2328>in</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>s</span><span style=color:#1f2328>,</span><span style=color:#fff> </span><span style=color:#1f2328>tt</span><span style=color:#1f2328>.</span><span style=color:#1f2328>out</span><span style=color:#1f2328>)</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#fff>    </span><span style=color:#1f2328>}</span><span style=color:#fff>
+</span></span></span><span style=display:flex><span><span style=color:#1f2328>}</span></span></span></code></pre></div></li></ul></article><footer class=book-footer><div class="flex flex-wrap justify-between"><div></div><div></div></div><div class="flex flex-wrap justify-between"><span><a href=/coding/golang/go-note-4/ class="flex align-center"><img src=/icons/backward.svg class=book-icon alt=Backward>
+<span>IO, Json & XML</span>
+</a></span><span><a href=/coding/golang/go-note-6/ class="flex align-center"><span>Goroutine & Channel - 1</span>
+<img src=/icons/forward.svg class=book-icon alt=Forward></a></span></div><div class=book-comments></div><script>(function(){document.querySelectorAll("pre:has(code)").forEach(e=>{e.addEventListener("click",e.focus),e.addEventListener("copy",function(t){if(t.preventDefault(),navigator.clipboard){const t=window.getSelection().toString()||e.textContent;navigator.clipboard.writeText(t)}})})})()</script></footer><label for=menu-control class="hidden book-menu-overlay"></label></div><aside class=book-toc><div class=book-toc-content><nav id=TableOfContents><ul><li><ul><li><ul><li><a href=#error-handling>Error handling</a></li><li><a href=#run-time-exceptions--panicking>Run-time exceptions & panicking</a></li><li><a href=#error-handling--panicking-in-custom-package>Error-handling & panicking in custom package</a></li><li><a href=#recover>Recover</a></li><li><a href=#an-error-handling-scheme-with-closures>An error-handling scheme with closures</a></li><li><a href=#start-external-program>Start external program</a></li><li><a href=#testing>Testing</a></li></ul></li></ul></li></ul></nav></div></aside></main></body></html>

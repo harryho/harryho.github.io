@@ -1,1937 +1,411 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Hello World</title>
-    
-      <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="revised" content="2022-11-17T04:20:02 AEDT">
-<title>F# Collections 3 :: Hello World</title>
-<link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon" />
-<link href="/css/font-awesome.min.css" rel="stylesheet">
-<link href="/css/nucleus.css" rel="stylesheet">
-<link href="/theme-flex/style.css" rel="stylesheet">
-
-<link rel="stylesheet" href="/css/bootstrap.min.css">
-<script src="/js/jquery-2.x.min.js"></script>
-<script type="text/javascript">
-      var baseurl = "\/";
-</script>
-<meta name="description" content="F# Seq, Slice &amp; Map">
-
-
-
-    
-  </head>
-  <body data-url="/coding/f-sharp/fsharp-note-7/">
-    
-      <header>
-  <div class="logo">
-    
-	
-  
-    <a class="baselink" href="/">Hello World</a>
-  
-
-
-  </div>
-  <div class="burger"><a href="javascript:void(0);" style="font-size:15px;">&#9776;</a></div>
-  <nav class="shortcuts">
-    <div>
-      <div class="searchbox">
-        <input data-search-input id="search-by" type="text" placeholder="Search...">
-      </div>
-      <script type="text/javascript" src="/js/lunr.min.js"></script>
-      <script type="text/javascript" src="/js/auto-complete.js"></script>
-      <link href="/css/auto-complete.css" rel="stylesheet">
-      <script type="text/javascript">
-        
-            var baseurl = "\/";
-        
-      </script>
-      <script type="text/javascript" src="/js/search.js"></script>
-    </div>
-  </nav>
-</header>
-<article>
-  <aside>
-    <ul class="menu">
-          <li data-nav-id="/" class="dd-item">
-          <a href="/">
-            <i class="fa fa-fw fa-home"></i>
-          </a>
-          </li>
-    <li data-nav-id="/projects/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/projects/">Projects</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/projects/angular-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular-crm/">
-            Angular 9 CRM Starter Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/docker-toolkits/" class="dd-item">
-        <div>
-          <a href="/projects/docker-toolkits/">
-             Docker Kits
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/python-flat-api/" class="dd-item">
-        <div>
-          <a href="/projects/python-flat-api/">
-            FlatApi - Restful API for python dev
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angular4-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular4-crm/">
-            Angular 4 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/laravel-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/laravel-mvc-starter/">
-            Laravel MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/react-crm/" class="dd-item">
-        <div>
-          <a href="/projects/react-crm/">
-            React Redux CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-admin/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-admin/">
-            Vue 2 Admin Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-crm/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-crm/">
-            Vue 2 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angularjs-webpack-es6-starter/" class="dd-item">
-        <div>
-          <a href="/projects/angularjs-webpack-es6-starter/">
-            Angularjs Webpack ES6 Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/zf2-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/zf2-mvc-starter/">
-            Zend Framework 2 MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/kube-cluster/" class="dd-item">
-        <div>
-          <a href="/projects/kube-cluster/">
-            Kubernetes Cluster in 5min
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/">Coding</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/coding/c/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/c/">C </a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/c/lcthw-lectures.1/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.1/">
-            C Lecture - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.2/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.2/">
-            C Lecture - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.3/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.3/">
-            C Lecture - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.4/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.4/">
-            C Lecture - 4
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/c-sharp/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/c-sharp/">C#</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/c-sharp/csharp-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-1/">
-            C# Console App
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-4/">
-             Generic Predicate &amp; Expression
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-2/">
-            Scheduled task with window service
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-3/">
-            Thread &amp; Task
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/db-sql/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/db-sql/">DB &amp; SQL</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/db-sql/mysql-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-2/">
-            MySql: DDL &amp; DML
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-1/">
-            MySql: Getting Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-5/">
-            MySql: JSON
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-3/">
-            MySql: SP &amp; Func
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-4/">
-            MySql: Schema &amp; Metadata
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/pgsql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/pgsql-note-1/">
-            PostgresQL Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mssql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mssql-note-1/">
-            Sql Server Note - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/f-sharp/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/f-sharp/">F#</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-1/">
-            F# Overview
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-3/">
-            F# Functions
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-4/">
-            F# C.U.R.S.
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-5/">
-            F# Collections 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-6/">
-            F# Collections 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-7/" class="dd-item active">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-7/">
-            F# Collections 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-8/">
-            F# Pattern Matching
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-9/">
-            F# Active Patterns
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-10/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-10/">
-            F# Computations 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-11/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-11/">
-            F# Computations 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-12/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-12/">
-            F# Async
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-13/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-13/">
-            F# Task
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-14/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-14/">
-            F# Lazy
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-2/">
-            F# Namespace, Module &amp; Import
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/golang/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/golang/">Golang</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/golang/go-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-1/">
-            Getting started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-2/">
-            Map, Function &amp; Closure
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-3/">
-            Struct &amp; Interface
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-4/">
-            IO, Json &amp; XML
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-5/">
-            Error handling
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-6/">
-            Goroutine &amp; Channel - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-7/">
-            Goroutine &amp; Channel - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-8/">
-            Packaging
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-9/">
-            Pitfalls
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-10/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-10/">
-            Template
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-20/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-20/">
-            Good practice - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-21/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-21/">
-            Good practice - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-22/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-22/">
-            Good practice - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-99/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-99/">
-            Golang snippets
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/js-ts/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/js-ts/">JS &amp; TS </a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/js-ts/js-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-1/">
-            JS &amp; ES Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-2/">
-            JS &amp; ES Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-3/">
-            JS &amp; ES Note - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-99/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-99/">
-            JS &amp; ES snippet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/ts-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/ts-note-1/">
-            TS: Basic Types
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/java/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/java/">Java</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/java/java-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-1/">
-            Java Note - 1: Enum
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-2/">
-            Java Note - 2: Concurrency
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-3/">
-            Java Note - 3: Path and Files
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-4/">
-            Java Note - 4: Date Time 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-5/">
-            Java Note - 5: Lambda 
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/python/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/python/">Python</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/python/python-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-1/">
-            Package &amp; Module
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-2/">
-            Closure &amp; Decorator
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-3/">
-            String &amp; Representation
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-4/">
-            Iteration
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-5/">
-            Inheritance &amp; Polymorphism
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-6/">
-            Collection
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-7/">
-            Exception &amp; Assertion
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-8/">
-            Context
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-9/">
-            ABC
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/rustlang/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/rustlang/">Rustlang</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/rustlang/rust-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-1/">
-            Data Types &amp; Ownership
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-2/">
-            Project, Vector, String &amp; Hashmap
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-3/">
-            Error handling
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-4/">
-            Generic Type &amp; Trait 
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/shell/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/shell/">Shell</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/shell/bash-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-1/">
-            Adv Bash - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/bash-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-2/">
-            Adv Bash - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/bash-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-3/">
-            Adv Bash - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/cron-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/cron-note-1/">
-            Cron Job Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/cron-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/shell/cron-note-2/">
-            Cron Job Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/ps-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/ps-note-1/">
-            Powershell Note - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/">Cloud</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/cloud/azure/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/azure/">Azure</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/azure/az-01-caf-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-01/">
-            Azure: CAF - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-02/">
-            Azure: CAF - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-03/">
-            Azure: CAF - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-01/">
-            Azure: RBAC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-02/">
-            Azure: RBAC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-03/">
-            Azure: RBAC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-03-app-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-03-app-01/">
-            Azure: App - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-04-cli-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-04-cli-01/">
-            Azure: CLI - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/aws/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/aws/">AWS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/aws/aws-01-iam/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-01-iam/">
-            AWS: IAM
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-1/">
-            AWS : CLI - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-2/">
-            AWS : CLI - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-3/">
-            AWS : CLI - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-1/">
-            AWS: VPC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-2/">
-            AWS: VPC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-3/">
-            AWS: VPC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-4/">
-            AWS: VPC - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-5/">
-            AWS: VPC - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-1/">
-            AWS: S3 - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-2/">
-            AWS: S3 - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-3/">
-            AWS: S3 - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-1/">
-            AWS: SQS,SNS,SES - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-2/">
-            AWS: SQS,SNS,SES - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-1/">
-            AWS: EKS - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-2/">
-            AWS: EKS - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-3/">
-            AWS: EKS - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-4/">
-            AWS: EKS - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-5/">
-            AWS: EKS - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-21-rds-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-21-rds-1/">
-            AWS: RDS - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/digito/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/digito/">Digital Ocean</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/digito/digito-note-1/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-1/">
-            DigitialOcean: Droplet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-2/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-2/">
-            DigitialOcean: Get Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-3/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-3/">
-            DigitialOcean: First Web Host
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-4/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-4/">
-            DigitialOcean: Lets Encrypt
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/hacks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/hacks/">Hacks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/hacks/windows-command-1/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-1/">
-            Windows cmd &amp; hotkey - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-2/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-2/">
-            Windows cmd &amp; hotkey - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-3/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-3/">
-            Windows cmd &amp; hotkey - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/sftp-pgp/" class="dd-item">
-        <div>
-          <a href="/hacks/sftp-pgp/">
-            SFTP &amp; GPG 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/git-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/git-notes/">
-            Git Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/cass-note/" class="dd-item">
-        <div>
-          <a href="/hacks/cass-note/">
-            Cassandra Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/php-debug/" class="dd-item">
-        <div>
-          <a href="/hacks/php-debug/">
-            Debug PHP with Free IDE
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/docker-note/" class="dd-item">
-        <div>
-          <a href="/hacks/docker-note/">
-            Docker Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/qemu-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/qemu-notes/">
-            Qemu &amp; Virtual Machine
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/vbox-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/vbox-notes/">
-            VirtualBox Notes
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/management/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/management/">Management</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/management/cmmi/" class="dd-item">
-        <div>
-          <a href="/management/cmmi/">
-            CMMI
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cmmi_v2/" class="dd-item">
-        <div>
-          <a href="/management/cmmi_v2/">
-            CMMI 2.0
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cobit_5/" class="dd-item">
-        <div>
-          <a href="/management/cobit_5/">
-            COBIT 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/scrum_vs_kanban/" class="dd-item">
-        <div>
-          <a href="/management/scrum_vs_kanban/">
-            Scrum VS Kanban
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/os/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/os/">OS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/os/ubuntu-desktop-20/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-20/">
-            Ubuntu Desktop 20 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/amazon-linux-2/" class="dd-item">
-        <div>
-          <a href="/os/amazon-linux-2/">
-            Amazon Linux 2 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-strongswam/" class="dd-item">
-        <div>
-          <a href="/os/vpn-strongswam/">
-            VPN StrongSwam setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-vyos/" class="dd-item">
-        <div>
-          <a href="/os/vpn-vyos/">
-            VPN VyOS setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/dual-boot-win10-ubuntu18/" class="dd-item">
-        <div>
-          <a href="/os/dual-boot-win10-ubuntu18/">
-            Dual Boot Windows 10 &amp; Ubuntu 18
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-18/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-18/">
-            Ubuntu Desktop 18 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/raspberrypi-notes/" class="dd-item">
-        <div>
-          <a href="/os/raspberrypi-notes/">
-            Raspberry Pi setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/lubuntu16-desktop/" class="dd-item">
-        <div>
-          <a href="/os/lubuntu16-desktop/">
-            Lubuntu 16 desktop
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/grub-trouble-shooting/" class="dd-item">
-        <div>
-          <a href="/os/grub-trouble-shooting/">
-            Grub Trouble Shooting
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-16/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-16/">
-            Ubuntu 16 server note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-server-7/" class="dd-item">
-        <div>
-          <a href="/os/centos-server-7/">
-            CentOS 7 Server
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-14/">
-            Ubuntu 14 -- server setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14/">
-            Ubuntu 14 -- desktop setup &amp; dual boot 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14-extra-tools/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14-extra-tools/">
-            Ubuntu 14 -- desktop, extra tools
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/mac-intel64/" class="dd-item">
-        <div>
-          <a href="/os/mac-intel64/">
-            Macbook Notes - Intel X64
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-fedora-desktop/" class="dd-item">
-        <div>
-          <a href="/os/centos-fedora-desktop/">
-            CentOS 6/7 Multi-Boot Setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/neovim/" class="dd-item">
-        <div>
-          <a href="/os/neovim/">
-            NeoVim
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/powershell-7/" class="dd-item">
-        <div>
-          <a href="/os/powershell-7/">
-            PowerShell 7
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/windows-terminal/" class="dd-item">
-        <div>
-          <a href="/os/windows-terminal/">
-            Windows Terminal
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/blogs/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/blogs/">Blogs</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/blogs/k8s-on-vm/" class="dd-item">
-        <div>
-          <a href="/blogs/k8s-on-vm/">
-            Try Minikube
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/vue-ng-react/" class="dd-item">
-        <div>
-          <a href="/blogs/vue-ng-react/">
-            Angular vs React vs Vue
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/create-a-blog-on-github/" class="dd-item">
-        <div>
-          <a href="/blogs/create-a-blog-on-github/">
-            Create a blog site on GitHub Pages
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/build-mobile-app/" class="dd-item">
-        <div>
-          <a href="/blogs/build-mobile-app/">
-            Build mobile app with web tech
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/azure-notes/" class="dd-item">
-        <div>
-          <a href="/blogs/azure-notes/">
-            Azure Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/javascript-oop/" class="dd-item">
-        <div>
-          <a href="/blogs/javascript-oop/">
-            JavaScript and OOP
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/frameworks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/frameworks/">Frameworks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/frameworks/cntk-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/cntk-notes-1/">
-            CNTK Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-1/">
-            Tensorflow Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-2/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-2/">
-            Tensorflow Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/php-web/" class="dd-item">
-        <div>
-          <a href="/frameworks/php-web/">
-            PHP Web Framework
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/python-django/" class="dd-item">
-        <div>
-          <a href="/frameworks/python-django/">
-            Python Web Framework
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-
-
-
-
-    </ul>
-    <section>
-    </section>
-  </aside>
-  <section class="page">
-    
-    <div class="nav-select">
-      <center>Navigation : 
-        <select onchange="javascript:location.href = this.value;">
-          
-    <option value="/projects/" >
-   Projects</option>
-    <option value="/coding/" >
-   Coding</option> 
-    <option value="/coding/c/" >
-  - 
-   C </option>
-    <option value="/coding/c-sharp/" >
-  - 
-   C#</option>
-    <option value="/coding/db-sql/" >
-  - 
-   DB &amp; SQL</option>
-    <option value="/coding/f-sharp/" >
-  - 
-   F#</option> 
-      <option value="/coding/f-sharp/fsharp-note-1/" >-- F# Overview</option>
-      <option value="/coding/f-sharp/fsharp-note-3/" >-- F# Functions</option>
-      <option value="/coding/f-sharp/fsharp-note-4/" >-- F# C.U.R.S.</option>
-      <option value="/coding/f-sharp/fsharp-note-5/" >-- F# Collections 1</option>
-      <option value="/coding/f-sharp/fsharp-note-6/" >-- F# Collections 2</option>
-      <option value="/coding/f-sharp/fsharp-note-7/"  selected>-- F# Collections 3</option>
-      <option value="/coding/f-sharp/fsharp-note-8/" >-- F# Pattern Matching</option>
-      <option value="/coding/f-sharp/fsharp-note-9/" >-- F# Active Patterns</option>
-      <option value="/coding/f-sharp/fsharp-note-10/" >-- F# Computations 1</option>
-      <option value="/coding/f-sharp/fsharp-note-11/" >-- F# Computations 2</option>
-      <option value="/coding/f-sharp/fsharp-note-12/" >-- F# Async</option>
-      <option value="/coding/f-sharp/fsharp-note-13/" >-- F# Task</option>
-      <option value="/coding/f-sharp/fsharp-note-14/" >-- F# Lazy</option>
-      <option value="/coding/f-sharp/fsharp-note-2/" >-- F# Namespace, Module &amp; Import</option>
-  
-    <option value="/coding/golang/" >
-  - 
-   Golang</option>
-    <option value="/coding/js-ts/" >
-  - 
-   JS &amp; TS </option>
-    <option value="/coding/java/" >
-  - 
-   Java</option>
-    <option value="/coding/python/" >
-  - 
-   Python</option>
-    <option value="/coding/rustlang/" >
-  - 
-   Rustlang</option>
-    <option value="/coding/shell/" >
-  - 
-   Shell</option>
-  
-    <option value="/cloud/" >
-   Cloud</option>
-    <option value="/hacks/" >
-   Hacks</option>
-    <option value="/management/" >
-   Management</option>
-    <option value="/os/" >
-   OS</option>
-    <option value="/blogs/" >
-   Blogs</option>
-    <option value="/frameworks/" >
-   Frameworks</option>
-
-
-
-        </select>
-      </center>
-    </div>
-
-
-    
-
-
-    
-    
-    
-<div class="main-page">
-    <div class="flex-item main-content">
-            <h1>F# Collections 3</h1>
-        
-
-<h2 id="seq">Seq</h2>
-
-<p>A sequence is a logical series of elements all of one type. Sequences are particularly useful when you have a large, ordered collection of data but do not necessarily expect to use all of the elements. Individual sequence elements are computed only as required, so a sequence can provide better performance than a list in situations in which not all the elements are used.</p>
-
-<pre><code class="language-fsharp">// Sequence that has an increment.
-seq { 0 .. 10 .. 100 }
-
-// uses the -&gt; operator, which allows you to specify an expression 
-// whose value will become a part of the sequence. 
-seq { for i in 1 .. 10 -&gt; i * i }
-
-
-// specify the do keyword, with an optional yield that follows:
-seq { for i in 1 .. 10 do yield i * i }
-
-// The 'yield' is implicit and doesn't need to be specified in most cases.
-seq { for i in 1 .. 10 do i * i }
-
-// The following code generates a list of coordinate pairs along with 
-// an index into an array that represents the grid. 
-// Note that the first for expression requires a do to be specified.
-let (height, width) = (10, 10)
-let sequence = seq {
-    for row in 0 .. width - 1 do
-        for col in 0 .. height - 1 -&gt;
-            (row, col, row*width + col)
-    }
-
-for e in sequence do
-    printfn &quot;%A&quot; e
-
-// (0, 0, 0)
-// (0, 1, 1)
-// (0, 2, 2)
-// ...
-// (0, 9, 9)
-// (1, 0, 10)
-// (1, 1, 11)
-// (1, 2, 12)
-// ...
-// (9, 9, 99)
-</code></pre>
-
-<h3 id="yield-keyword">yield! keyword</h3>
-
-<pre><code class="language-fsharp">// Repeats '1 2 3 4 5' ten times
-seq {
-    for _ in 1..10 do
-        yield! seq { 1; 2; 3; 4; 5}
-}
-
-// When yield! is used in an expression, all other single values 
-// must use the yield keyword:
-// Combine repeated values with their values
-seq {
-    for x in 1..10 do
-        yield x
-        yield! seq { for i in 1..x -&gt; i}
-}
-
-
-// Prime number
-// Recursive isprime function.
-let isprime n =
-    let rec check i =
-        i &gt; n/2 || (n % i &lt;&gt; 0 &amp;&amp; check (i + 1))
-    check 2
-
-let aSequence =
-    seq {
-        for n in 1..100 do
-            if isprime n then
-                n
-    }
-
-for x in aSequence do
-    printfn &quot;%d&quot; x
-// output
-// 1 2 3 5 7 ...47 53 ... 89 97
-
-
-// Following example creates a multiplication table that consists of 
-// tuples of three elements, each consisting of two factors and the product
-let multiplicationTable =
-    seq {
-        for i in 1..9 do
-            for j in 1..9 -&gt;
-                (i, j, i*j)
-    }
-
-
-
-// Yield the values of a binary tree in a sequence.
-type Tree&lt;'a&gt; =
-   | Tree of 'a * Tree&lt;'a&gt; * Tree&lt;'a&gt;
-   | Leaf of 'a
-
-// inorder : Tree&lt;'a&gt; -&gt; seq&lt;'a&gt;
-let rec inorder tree =
-    seq {
-      match tree with
-          | Tree(x, left, right) -&gt;
-               yield! inorder left
-               yield x
-               yield! inorder right
-          | Leaf x -&gt; yield x
-    }
-
-let mytree = Tree(6, Tree(2, Leaf(1), Leaf(3)), Leaf(9))
-let seq1 = inorder mytree
-printfn &quot;%A&quot; seq1
-// outut 
-// seq [1; 2; 3; 6; ...]
-</code></pre>
-
-<h3 id="functions">Functions</h3>
-
-<pre><code class="language-fsharp">
-// Using Seq.empty, or you can create a sequence of just one 
-// specified element by using Seq.singleton.
-let seqEmpty = Seq.empty
-let seqOne = Seq.singleton 10
-printfn &quot;%A&quot; seqOne
-// output: seq [10]
-
-// use Seq.init to create a sequence for which the elements are created 
-// by using a function that you provide. You also provide a size for 
-// the sequence. This function is just like List.init, except that the 
-// elements are not created until you iterate through the sequence.
-let seqFirst5MultiplesOf10 = Seq.init 5 (fun n -&gt; n * 10)
-Seq.iter (fun elem -&gt; printf &quot;%d &quot; elem) seqFirst5MultiplesOf10
-// The output is
-// 0 10 20 30 40
-
-// Convert an array to a sequence by using a cast.
-let seqFromArray1 = [| 1 .. 10 |] :&gt; seq&lt;int&gt;
-
-// Convert an array to a sequence by using Seq.ofArray.
-let seqFromArray2 = [| 1 .. 10 |] |&gt; Seq.ofArray
-
-//  using Seq.cast, you can create a sequence from a weakly typed 
-// collection, such as those defined in System.Collections. 
-open System
-
-let arr = ResizeArray&lt;int&gt;(10)
-
-for i in 1 .. 10 do
-    arr.Add(10)
-
-let seqCast = Seq.cast arr
-
-
-// Seq.unfold generates a sequence from a computation function that takes 
-// a state and transforms it to produce each subsequent element in the sequence
-let seq1 =
-    0 // Initial state
-    |&gt; Seq.unfold (fun state -&gt;
-        if (state &gt; 20) then
-            None
-        else
-            Some(state, state + 1))
-
-printfn &quot;The sequence seq1 contains numbers from 0 to 20.&quot;
-
-for x in seq1 do
-    printf &quot;%d &quot; x
-// output
-// The sequence seq1 contains numbers from 0 to 20.
-// 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
-
-let fib =
-    (1, 1) // Initial state
-    |&gt; Seq.unfold (fun state -&gt;
-        if (snd state &gt; 1000) then
-            None
-        else
-            Some(fst state + snd state, (snd state, fst state + snd state)))
-
-printfn &quot;\nThe sequence fib contains Fibonacci numbers.&quot;
-for x in fib do printf &quot;%d &quot; x
-// output
-// The sequence fib contains Fibonacci numbers.
-// 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597
-
-</code></pre>
-
-<h5 id="example">Example</h5>
-
-<pre><code class="language-fsharp">// generateInfiniteSequence generates sequences of floating point
-// numbers. The sequences generated are computed from the fDenominator
-// function, which has the type (int -&gt; float) and computes the
-// denominator of each term in the sequence from the index of that
-// term. The isAlternating parameter is true if the sequence has
-// alternating signs.
-let generateInfiniteSequence fDenominator isAlternating =
-    if (isAlternating) then
-        Seq.initInfinite (fun index -&gt;
-            1.0 /(fDenominator index) * (if (index % 2 = 0) then -1.0 else 1.0))
-    else
-        Seq.initInfinite (fun index -&gt; 1.0 /(fDenominator index))
-
-// The harmonic alternating series is like the harmonic series
-// except that it has alternating signs.
-let harmonicAlternatingSeries = generateInfiniteSequence (fun index -&gt; float index) true
-
-// This is the series of reciprocals of the odd numbers.
-let oddNumberSeries = generateInfiniteSequence (fun index -&gt; float (2 * index - 1)) true
-
-// This is the series of recipocals of the squares.
-let squaresSeries = generateInfiniteSequence (fun index -&gt; float (index * index)) false
-
-// This function sums a sequence, up to the specified number of terms.
-let sumSeq length sequence =
-    (0, 0.0)
-    |&gt;
-    Seq.unfold (fun state -&gt;
-        let subtotal = snd state + Seq.item (fst state + 1) sequence
-        if (fst state &gt;= length) then
-            None
-        else
-            Some(subtotal, (fst state + 1, subtotal)))
-
-// This function sums an infinite sequence up to a given value
-// for the difference (epsilon) between subsequent terms,
-// up to a maximum number of terms, whichever is reached first.
-let infiniteSum infiniteSeq epsilon maxIteration =
-    infiniteSeq
-    |&gt; sumSeq maxIteration
-    |&gt; Seq.pairwise
-    |&gt; Seq.takeWhile (fun elem -&gt; abs (snd elem - fst elem) &gt; epsilon)
-    |&gt; List.ofSeq
-    |&gt; List.rev
-    |&gt; List.head
-    |&gt; snd
-
-// Compute the sums for three sequences that converge, and compare
-// the sums to the expected theoretical values.
-let result1 = infiniteSum harmonicAlternatingSeries 0.00001 100000
-printfn &quot;Result: %f  ln2: %f&quot; result1 (log 2.0)
-// output
-// Result: 0.693152  ln2: 0.693147
-
-let pi = Math.PI
-let result2 = infiniteSum oddNumberSeries 0.00001 10000
-printfn &quot;Result: %f pi/4: %f&quot; result2 (pi/4.0)
-// output
-// Result: 0.785373 pi/4: 0.785398
-
-// Because this is not an alternating series, a much smaller epsilon
-// value and more terms are needed to obtain an accurate result.
-let result3 = infiniteSum squaresSeries 0.0000001 1000000
-printfn &quot;Result: %f pi*pi/6: %f&quot; result3 (pi*pi/6.0)
-// output
-// Result: 1.644618 pi*pi/6: 1.644934
-</code></pre>
-
-<h4 id="transforming">Transforming</h4>
-
-<pre><code class="language-fsharp">// Seq.pairwise creates a new sequence in which successive elements of the input
-// sequence are grouped into tuples.
-let printSeq seq1 = Seq.iter (printf &quot;%A &quot;) seq1; printfn &quot;&quot;
-let seqPairwise = Seq.pairwise (seq { for i in 1 .. 10 -&gt; i*i })
-printSeq seqPairwise
-// output
-// (1, 4) (4, 9) (9, 16) (16, 25) (25, 36) (36, 49) (49, 64) (64, 81) (81, 100) 
-
-
-printfn &quot;&quot;
-let seqDelta = Seq.map (fun elem -&gt; snd elem - fst elem) seqPairwise
-printSeq seqDelta
-// output
-// 3 5 7 9 11 13 15 17 19 
-
-
-
-// Seq.windowed is like Seq.pairwise, except that instead of producing a 
-// sequence of tuples, it produces a sequence of arrays that contain copies 
-// of adjacent elements (a window) from the sequence. You specify the number 
-// of adjacent elements you want in each array.
-
-let seqNumbers = [ 1.0; 1.5; 2.0; 1.5; 1.0; 1.5 ] :&gt; seq&lt;float&gt;
-let seqWindows = Seq.windowed 3 seqNumbers
-let seqMovingAverage = Seq.map Array.average seqWindows
-printfn &quot;Initial sequence: &quot;
-printSeq seqNumbers
-// 1.0 1.5 2.0 1.5 1.0 1.5 
-printfn &quot;\nWindows of length 3: &quot;
-printSeq seqWindows
-// [|1.0; 1.5; 2.0|] [|1.5; 2.0; 1.5|] [|2.0; 1.5; 1.0|] [|1.5; 1.0; 1.5|] 
-
-printfn &quot;\nMoving average: &quot;
-printSeq seqMovingAverage
-// 1.5 1.666666667 1.5 1.333333333 
-</code></pre>
-
-<h4 id="sorting-comparing-grouping">Sorting, Comparing &amp; Grouping</h4>
-
-<pre><code class="language-fsharp">// Seq.compareWith function. The function compares successive elements in 
-// turn, and stops when it encounters the first unequal pair. Any additional 
-// elements do not contribute to the comparison.
-let sequence1 = seq { 1 .. 10 }
-let sequence2 = seq { 10 .. -1 .. 1 }
-
-// Compare two sequences element by element.
-let compareSequences =
-    Seq.compareWith (fun elem1 elem2 -&gt;
-        if elem1 &gt; elem2 then 1
-        elif elem1 &lt; elem2 then -1
-        else 0)
-
-let compareResult1 = compareSequences sequence1 sequence2
-match compareResult1 with
-| 1 -&gt; printfn &quot;Sequence1 is greater than sequence2.&quot;
-| -1 -&gt; printfn &quot;Sequence1 is less than sequence2.&quot;
-| 0 -&gt; printfn &quot;Sequence1 is equal to sequence2.&quot;
-| _ -&gt; failwith(&quot;Invalid comparison result.&quot;)
-// val compareResult1: int = -1
-
-
-// Seq.countBy takes a function that generates a value called a key for 
-// each element. A key is generated for each element by calling this function 
-// on each element. Seq.countBy then returns a sequence that contains the key 
-// values, and a count of the number of elements that generated each value of 
-// the key.
-
-let mySeq1 = seq { 1.. 100 }
-
-let printSeq seq1 = Seq.iter (printf &quot;%A &quot;) seq1
-
-let seqResult =
-    mySeq1
-    |&gt; Seq.countBy (fun elem -&gt;
-        if elem % 3 = 0 then 0
-        elif elem % 3 = 1 then 1
-        else 2)
-
-printSeq seqResult
-// (1, 34) (2, 33) (0, 33)
-
-
-
-// Seq.groupBy takes a sequence and a function that generates a key from an 
-// element. The function is executed on each element of the sequence. 
-// Seq.groupBy returns a sequence of tuples, where the first element of each 
-// tuple is the key and the second is a sequence of elements that produce 
-// that key.
-
-let sequence = seq { 1 .. 100 }
-
-let printSeq seq1 = Seq.iter (printf &quot;%A &quot;) seq1
-
-let sequences3 =
-    sequences
-    |&gt; Seq.groupBy (fun index -&gt;
-        if (index % 3 = 0) then 0
-        elif (index % 3 = 1) then 1
-        else 2)
-
-sequences3 |&gt; printSeq
-// (1, seq [1; 4; 7; 10; ...]) (2, seq [2; 5; 8; 11; ...]) (0, seq [3; 6; 9; 12; ...])
-
-
-
-
-// Seq.distinct. Or Seq.distinctBy, which takes a key-generating function to 
-// be called on each element. The resulting sequence contains elements of the 
-// original sequence that have unique keys; later elements that produce a 
-// duplicate key to an earlier element are discarded.
-let binary n =
-    let rec generateBinary n =
-        if (n / 2 = 0) then [n]
-        else (n % 2) :: generateBinary (n / 2)
-
-    generateBinary n
-    |&gt; List.rev
-    |&gt; Seq.ofList
-
-printfn &quot;%A&quot; (binary 1024)
-// [1; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0]
-
-
-let resultSequence = Seq.distinct (binary 1024)
-printfn &quot;%A&quot; resultSequence
-// seq [1; 0]
-
-let inputSequence = { -5 .. 10 }
-let printSeq seq1 = Seq.iter (printf &quot;%A &quot;) seq1
-
-printfn &quot;Original sequence: &quot;
-printSeq inputSequence
-// -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9 10 
-
-printf &quot;&quot;
-printfn &quot;\nSequence with distinct absolute values: &quot;
-let seqDistinctAbsoluteValue = Seq.distinctBy (fun elem -&gt; abs elem) inputSequence
-printSeq seqDistinctAbsoluteValue
-// -5 -4 -3 -2 -1 0 6 7 8 9 10 
-
-
-</code></pre>
-
-<h2 id="slice">Slice</h2>
-
-<p>In F#, a slice is a subset of any data type. Slices are similar to indexers, but instead of yielding a single value from the underlying data structure, they yield multiple ones. Slices use the .. operator syntax to select the range of specified indices in a data type.</p>
-
-<h2 id="map">Map</h2>
-
-<p>Immutable maps based on binary trees, where keys are ordered by F# generic comparison. By default comparison is the F# structural comparison function or uses implementations of the IComparable interface on key values.</p>
-
-    </div>
-
-    <div class="toc toc-fixed" >
-        <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#seq">Seq</a>
-<ul>
-<li><a href="#yield-keyword">yield! keyword</a></li>
-<li><a href="#functions">Functions</a>
-<ul>
-<li>
-<ul>
-<li><a href="#example">Example</a></li>
-</ul></li>
-<li><a href="#transforming">Transforming</a></li>
-<li><a href="#sorting-comparing-grouping">Sorting, Comparing &amp; Grouping</a></li>
-</ul></li>
-</ul></li>
-<li><a href="#slice">Slice</a></li>
-<li><a href="#map">Map</a></li>
-</ul></li>
-</ul>
-</nav>
-    </div>
-
-</div>
-
-    
-    
-        <div class="chevrons">
-    <div id="navigation">
-<a class="nav nav-prev" href="/coding/f-sharp/fsharp-note-6/" title="F# Collections 2"> <i class="fa fa-chevron-left"></i><label>F# Collections 2</label></a>
-    <a class="nav nav-next" href="/coding/f-sharp/fsharp-note-8/" title="F# Pattern Matching" style="margin-right: 0px;"><label>F# Pattern Matching</label><i class="fa fa-chevron-right"></i></a></div>
-  </div>
-
-  </section>
-</article>
-
-<footer>
-
-<div class="footline">
-    
-
-    
-
-    
-
-    
-  </div>
-
-
-	<div>
-
-
-  
-    
-  
-
-
-
-	</div>
-</footer>
-
-<script src="/js/clipboard.min.js"></script>
-
-<link href="/css/featherlight.min.css" rel="stylesheet">
-<script src="/js/featherlight.min.js"></script>
-
-
-<link href="/css/github.css" rel="stylesheet">
-<script src="/js/highlight.pack.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
-
-
-<script src="/theme-flex/script.js"></script>
-
-
-    
-
-    
-    
-
-    
-  </body>
-</html>
+<!doctype html><html lang=en-us dir=ltr><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="F# Seq, Slice & Map"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#2e3440"><meta name=color-scheme content="light dark"><meta property="og:url" content="https://harryho.github.io/coding/f-sharp/fsharp-note-7/"><meta property="og:site_name" content="Hello World"><meta property="og:title" content="F# Collections 3"><meta property="og:description" content="F# Seq, Slice & Map"><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="coding"><meta itemprop=name content="F# Collections 3"><meta itemprop=description content="F# Seq, Slice & Map"><meta itemprop=wordCount content="2152"><title>F# Collections 3 • Hello World</title><link rel=icon href=/favicon.png><link rel=manifest href=/manifest.json><link rel=canonical href=https://harryho.github.io/coding/f-sharp/fsharp-note-7/><link rel=stylesheet href=/book.min.98c83e4c8e1c8661368bcb29bbaf4dcc9d31b8164f76aae322d82d86a9750c65.css integrity="sha256-mMg+TI4chmE2i8spu69NzJ0xuBZPdqrjItgthql1DGU=" crossorigin=anonymous><script defer type=module src=/en.search.min.7fbf4187066da394b8f1623db39e68e7c532d306bfaaa7c87d8699c8fc0c4108.js integrity="sha256-f79BhwZto5S48WI9s55o58Uy0wa/qqfIfYaZyPwMQQg=" crossorigin=anonymous></script></head><body dir=ltr class="book-kind-page book-type-coding"><input type=checkbox class="hidden toggle" id=menu-control>
+<input type=checkbox class="hidden toggle" id=toc-control><main class="container flex"><aside class=book-menu><div class=book-menu-content><nav><h2 class=book-brand><a class="flex align-center" href=/><span>Hello World</span></a></h2><div class="book-search hidden"><input id=book-search-input type=text placeholder=Search aria-label=Search maxlength=64><div class="book-search-spinner hidden"></div><ul id=book-search-results></ul></div><script>document.querySelector(".book-search").classList.remove("hidden")</script><ul><li><input type=checkbox id=section-328d31d9ab50bee217cc1d58cf0ed075 class=toggle>
+<label for=section-328d31d9ab50bee217cc1d58cf0ed075 class=flex><a role=button>Projects</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/projects/angular-crm/>Angular 9 CRM Starter Project</a></li><li><a href=/projects/docker-toolkits/>Docker Kits</a></li><li><a href=/projects/python-flat-api/>FlatApi - Restful API for python dev</a></li><li><a href=/projects/angular4-crm/>Angular 4 CRM Project</a></li><li><a href=/projects/laravel-mvc-starter/>Laravel MVC Starter</a></li><li><a href=/projects/react-crm/>React Redux CRM Project</a></li><li><a href=/projects/vue2-admin/>Vue 2 Admin Project</a></li><li><a href=/projects/vue2-crm/>Vue 2 CRM Project</a></li><li><a href=/projects/angularjs-webpack-es6-starter/>Angularjs Webpack ES6 Starter</a></li><li><a href=/projects/zf2-mvc-starter/>Zend Framework 2 MVC Starter</a></li><li><a href=/projects/kube-cluster/>Kubernetes Cluster in 5min</a></li></ul></li><li><input type=checkbox id=section-e90097db3d10590e80ba50d5e059d74c class=toggle checked>
+<label for=section-e90097db3d10590e80ba50d5e059d74c class=flex><a role=button>Coding</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-44cae73f83a3fb1a492b51eb9eba1a65 class=toggle>
+<label for=section-44cae73f83a3fb1a492b51eb9eba1a65 class=flex><a role=button>C </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c/lcthw-lectures.1/>C Lecture - 1</a></li><li><a href=/coding/c/lcthw-lectures.2/>C Lecture - 2</a></li><li><a href=/coding/c/lcthw-lectures.3/>C Lecture - 3</a></li><li><a href=/coding/c/lcthw-lectures.4/>C Lecture - 4</a></li></ul></li><li><input type=checkbox id=section-14eb704834f6c07546758317002ab570 class=toggle>
+<label for=section-14eb704834f6c07546758317002ab570 class=flex><a role=button>C#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c-sharp/csharp-note-1/>C# Console App</a></li><li><a href=/coding/c-sharp/csharp-note-4/>Generic Predicate & Expression</a></li><li><a href=/coding/c-sharp/csharp-note-2/>Scheduled task with window service</a></li><li><a href=/coding/c-sharp/csharp-note-3/>Thread & Task</a></li></ul></li><li><input type=checkbox id=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=toggle>
+<label for=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=flex><a role=button>DB & SQL</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/db-sql/mysql-note-2/>MySql: DDL & DML</a></li><li><a href=/coding/db-sql/mysql-note-1/>MySql: Getting Started</a></li><li><a href=/coding/db-sql/mysql-note-5/>MySql: JSON</a></li><li><a href=/coding/db-sql/mysql-note-4/>MySql: Schema & Metadata</a></li><li><a href=/coding/db-sql/mysql-note-3/>MySql: SP & Func</a></li><li><a href=/coding/db-sql/pgsql-note-1/>PostgresQL Note - 1</a></li><li><a href=/coding/db-sql/mssql-note-1/>Sql Server Note - 1</a></li></ul></li><li><input type=checkbox id=section-b548e403c040b9a188f0832480ed0b9a class=toggle checked>
+<label for=section-b548e403c040b9a188f0832480ed0b9a class=flex><a role=button>F#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/f-sharp/fsharp-note-1/>F# Overview</a></li><li><a href=/coding/f-sharp/fsharp-note-3/>F# Functions</a></li><li><a href=/coding/f-sharp/fsharp-note-4/>F# C.U.R.S.</a></li><li><a href=/coding/f-sharp/fsharp-note-5/>F# Collections 1</a></li><li><a href=/coding/f-sharp/fsharp-note-6/>F# Collections 2</a></li><li><a href=/coding/f-sharp/fsharp-note-7/ class=active>F# Collections 3</a></li><li><a href=/coding/f-sharp/fsharp-note-8/>F# Pattern Matching</a></li><li><a href=/coding/f-sharp/fsharp-note-9/>F# Active Patterns</a></li><li><a href=/coding/f-sharp/fsharp-note-10/>F# Computations 1</a></li><li><a href=/coding/f-sharp/fsharp-note-11/>F# Computations 2</a></li><li><a href=/coding/f-sharp/fsharp-note-12/>F# Async</a></li><li><a href=/coding/f-sharp/fsharp-note-13/>F# Task</a></li><li><a href=/coding/f-sharp/fsharp-note-14/>F# Lazy</a></li><li><a href=/coding/f-sharp/fsharp-note-2/>F# Namespace, Module & Import</a></li></ul></li><li><input type=checkbox id=section-630f420fd1d9da54823f97bd9d00c5bd class=toggle>
+<label for=section-630f420fd1d9da54823f97bd9d00c5bd class=flex><a role=button>Golang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/golang/go-note-1/>Getting started</a></li><li><a href=/coding/golang/go-note-2/>Map, Function & Closure</a></li><li><a href=/coding/golang/go-note-3/>Struct & Interface</a></li><li><a href=/coding/golang/go-note-4/>IO, Json & XML</a></li><li><a href=/coding/golang/go-note-5/>Error handling</a></li><li><a href=/coding/golang/go-note-6/>Goroutine & Channel - 1</a></li><li><a href=/coding/golang/go-note-7/>Goroutine & Channel - 2</a></li><li><a href=/coding/golang/go-note-8/>Packaging</a></li><li><a href=/coding/golang/go-note-9/>Pitfalls</a></li><li><a href=/coding/golang/go-note-10/>Template</a></li><li><a href=/coding/golang/go-note-20/>Good practice - 1</a></li><li><a href=/coding/golang/go-note-21/>Good practice - 2</a></li><li><a href=/coding/golang/go-note-22/>Good practice - 3</a></li><li><a href=/coding/golang/go-note-99/>Golang snippets</a></li></ul></li><li><input type=checkbox id=section-99b0d6c3c333fb1831a183fdbaf10d94 class=toggle>
+<label for=section-99b0d6c3c333fb1831a183fdbaf10d94 class=flex><a role=button>Java</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/java/java-note-1/>Java Note - 1: Enum</a></li><li><a href=/coding/java/java-note-2/>Java Note - 2: Concurrency</a></li><li><a href=/coding/java/java-note-3/>Java Note - 3: Path and Files</a></li><li><a href=/coding/java/java-note-4/>Java Note - 4: Date Time</a></li><li><a href=/coding/java/java-note-5/>Java Note - 5: Lambda</a></li><li><a href=/coding/java/java-note-7/>Java Note - 7: Stream API</a></li><li><a href=/coding/java/java-note-6/>Java Note - Part 6: Lambda & Collection</a></li></ul></li><li><input type=checkbox id=section-811d6e7fe85c396961a313cc13b43771 class=toggle>
+<label for=section-811d6e7fe85c396961a313cc13b43771 class=flex><a role=button>JS & TS </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/js-ts/js-note-1/>JS & ES Note - 1</a></li><li><a href=/coding/js-ts/js-note-2/>JS & ES Note - 2</a></li><li><a href=/coding/js-ts/js-note-3/>JS & ES Note - 3</a></li><li><a href=/coding/js-ts/js-note-99/>JS & ES snippet</a></li><li><a href=/coding/js-ts/ts-note-1/>TS: Basic Types</a></li></ul></li><li><input type=checkbox id=section-d33dd52f2d835ac0e3347e965ca14ff1 class=toggle>
+<label for=section-d33dd52f2d835ac0e3347e965ca14ff1 class=flex><a role=button>Python</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/python/python-note-1/>Package & Module</a></li><li><a href=/coding/python/python-note-2/>Closure & Decorator</a></li><li><a href=/coding/python/python-note-3/>String & Representation</a></li><li><a href=/coding/python/python-note-4/>Iteration</a></li><li><a href=/coding/python/python-note-5/>Inheritance & Polymorphism</a></li><li><a href=/coding/python/python-note-6/>Collection</a></li><li><a href=/coding/python/python-note-7/>Exception & Assertion</a></li><li><a href=/coding/python/python-note-8/>Context</a></li><li><a href=/coding/python/python-note-9/>ABC</a></li></ul></li><li><input type=checkbox id=section-97e5aeaa573248d76372435910fc092b class=toggle>
+<label for=section-97e5aeaa573248d76372435910fc092b class=flex><a role=button>Rustlang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/rustlang/rust-note-1/>Data Types & Ownership</a></li><li><a href=/coding/rustlang/rust-note-2/>Project, Vector, String & Hashmap</a></li><li><a href=/coding/rustlang/rust-note-3/>Error handling</a></li><li><a href=/coding/rustlang/rust-note-4/>Generic Type & Trait</a></li></ul></li><li><input type=checkbox id=section-fb23e39152c5202b99b5c5c9d20c686d class=toggle>
+<label for=section-fb23e39152c5202b99b5c5c9d20c686d class=flex><a role=button>Shell</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/shell/bash-note-1/>Adv Bash - 1</a></li><li><a href=/coding/shell/bash-note-2/>Adv Bash - 2</a></li><li><a href=/coding/shell/bash-note-3/>Adv Bash - 3</a></li><li><a href=/coding/shell/cron-note-1/>Cron Job Note - 1</a></li><li><a href=/coding/shell/cron-note-2/>Cron Job Note - 2</a></li><li><a href=/coding/shell/ps-note-1/>Powershell Note - 1</a></li></ul></li></ul></li><li><input type=checkbox id=section-f388df9afcd67e5276af7e7137d32e59 class=toggle>
+<label for=section-f388df9afcd67e5276af7e7137d32e59 class=flex><a role=button>Cloud</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-3b088f78217be821a2da8c4021930d0b class=toggle>
+<label for=section-3b088f78217be821a2da8c4021930d0b class=flex><a role=button>Azure</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/azure/az-01-caf-01/>Azure: CAF - 1</a></li><li><a href=/cloud/azure/az-01-caf-02/>Azure: CAF - 2</a></li><li><a href=/cloud/azure/az-01-caf-03/>Azure: CAF - 3</a></li><li><a href=/cloud/azure/az-02-rbac-01/>Azure: RBAC - 1</a></li><li><a href=/cloud/azure/az-02-rbac-02/>Azure: RBAC - 2</a></li><li><a href=/cloud/azure/az-02-rbac-03/>Azure: RBAC - 3</a></li><li><a href=/cloud/azure/az-03-app-01/>Azure: App - 1</a></li><li><a href=/cloud/azure/az-04-cli-01/>Azure: CLI - 1</a></li></ul></li><li><input type=checkbox id=section-f0d166f391c899a89abda646edc5bbdc class=toggle>
+<label for=section-f0d166f391c899a89abda646edc5bbdc class=flex><a role=button>AWS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/aws/aws-01-iam/>AWS: IAM</a></li><li><a href=/cloud/aws/aws-02-cli-1/>AWS : CLI - 1</a></li><li><a href=/cloud/aws/aws-02-cli-2/>AWS : CLI - 2</a></li><li><a href=/cloud/aws/aws-02-cli-3/>AWS : CLI - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-1/>AWS: VPC - 1</a></li><li><a href=/cloud/aws/aws-03-vpc-2/>AWS: VPC - 2</a></li><li><a href=/cloud/aws/aws-03-vpc-3/>AWS: VPC - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-4/>AWS: VPC - 4</a></li><li><a href=/cloud/aws/aws-03-vpc-5/>AWS: VPC - 5</a></li><li><a href=/cloud/aws/aws-04-s3-1/>AWS: S3 - 1</a></li><li><a href=/cloud/aws/aws-04-s3-2/>AWS: S3 - 2</a></li><li><a href=/cloud/aws/aws-04-s3-3/>AWS: S3 - 3</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-1/>AWS: SQS,SNS,SES - 1</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-2/>AWS: SQS,SNS,SES - 2</a></li><li><a href=/cloud/aws/aws-11-eks-1/>AWS: EKS - 1</a></li><li><a href=/cloud/aws/aws-11-eks-2/>AWS: EKS - 2</a></li><li><a href=/cloud/aws/aws-11-eks-3/>AWS: EKS - 3</a></li><li><a href=/cloud/aws/aws-11-eks-4/>AWS: EKS - 4</a></li><li><a href=/cloud/aws/aws-11-eks-5/>AWS: EKS - 5</a></li><li><a href=/cloud/aws/aws-21-rds-1/>AWS: RDS - 1</a></li></ul></li><li><input type=checkbox id=section-701e488edfe5f18ca08cd2c7e58f94c1 class=toggle>
+<label for=section-701e488edfe5f18ca08cd2c7e58f94c1 class=flex><a role=button>Digital Ocean</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/digito/digito-note-1/>DigitialOcean: Droplet</a></li><li><a href=/cloud/digito/digito-note-2/>DigitialOcean: Get Started</a></li><li><a href=/cloud/digito/digito-note-3/>DigitialOcean: First Web Host</a></li><li><a href=/cloud/digito/digito-note-4/>DigitialOcean: Lets Encrypt</a></li></ul></li></ul></li><li><input type=checkbox id=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=toggle>
+<label for=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=flex><a role=button>Hacks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/hacks/windows-command-1/>Windows cmd & hotkey - 1</a></li><li><a href=/hacks/windows-command-2/>Windows cmd & hotkey - 2</a></li><li><a href=/hacks/windows-command-3/>Windows cmd & hotkey - 3</a></li><li><a href=/hacks/sftp-pgp/>SFTP & GPG</a></li><li><a href=/hacks/git-notes/>Git Practices</a></li><li><a href=/hacks/cass-note/>Cassandra Practices</a></li><li><a href=/hacks/php-debug/>Debug PHP with Free IDE</a></li><li><a href=/hacks/docker-note/>Docker Practices</a></li><li><a href=/hacks/qemu-notes/>Qemu & Virtual Machine</a></li><li><a href=/hacks/vbox-notes/>VirtualBox Notes</a></li></ul></li><li><input type=checkbox id=section-fceffd2b5b814a5f5e2986a01409a44f class=toggle>
+<label for=section-fceffd2b5b814a5f5e2986a01409a44f class=flex><a role=button>Management</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/management/cmmi/>CMMI</a></li><li><a href=/management/cmmi_v2/>CMMI 2.0</a></li><li><a href=/management/cobit_5/>COBIT 5</a></li><li><a href=/management/scrum_vs_kanban/>Scrum VS Kanban</a></li></ul></li><li><input type=checkbox id=section-b14578cd05988fcc949754d5145f4ace class=toggle>
+<label for=section-b14578cd05988fcc949754d5145f4ace class=flex><a role=button>OS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/os/ubuntu-desktop-20/>Ubuntu Desktop 20 LTS note</a></li><li><a href=/os/amazon-linux-2/>Amazon Linux 2</a></li><li><a href=/os/vpn-strongswam/>VPN StrongSwam setup</a></li><li><a href=/os/vpn-vyos/>VPN VyOS setup</a></li><li><a href=/os/dual-boot-win10-ubuntu18/>Dual Boot Windows 10 & Ubuntu 18</a></li><li><a href=/os/ubuntu-desktop-18/>Ubuntu Desktop 18 LTS note</a></li><li><a href=/os/raspberrypi-notes/>Raspberry Pi setup</a></li><li><a href=/os/lubuntu16-desktop/>Lubuntu 16 desktop</a></li><li><a href=/os/grub-trouble-shooting/>Grub Trouble Shooting</a></li><li><a href=/os/ubuntu-server-16/>Ubuntu 16 server note</a></li><li><a href=/os/centos-server-7/>CentOS 7 Server</a></li><li><a href=/os/ubuntu-server-14/>Ubuntu 14 -- server setup</a></li><li><a href=/os/ubuntu-desktop-14/>Ubuntu 14 -- desktop setup & dual boot</a></li><li><a href=/os/ubuntu-desktop-14-extra-tools/>Ubuntu 14 -- desktop, extra tools</a></li><li><a href=/os/mac-intel64/>Macbook Notes - Intel X64</a></li><li><a href=/os/centos-fedora-desktop/>CentOS 6/7 Multi-Boot Setup</a></li><li><a href=/os/neovim/>NeoVim</a></li><li><a href=/os/powershell-7/>PowerShell 7</a></li><li><a href=/os/windows-terminal/>Windows Terminal</a></li></ul></li><li><input type=checkbox id=section-82c2c387ed15058675899dd9566cf1bb class=toggle>
+<label for=section-82c2c387ed15058675899dd9566cf1bb class=flex><a role=button>Blogs</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/blogs/k8s-on-vm/>Try Minikube</a></li><li><a href=/blogs/vue-ng-react/>Angular vs React vs Vue</a></li><li><a href=/blogs/create-a-blog-on-github/>Create a blog site on GitHub Pages</a></li><li><a href=/blogs/build-mobile-app/>Build mobile app with web tech</a></li><li><a href=/blogs/azure-notes/>Azure Practices</a></li><li><a href=/blogs/javascript-oop/>JavaScript and OOP</a></li></ul></li><li><input type=checkbox id=section-0df830de8939a8a3d2d8d272dd132aab class=toggle>
+<label for=section-0df830de8939a8a3d2d8d272dd132aab class=flex><a role=button>Frameworks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/frameworks/cntk-notes-1/>CNTK Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-1/>Tensorflow Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-2/>Tensorflow Note - 2</a></li><li><a href=/frameworks/php-web/>PHP Web Framework</a></li><li><a href=/frameworks/python-django/>Python Web Framework</a></li></ul></li></ul></nav><script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script></div></aside><div class=book-page><header class="book-header hidden"><div class="flex align-center justify-between"><label for=menu-control><img src=/icons/menu.svg class=book-icon alt=Menu></label><h3>F# Collections 3</h3><label for=toc-control><img src=/icons/toc.svg class=book-icon alt="Table of Contents"></label></div><aside class=hidden><nav id=TableOfContents><ul><li><ul><li><a href=#seq>Seq</a><ul><li><a href=#yield-keyword>yield! keyword</a></li><li><a href=#functions>Functions</a></li></ul></li><li><a href=#slice>Slice</a></li><li><a href=#map>Map</a></li></ul></li></ul></nav></aside></header><article class="markdown book-article"><h2 id=seq>Seq<a class=anchor href=#seq>#</a></h2><p>A sequence is a logical series of elements all of one type. Sequences are particularly useful when you have a large, ordered collection of data but do not necessarily expect to use all of the elements. Individual sequence elements are computed only as required, so a sequence can provide better performance than a list in situations in which not all the elements are used.</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// Sequence that has an increment.
+</span></span></span><span style=display:flex><span>seq <span style=color:#0550ae>{</span> 0 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>..</span> 100 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// uses the -&gt; operator, which allows you to specify an expression 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// whose value will become a part of the sequence. 
+</span></span></span><span style=display:flex><span>seq <span style=color:#0550ae>{</span> <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>-&gt;</span> i <span style=color:#0550ae>*</span> i <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// specify the do keyword, with an optional yield that follows:
+</span></span></span><span style=display:flex><span>seq <span style=color:#0550ae>{</span> <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#cf222e>do</span> <span style=color:#cf222e>yield</span> i <span style=color:#0550ae>*</span> i <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The &#39;yield&#39; is implicit and doesn&#39;t need to be specified in most cases.
+</span></span></span><span style=display:flex><span>seq <span style=color:#0550ae>{</span> <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#cf222e>do</span> i <span style=color:#0550ae>*</span> i <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The following code generates a list of coordinate pairs along with 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// an index into an array that represents the grid. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Note that the first for expression requires a do to be specified.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#0550ae>(</span>height<span style=color:#0550ae>,</span> width<span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>(</span>10<span style=color:#0550ae>,</span> 10<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sequence</span> <span style=color:#0550ae>=</span> seq <span style=color:#0550ae>{</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>for</span> row <span style=color:#cf222e>in</span> 0 <span style=color:#0550ae>..</span> width <span style=color:#0550ae>-</span> 1 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>for</span> col <span style=color:#cf222e>in</span> 0 <span style=color:#0550ae>..</span> height <span style=color:#0550ae>-</span> 1 <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>            <span style=color:#0550ae>(</span>row<span style=color:#0550ae>,</span> col<span style=color:#0550ae>,</span> row<span style=color:#0550ae>*</span>width <span style=color:#0550ae>+</span> col<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>for</span> e <span style=color:#cf222e>in</span> sequence <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>    printfn <span style=color:#0a3069>&#34;%A&#34;</span> e
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// (0, 0, 0)
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// (0, 1, 1)
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// (0, 2, 2)
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// ...
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// (0, 9, 9)
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// (1, 0, 10)
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// (1, 1, 11)
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// (1, 2, 12)
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// ...
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#0550ae>(</span>9<span style=color:#0550ae>,</span> 9<span style=color:#0550ae>,</span> 99<span style=color:#0550ae>)</span></span></span></code></pre></div><h3 id=yield-keyword>yield! keyword<a class=anchor href=#yield-keyword>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// Repeats &#39;1 2 3 4 5&#39; ten times
+</span></span></span><span style=display:flex><span>seq <span style=color:#0550ae>{</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>for</span> <span style=color:#0550ae>_</span> <span style=color:#cf222e>in</span> 1<span style=color:#0550ae>..</span>10 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>yield</span><span style=color:#0550ae>!</span> seq <span style=color:#0550ae>{</span> 1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>;</span> 4<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// When yield! is used in an expression, all other single values 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// must use the yield keyword:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Combine repeated values with their values
+</span></span></span><span style=display:flex><span>seq <span style=color:#0550ae>{</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>for</span> x <span style=color:#cf222e>in</span> 1<span style=color:#0550ae>..</span>10 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>yield</span> x
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>yield</span><span style=color:#0550ae>!</span> seq <span style=color:#0550ae>{</span> <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1<span style=color:#0550ae>..</span>x <span style=color:#0550ae>-&gt;</span> i<span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Prime number
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Recursive isprime function.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isprime</span> n <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>rec</span> check i <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        i <span style=color:#0550ae>&gt;</span> n<span style=color:#0550ae>/</span>2 <span style=color:#0550ae>||</span> <span style=color:#0550ae>(</span>n <span style=color:#0550ae>%</span> i <span style=color:#0550ae>&lt;&gt;</span> 0 <span style=color:#0550ae>&amp;&amp;</span> check <span style=color:#0550ae>(</span>i <span style=color:#0550ae>+</span> 1<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>    check 2
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>aSequence</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    seq <span style=color:#0550ae>{</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>for</span> n <span style=color:#cf222e>in</span> 1<span style=color:#0550ae>..</span>100 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>if</span> isprime n <span style=color:#cf222e>then</span>
+</span></span><span style=display:flex><span>                n
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>for</span> x <span style=color:#cf222e>in</span> aSequence <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>    printfn <span style=color:#0a3069>&#34;%d&#34;</span> x
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 1 2 3 5 7 ...47 53 ... 89 97
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Following example creates a multiplication table that consists of 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// tuples of three elements, each consisting of two factors and the product
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>multiplicationTable</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    seq <span style=color:#0550ae>{</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1<span style=color:#0550ae>..</span>9 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>            <span style=color:#cf222e>for</span> j <span style=color:#cf222e>in</span> 1<span style=color:#0550ae>..</span>9 <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>                <span style=color:#0550ae>(</span>i<span style=color:#0550ae>,</span> j<span style=color:#0550ae>,</span> i<span style=color:#0550ae>*</span>j<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Yield the values of a binary tree in a sequence.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>type</span> <span style=color:#1f2328>Tree</span><span style=color:#0550ae>&lt;</span><span style=color:#cf222e>&#39;</span>a<span style=color:#0550ae>&gt;</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>   <span style=color:#0550ae>|</span> Tree <span style=color:#cf222e>of</span> <span style=color:#cf222e>&#39;</span>a <span style=color:#0550ae>*</span> Tree<span style=color:#0550ae>&lt;</span><span style=color:#cf222e>&#39;</span>a<span style=color:#0550ae>&gt;</span> <span style=color:#0550ae>*</span> Tree<span style=color:#0550ae>&lt;</span><span style=color:#cf222e>&#39;</span>a<span style=color:#0550ae>&gt;</span>
+</span></span><span style=display:flex><span>   <span style=color:#0550ae>|</span> Leaf <span style=color:#cf222e>of</span> <span style=color:#cf222e>&#39;</span>a
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// inorder : Tree&lt;&#39;a&gt; -&gt; seq&lt;&#39;a&gt;
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>rec</span> inorder tree <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    seq <span style=color:#0550ae>{</span>
+</span></span><span style=display:flex><span>      <span style=color:#cf222e>match</span> tree <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>          <span style=color:#0550ae>|</span> Tree<span style=color:#0550ae>(</span>x<span style=color:#0550ae>,</span> left<span style=color:#0550ae>,</span> right<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>               <span style=color:#cf222e>yield</span><span style=color:#0550ae>!</span> inorder left
+</span></span><span style=display:flex><span>               <span style=color:#cf222e>yield</span> x
+</span></span><span style=display:flex><span>               <span style=color:#cf222e>yield</span><span style=color:#0550ae>!</span> inorder right
+</span></span><span style=display:flex><span>          <span style=color:#0550ae>|</span> Leaf x <span style=color:#0550ae>-&gt;</span> <span style=color:#cf222e>yield</span> x
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>mytree</span> <span style=color:#0550ae>=</span> Tree<span style=color:#0550ae>(</span>6<span style=color:#0550ae>,</span> Tree<span style=color:#0550ae>(</span>2<span style=color:#0550ae>,</span> Leaf<span style=color:#0550ae>(</span>1<span style=color:#0550ae>),</span> Leaf<span style=color:#0550ae>(</span>3<span style=color:#0550ae>)),</span> Leaf<span style=color:#0550ae>(</span>9<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seq1</span> <span style=color:#0550ae>=</span> inorder mytree
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> seq1
+</span></span><span style=display:flex><span><span style=color:#57606a>// outut 
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> seq <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>;</span> 6<span style=color:#0550ae>;</span> <span style=color:#0550ae>...]</span></span></span></code></pre></div><h3 id=functions>Functions<a class=anchor href=#functions>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Using Seq.empty, or you can create a sequence of just one 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// specified element by using Seq.singleton.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqEmpty</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>empty
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqOne</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>singleton 10
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> seqOne
+</span></span><span style=display:flex><span><span style=color:#57606a>// output: seq [10]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use Seq.init to create a sequence for which the elements are created 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// by using a function that you provide. You also provide a size for 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the sequence. This function is just like List.init, except that the 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// elements are not created until you iterate through the sequence.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqFirst5MultiplesOf10</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>init 5 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> n <span style=color:#0550ae>-&gt;</span> n <span style=color:#0550ae>*</span> 10<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>iter <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> printf <span style=color:#0a3069>&#34;%d &#34;</span> elem<span style=color:#0550ae>)</span> seqFirst5MultiplesOf10
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 0 10 20 30 40
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Convert an array to a sequence by using a cast.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqFromArray1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[|</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>|]</span> <span style=color:#0550ae>:&gt;</span> seq<span style=color:#0550ae>&lt;</span>int<span style=color:#0550ae>&gt;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Convert an array to a sequence by using Seq.ofArray.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqFromArray2</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[|</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>|]</span> <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>ofArray
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>//  using Seq.cast, you can create a sequence from a weakly typed 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// collection, such as those defined in System.Collections. 
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>open</span> <span style=color:#24292e>System</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>arr</span> <span style=color:#0550ae>=</span> ResizeArray<span style=color:#0550ae>&lt;</span>int<span style=color:#0550ae>&gt;(</span>10<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>    arr<span style=color:#0550ae>.</span>Add<span style=color:#0550ae>(</span>10<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqCast</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>cast arr
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Seq.unfold generates a sequence from a computation function that takes 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// a state and transforms it to produce each subsequent element in the sequence
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seq1</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    0 <span style=color:#57606a>// Initial state
+</span></span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>unfold <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> state <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>state <span style=color:#0550ae>&gt;</span> 20<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span>
+</span></span><span style=display:flex><span>            None
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>            Some<span style=color:#0550ae>(</span>state<span style=color:#0550ae>,</span> state <span style=color:#0550ae>+</span> 1<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;The sequence seq1 contains numbers from 0 to 20.&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>for</span> x <span style=color:#cf222e>in</span> seq1 <span style=color:#cf222e>do</span>
+</span></span><span style=display:flex><span>    printf <span style=color:#0a3069>&#34;%d &#34;</span> x
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The sequence seq1 contains numbers from 0 to 20.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>fib</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>(</span>1<span style=color:#0550ae>,</span> 1<span style=color:#0550ae>)</span> <span style=color:#57606a>// Initial state
+</span></span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>unfold <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> state <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>snd state <span style=color:#0550ae>&gt;</span> 1000<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span>
+</span></span><span style=display:flex><span>            None
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>            Some<span style=color:#0550ae>(</span>fst state <span style=color:#0550ae>+</span> snd state<span style=color:#0550ae>,</span> <span style=color:#0550ae>(</span>snd state<span style=color:#0550ae>,</span> fst state <span style=color:#0550ae>+</span> snd state<span style=color:#0550ae>)))</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;</span><span style=color:#0a3069>\n</span><span style=color:#0a3069>The sequence fib contains Fibonacci numbers.&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>for</span> x <span style=color:#cf222e>in</span> fib <span style=color:#cf222e>do</span> printf <span style=color:#0a3069>&#34;%d &#34;</span> x
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The sequence fib contains Fibonacci numbers.
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597</span></span></code></pre></div><h5 id=example>Example<a class=anchor href=#example>#</a></h5><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// generateInfiniteSequence generates sequences of floating point
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// numbers. The sequences generated are computed from the fDenominator
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// function, which has the type (int -&gt; float) and computes the
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// denominator of each term in the sequence from the index of that
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// term. The isAlternating parameter is true if the sequence has
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// alternating signs.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>generateInfiniteSequence</span> fDenominator isAlternating <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>isAlternating<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span>
+</span></span><span style=display:flex><span>        <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>initInfinite <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> index <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>            1<span style=color:#0550ae>.</span>0 <span style=color:#0550ae>/(</span>fDenominator index<span style=color:#0550ae>)</span> <span style=color:#0550ae>*</span> <span style=color:#0550ae>(</span><span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>index <span style=color:#0550ae>%</span> 2 <span style=color:#0550ae>=</span> 0<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span> <span style=color:#0550ae>-</span>1<span style=color:#0550ae>.</span>0 <span style=color:#cf222e>else</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>        <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>initInfinite <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> index <span style=color:#0550ae>-&gt;</span> 1<span style=color:#0550ae>.</span>0 <span style=color:#0550ae>/(</span>fDenominator index<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The harmonic alternating series is like the harmonic series
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// except that it has alternating signs.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>harmonicAlternatingSeries</span> <span style=color:#0550ae>=</span> generateInfiniteSequence <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> index <span style=color:#0550ae>-&gt;</span> <span style=color:#cf222e>float</span> index<span style=color:#0550ae>)</span> <span style=color:#cf222e>true</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// This is the series of reciprocals of the odd numbers.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>oddNumberSeries</span> <span style=color:#0550ae>=</span> generateInfiniteSequence <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> index <span style=color:#0550ae>-&gt;</span> <span style=color:#cf222e>float</span> <span style=color:#0550ae>(</span>2 <span style=color:#0550ae>*</span> index <span style=color:#0550ae>-</span> 1<span style=color:#0550ae>))</span> <span style=color:#cf222e>true</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// This is the series of recipocals of the squares.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>squaresSeries</span> <span style=color:#0550ae>=</span> generateInfiniteSequence <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> index <span style=color:#0550ae>-&gt;</span> <span style=color:#cf222e>float</span> <span style=color:#0550ae>(</span>index <span style=color:#0550ae>*</span> index<span style=color:#0550ae>))</span> <span style=color:#cf222e>false</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// This function sums a sequence, up to the specified number of terms.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sumSeq</span> length sequence <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>(</span>0<span style=color:#0550ae>,</span> 0<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>unfold <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> state <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>let</span> <span style=color:#953800>subtotal</span> <span style=color:#0550ae>=</span> snd state <span style=color:#0550ae>+</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>item <span style=color:#0550ae>(</span>fst state <span style=color:#0550ae>+</span> 1<span style=color:#0550ae>)</span> sequence
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>fst state <span style=color:#0550ae>&gt;=</span> length<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span>
+</span></span><span style=display:flex><span>            None
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>            Some<span style=color:#0550ae>(</span>subtotal<span style=color:#0550ae>,</span> <span style=color:#0550ae>(</span>fst state <span style=color:#0550ae>+</span> 1<span style=color:#0550ae>,</span> subtotal<span style=color:#0550ae>)))</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// This function sums an infinite sequence up to a given value
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// for the difference (epsilon) between subsequent terms,
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// up to a maximum number of terms, whichever is reached first.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>infiniteSum</span> infiniteSeq epsilon maxIteration <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    infiniteSeq
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> sumSeq maxIteration
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>pairwise
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>takeWhile <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> abs <span style=color:#0550ae>(</span>snd elem <span style=color:#0550ae>-</span> fst elem<span style=color:#0550ae>)</span> <span style=color:#0550ae>&gt;</span> epsilon<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>ofSeq
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>rev
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>head
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> snd
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Compute the sums for three sequences that converge, and compare
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the sums to the expected theoretical values.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>result1</span> <span style=color:#0550ae>=</span> infiniteSum harmonicAlternatingSeries 0<span style=color:#0550ae>.</span>00001 100000
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Result: %f  ln2: %f&#34;</span> result1 <span style=color:#0550ae>(</span>log 2<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Result: 0.693152  ln2: 0.693147
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>pi</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Math</span><span style=color:#1f2328>.</span>PI
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>result2</span> <span style=color:#0550ae>=</span> infiniteSum oddNumberSeries 0<span style=color:#0550ae>.</span>00001 10000
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Result: %f pi/4: %f&#34;</span> result2 <span style=color:#0550ae>(</span>pi<span style=color:#0550ae>/</span>4<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Result: 0.785373 pi/4: 0.785398
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Because this is not an alternating series, a much smaller epsilon
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// value and more terms are needed to obtain an accurate result.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>result3</span> <span style=color:#0550ae>=</span> infiniteSum squaresSeries 0<span style=color:#0550ae>.</span>0000001 1000000
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Result: %f pi*pi/6: %f&#34;</span> result3 <span style=color:#0550ae>(</span>pi<span style=color:#0550ae>*</span>pi<span style=color:#0550ae>/</span>6<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> Result<span style=color:#0550ae>:</span> 1<span style=color:#0550ae>.</span>644618 pi<span style=color:#0550ae>*</span>pi<span style=color:#0550ae>/</span>6<span style=color:#0550ae>:</span> 1<span style=color:#0550ae>.</span>644934</span></span></code></pre></div><h4 id=transforming>Transforming<a class=anchor href=#transforming>#</a></h4><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// Seq.pairwise creates a new sequence in which successive elements of the input
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// sequence are grouped into tuples.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>printSeq</span> seq1 <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>iter <span style=color:#0550ae>(</span>printf <span style=color:#0a3069>&#34;%A &#34;</span><span style=color:#0550ae>)</span> seq1<span style=color:#0550ae>;</span> printfn <span style=color:#0a3069>&#34;&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqPairwise</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>pairwise <span style=color:#0550ae>(</span>seq <span style=color:#0550ae>{</span> <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>-&gt;</span> i<span style=color:#0550ae>*</span>i <span style=color:#0550ae>})</span>
+</span></span><span style=display:flex><span>printSeq seqPairwise
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// (1, 4) (4, 9) (9, 16) (16, 25) (25, 36) (36, 49) (49, 64) (64, 81) (81, 100) 
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqDelta</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>map <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> snd elem <span style=color:#0550ae>-</span> fst elem<span style=color:#0550ae>)</span> seqPairwise
+</span></span><span style=display:flex><span>printSeq seqDelta
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 3 5 7 9 11 13 15 17 19 
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Seq.windowed is like Seq.pairwise, except that instead of producing a 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// sequence of tuples, it produces a sequence of arrays that contain copies 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// of adjacent elements (a window) from the sequence. You specify the number 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// of adjacent elements you want in each array.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqNumbers</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>.</span>5<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>.</span>5<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>.</span>5 <span style=color:#0550ae>]</span> <span style=color:#0550ae>:&gt;</span> seq<span style=color:#0550ae>&lt;</span><span style=color:#cf222e>float</span><span style=color:#0550ae>&gt;</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqWindows</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>windowed 3 seqNumbers
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqMovingAverage</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>map <span style=color:#24292e>Array</span><span style=color:#1f2328>.</span>average seqWindows
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Initial sequence: &#34;</span>
+</span></span><span style=display:flex><span>printSeq seqNumbers
+</span></span><span style=display:flex><span><span style=color:#57606a>// 1.0 1.5 2.0 1.5 1.0 1.5 
+</span></span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;</span><span style=color:#0a3069>\n</span><span style=color:#0a3069>Windows of length 3: &#34;</span>
+</span></span><span style=display:flex><span>printSeq seqWindows
+</span></span><span style=display:flex><span><span style=color:#57606a>// [|1.0; 1.5; 2.0|] [|1.5; 2.0; 1.5|] [|2.0; 1.5; 1.0|] [|1.5; 1.0; 1.5|] 
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;</span><span style=color:#0a3069>\n</span><span style=color:#0a3069>Moving average: &#34;</span>
+</span></span><span style=display:flex><span>printSeq seqMovingAverage
+</span></span><span style=display:flex><span><span style=color:#0550ae>//</span> 1<span style=color:#0550ae>.</span>5 1<span style=color:#0550ae>.</span>666666667 1<span style=color:#0550ae>.</span>5 1<span style=color:#0550ae>.</span>333333333 </span></span></code></pre></div><h4 id=sorting-comparing--grouping>Sorting, Comparing & Grouping<a class=anchor href=#sorting-comparing--grouping>#</a></h4><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// Seq.compareWith function. The function compares successive elements in 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// turn, and stops when it encounters the first unequal pair. Any additional 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// elements do not contribute to the comparison.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sequence1</span> <span style=color:#0550ae>=</span> seq <span style=color:#0550ae>{</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sequence2</span> <span style=color:#0550ae>=</span> seq <span style=color:#0550ae>{</span> 10 <span style=color:#0550ae>..</span> <span style=color:#0550ae>-</span>1 <span style=color:#0550ae>..</span> 1 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Compare two sequences element by element.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>compareSequences</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>compareWith <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem1 elem2 <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>if</span> elem1 <span style=color:#0550ae>&gt;</span> elem2 <span style=color:#cf222e>then</span> 1
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>elif</span> elem1 <span style=color:#0550ae>&lt;</span> elem2 <span style=color:#cf222e>then</span> <span style=color:#0550ae>-</span>1
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>else</span> 0<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>compareResult1</span> <span style=color:#0550ae>=</span> compareSequences sequence1 sequence2
+</span></span><span style=display:flex><span><span style=color:#cf222e>match</span> compareResult1 <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|</span> 1 <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;Sequence1 is greater than sequence2.&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|</span> <span style=color:#0550ae>-</span>1 <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;Sequence1 is less than sequence2.&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|</span> 0 <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;Sequence1 is equal to sequence2.&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|</span> <span style=color:#0550ae>_</span> <span style=color:#0550ae>-&gt;</span> failwith<span style=color:#0550ae>(</span><span style=color:#0a3069>&#34;Invalid comparison result.&#34;</span><span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// val compareResult1: int = -1
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Seq.countBy takes a function that generates a value called a key for 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// each element. A key is generated for each element by calling this function 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// on each element. Seq.countBy then returns a sequence that contains the key 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// values, and a count of the number of elements that generated each value of 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the key.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>mySeq1</span> <span style=color:#0550ae>=</span> seq <span style=color:#0550ae>{</span> 1<span style=color:#0550ae>..</span> 100 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>printSeq</span> seq1 <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>iter <span style=color:#0550ae>(</span>printf <span style=color:#0a3069>&#34;%A &#34;</span><span style=color:#0550ae>)</span> seq1
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqResult</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    mySeq1
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>countBy <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>if</span> elem <span style=color:#0550ae>%</span> 3 <span style=color:#0550ae>=</span> 0 <span style=color:#cf222e>then</span> 0
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>elif</span> elem <span style=color:#0550ae>%</span> 3 <span style=color:#0550ae>=</span> 1 <span style=color:#cf222e>then</span> 1
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>else</span> 2<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printSeq seqResult
+</span></span><span style=display:flex><span><span style=color:#57606a>// (1, 34) (2, 33) (0, 33)
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Seq.groupBy takes a sequence and a function that generates a key from an 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// element. The function is executed on each element of the sequence. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Seq.groupBy returns a sequence of tuples, where the first element of each 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// tuple is the key and the second is a sequence of elements that produce 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// that key.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sequence</span> <span style=color:#0550ae>=</span> seq <span style=color:#0550ae>{</span> 1 <span style=color:#0550ae>..</span> 100 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>printSeq</span> seq1 <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>iter <span style=color:#0550ae>(</span>printf <span style=color:#0a3069>&#34;%A &#34;</span><span style=color:#0550ae>)</span> seq1
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sequences3</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    sequences
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>groupBy <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> index <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>index <span style=color:#0550ae>%</span> 3 <span style=color:#0550ae>=</span> 0<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span> 0
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>elif</span> <span style=color:#0550ae>(</span>index <span style=color:#0550ae>%</span> 3 <span style=color:#0550ae>=</span> 1<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span> 1
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>else</span> 2<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>sequences3 <span style=color:#0550ae>|&gt;</span> printSeq
+</span></span><span style=display:flex><span><span style=color:#57606a>// (1, seq [1; 4; 7; 10; ...]) (2, seq [2; 5; 8; 11; ...]) (0, seq [3; 6; 9; 12; ...])
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Seq.distinct. Or Seq.distinctBy, which takes a key-generating function to 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// be called on each element. The resulting sequence contains elements of the 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// original sequence that have unique keys; later elements that produce a 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// duplicate key to an earlier element are discarded.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>binary</span> n <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>rec</span> generateBinary n <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>n <span style=color:#0550ae>/</span> 2 <span style=color:#0550ae>=</span> 0<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span> <span style=color:#0550ae>[</span>n<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>        <span style=color:#cf222e>else</span> <span style=color:#0550ae>(</span>n <span style=color:#0550ae>%</span> 2<span style=color:#0550ae>)</span> <span style=color:#0550ae>::</span> generateBinary <span style=color:#0550ae>(</span>n <span style=color:#0550ae>/</span> 2<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    generateBinary n
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>rev
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|&gt;</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>ofList
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> <span style=color:#0550ae>(</span>binary 1024<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// [1; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>resultSequence</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>distinct <span style=color:#0550ae>(</span>binary 1024<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> resultSequence
+</span></span><span style=display:flex><span><span style=color:#57606a>// seq [1; 0]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>inputSequence</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>{</span> <span style=color:#0550ae>-</span>5 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>printSeq</span> seq1 <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>iter <span style=color:#0550ae>(</span>printf <span style=color:#0a3069>&#34;%A &#34;</span><span style=color:#0550ae>)</span> seq1
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Original sequence: &#34;</span>
+</span></span><span style=display:flex><span>printSeq inputSequence
+</span></span><span style=display:flex><span><span style=color:#57606a>// -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9 10 
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printf <span style=color:#0a3069>&#34;&#34;</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;</span><span style=color:#0a3069>\n</span><span style=color:#0a3069>Sequence with distinct absolute values: &#34;</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>seqDistinctAbsoluteValue</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>Seq</span><span style=color:#1f2328>.</span>distinctBy <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> abs elem<span style=color:#0550ae>)</span> inputSequence
+</span></span><span style=display:flex><span>printSeq seqDistinctAbsoluteValue
+</span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#0550ae>-</span>5 <span style=color:#0550ae>-</span>4 <span style=color:#0550ae>-</span>3 <span style=color:#0550ae>-</span>2 <span style=color:#0550ae>-</span>1 0 6 7 8 9 10 </span></span></code></pre></div><h2 id=slice>Slice<a class=anchor href=#slice>#</a></h2><p>In F#, a slice is a subset of any data type. Slices are similar to indexers, but instead of yielding a single value from the underlying data structure, they yield multiple ones. Slices use the .. operator syntax to select the range of specified indices in a data type.</p><h2 id=map>Map<a class=anchor href=#map>#</a></h2><p>Immutable maps based on binary trees, where keys are ordered by F# generic comparison. By default comparison is the F# structural comparison function or uses implementations of the IComparable interface on key values.</p></article><footer class=book-footer><div class="flex flex-wrap justify-between"><div></div><div></div></div><div class="flex flex-wrap justify-between"><span><a href=/coding/f-sharp/fsharp-note-6/ class="flex align-center"><img src=/icons/backward.svg class=book-icon alt=Backward>
+<span>F# Collections 2</span>
+</a></span><span><a href=/coding/f-sharp/fsharp-note-8/ class="flex align-center"><span>F# Pattern Matching</span>
+<img src=/icons/forward.svg class=book-icon alt=Forward></a></span></div><div class=book-comments></div><script>(function(){document.querySelectorAll("pre:has(code)").forEach(e=>{e.addEventListener("click",e.focus),e.addEventListener("copy",function(t){if(t.preventDefault(),navigator.clipboard){const t=window.getSelection().toString()||e.textContent;navigator.clipboard.writeText(t)}})})})()</script></footer><label for=menu-control class="hidden book-menu-overlay"></label></div><aside class=book-toc><div class=book-toc-content><nav id=TableOfContents><ul><li><ul><li><a href=#seq>Seq</a><ul><li><a href=#yield-keyword>yield! keyword</a></li><li><a href=#functions>Functions</a></li></ul></li><li><a href=#slice>Slice</a></li><li><a href=#map>Map</a></li></ul></li></ul></nav></div></aside></main></body></html>

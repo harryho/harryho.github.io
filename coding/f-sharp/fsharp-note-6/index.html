@@ -1,2093 +1,536 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Hello World</title>
-    
-      <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="revised" content="2022-11-17T04:20:02 AEDT">
-<title>F# Collections 2 :: Hello World</title>
-<link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon" />
-<link href="/css/font-awesome.min.css" rel="stylesheet">
-<link href="/css/nucleus.css" rel="stylesheet">
-<link href="/theme-flex/style.css" rel="stylesheet">
-
-<link rel="stylesheet" href="/css/bootstrap.min.css">
-<script src="/js/jquery-2.x.min.js"></script>
-<script type="text/javascript">
-      var baseurl = "\/";
-</script>
-<meta name="description" content="F# List, Seq &amp; Map">
-
-
-
-    
-  </head>
-  <body data-url="/coding/f-sharp/fsharp-note-6/">
-    
-      <header>
-  <div class="logo">
-    
-	
-  
-    <a class="baselink" href="/">Hello World</a>
-  
-
-
-  </div>
-  <div class="burger"><a href="javascript:void(0);" style="font-size:15px;">&#9776;</a></div>
-  <nav class="shortcuts">
-    <div>
-      <div class="searchbox">
-        <input data-search-input id="search-by" type="text" placeholder="Search...">
-      </div>
-      <script type="text/javascript" src="/js/lunr.min.js"></script>
-      <script type="text/javascript" src="/js/auto-complete.js"></script>
-      <link href="/css/auto-complete.css" rel="stylesheet">
-      <script type="text/javascript">
-        
-            var baseurl = "\/";
-        
-      </script>
-      <script type="text/javascript" src="/js/search.js"></script>
-    </div>
-  </nav>
-</header>
-<article>
-  <aside>
-    <ul class="menu">
-          <li data-nav-id="/" class="dd-item">
-          <a href="/">
-            <i class="fa fa-fw fa-home"></i>
-          </a>
-          </li>
-    <li data-nav-id="/projects/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/projects/">Projects</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/projects/angular-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular-crm/">
-            Angular 9 CRM Starter Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/docker-toolkits/" class="dd-item">
-        <div>
-          <a href="/projects/docker-toolkits/">
-             Docker Kits
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/python-flat-api/" class="dd-item">
-        <div>
-          <a href="/projects/python-flat-api/">
-            FlatApi - Restful API for python dev
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angular4-crm/" class="dd-item">
-        <div>
-          <a href="/projects/angular4-crm/">
-            Angular 4 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/laravel-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/laravel-mvc-starter/">
-            Laravel MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/react-crm/" class="dd-item">
-        <div>
-          <a href="/projects/react-crm/">
-            React Redux CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-admin/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-admin/">
-            Vue 2 Admin Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/vue2-crm/" class="dd-item">
-        <div>
-          <a href="/projects/vue2-crm/">
-            Vue 2 CRM Project
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/angularjs-webpack-es6-starter/" class="dd-item">
-        <div>
-          <a href="/projects/angularjs-webpack-es6-starter/">
-            Angularjs Webpack ES6 Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/zf2-mvc-starter/" class="dd-item">
-        <div>
-          <a href="/projects/zf2-mvc-starter/">
-            Zend Framework 2 MVC Starter
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/projects/kube-cluster/" class="dd-item">
-        <div>
-          <a href="/projects/kube-cluster/">
-            Kubernetes Cluster in 5min
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/">Coding</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/coding/c/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/c/">C </a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/c/lcthw-lectures.1/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.1/">
-            C Lecture - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.2/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.2/">
-            C Lecture - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.3/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.3/">
-            C Lecture - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c/lcthw-lectures.4/" class="dd-item">
-        <div>
-          <a href="/coding/c/lcthw-lectures.4/">
-            C Lecture - 4
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/c-sharp/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/c-sharp/">C#</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/c-sharp/csharp-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-1/">
-            C# Console App
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-4/">
-             Generic Predicate &amp; Expression
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-2/">
-            Scheduled task with window service
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/c-sharp/csharp-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/c-sharp/csharp-note-3/">
-            Thread &amp; Task
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/db-sql/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/db-sql/">DB &amp; SQL</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/db-sql/mysql-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-2/">
-            MySql: DDL &amp; DML
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-1/">
-            MySql: Getting Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-5/">
-            MySql: JSON
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-3/">
-            MySql: SP &amp; Func
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mysql-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mysql-note-4/">
-            MySql: Schema &amp; Metadata
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/pgsql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/pgsql-note-1/">
-            PostgresQL Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/db-sql/mssql-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/db-sql/mssql-note-1/">
-            Sql Server Note - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/f-sharp/" class="dd-item parent haschildren
-        ">
-      <div>
-      <a href="/coding/f-sharp/">F#</a>
-            <i class="fa fa-angle-down fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-1/">
-            F# Overview
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-3/">
-            F# Functions
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-4/">
-            F# C.U.R.S.
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-5/">
-            F# Collections 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-6/" class="dd-item active">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-6/">
-            F# Collections 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-7/">
-            F# Collections 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-8/">
-            F# Pattern Matching
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-9/">
-            F# Active Patterns
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-10/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-10/">
-            F# Computations 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-11/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-11/">
-            F# Computations 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-12/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-12/">
-            F# Async
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-13/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-13/">
-            F# Task
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-14/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-14/">
-            F# Lazy
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/f-sharp/fsharp-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/f-sharp/fsharp-note-2/">
-            F# Namespace, Module &amp; Import
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/golang/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/golang/">Golang</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/golang/go-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-1/">
-            Getting started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-2/">
-            Map, Function &amp; Closure
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-3/">
-            Struct &amp; Interface
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-4/">
-            IO, Json &amp; XML
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-5/">
-            Error handling
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-6/">
-            Goroutine &amp; Channel - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-7/">
-            Goroutine &amp; Channel - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-8/">
-            Packaging
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-9/">
-            Pitfalls
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-10/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-10/">
-            Template
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-20/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-20/">
-            Good practice - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-21/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-21/">
-            Good practice - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-22/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-22/">
-            Good practice - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/golang/go-note-99/" class="dd-item">
-        <div>
-          <a href="/coding/golang/go-note-99/">
-            Golang snippets
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/js-ts/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/js-ts/">JS &amp; TS </a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/js-ts/js-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-1/">
-            JS &amp; ES Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-2/">
-            JS &amp; ES Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-3/">
-            JS &amp; ES Note - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/js-note-99/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/js-note-99/">
-            JS &amp; ES snippet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/js-ts/ts-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/js-ts/ts-note-1/">
-            TS: Basic Types
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/java/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/java/">Java</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/java/java-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-1/">
-            Java Note - 1: Enum
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-2/">
-            Java Note - 2: Concurrency
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-3/">
-            Java Note - 3: Path and Files
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-4/">
-            Java Note - 4: Date Time 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/java/java-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/java/java-note-5/">
-            Java Note - 5: Lambda 
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/python/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/python/">Python</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/python/python-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-1/">
-            Package &amp; Module
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-2/">
-            Closure &amp; Decorator
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-3/">
-            String &amp; Representation
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-4/">
-            Iteration
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-5/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-5/">
-            Inheritance &amp; Polymorphism
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-6/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-6/">
-            Collection
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-7/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-7/">
-            Exception &amp; Assertion
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-8/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-8/">
-            Context
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/python/python-note-9/" class="dd-item">
-        <div>
-          <a href="/coding/python/python-note-9/">
-            ABC
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/rustlang/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/rustlang/">Rustlang</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/rustlang/rust-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-1/">
-            Data Types &amp; Ownership
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-2/">
-            Project, Vector, String &amp; Hashmap
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-3/">
-            Error handling
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/rustlang/rust-note-4/" class="dd-item">
-        <div>
-          <a href="/coding/rustlang/rust-note-4/">
-            Generic Type &amp; Trait 
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/coding/shell/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/coding/shell/">Shell</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/coding/shell/bash-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-1/">
-            Adv Bash - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/bash-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-2/">
-            Adv Bash - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/bash-note-3/" class="dd-item">
-        <div>
-          <a href="/coding/shell/bash-note-3/">
-            Adv Bash - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/cron-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/cron-note-1/">
-            Cron Job Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/cron-note-2/" class="dd-item">
-        <div>
-          <a href="/coding/shell/cron-note-2/">
-            Cron Job Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/coding/shell/ps-note-1/" class="dd-item">
-        <div>
-          <a href="/coding/shell/ps-note-1/">
-            Powershell Note - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/">Cloud</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-    <li data-nav-id="/cloud/azure/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/azure/">Azure</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/azure/az-01-caf-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-01/">
-            Azure: CAF - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-02/">
-            Azure: CAF - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-01-caf-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-01-caf-03/">
-            Azure: CAF - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-01/">
-            Azure: RBAC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-02/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-02/">
-            Azure: RBAC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-02-rbac-03/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-02-rbac-03/">
-            Azure: RBAC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-03-app-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-03-app-01/">
-            Azure: App - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/azure/az-04-cli-01/" class="dd-item">
-        <div>
-          <a href="/cloud/azure/az-04-cli-01/">
-            Azure: CLI - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/aws/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/aws/">AWS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/aws/aws-01-iam/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-01-iam/">
-            AWS: IAM
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-1/">
-            AWS : CLI - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-2/">
-            AWS : CLI - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-02-cli-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-02-cli-3/">
-            AWS : CLI - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-1/">
-            AWS: VPC - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-2/">
-            AWS: VPC - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-3/">
-            AWS: VPC - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-4/">
-            AWS: VPC - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-03-vpc-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-03-vpc-5/">
-            AWS: VPC - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-1/">
-            AWS: S3 - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-2/">
-            AWS: S3 - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-04-s3-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-04-s3-3/">
-            AWS: S3 - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-1/">
-            AWS: SQS,SNS,SES - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-05-ses-sqs-sns-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-05-ses-sqs-sns-2/">
-            AWS: SQS,SNS,SES - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-1/">
-            AWS: EKS - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-2/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-2/">
-            AWS: EKS - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-3/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-3/">
-            AWS: EKS - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-4/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-4/">
-            AWS: EKS - 4
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-11-eks-5/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-11-eks-5/">
-            AWS: EKS - 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/aws/aws-21-rds-1/" class="dd-item">
-        <div>
-          <a href="/cloud/aws/aws-21-rds-1/">
-            AWS: RDS - 1
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/cloud/digito/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/cloud/digito/">Digital Ocean</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/cloud/digito/digito-note-1/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-1/">
-            DigitialOcean: Droplet
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-2/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-2/">
-            DigitialOcean: Get Started
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-3/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-3/">
-            DigitialOcean: First Web Host
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/cloud/digito/digito-note-4/" class="dd-item">
-        <div>
-          <a href="/cloud/digito/digito-note-4/">
-            DigitialOcean: Lets Encrypt
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/hacks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/hacks/">Hacks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/hacks/windows-command-1/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-1/">
-            Windows cmd &amp; hotkey - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-2/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-2/">
-            Windows cmd &amp; hotkey - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/windows-command-3/" class="dd-item">
-        <div>
-          <a href="/hacks/windows-command-3/">
-            Windows cmd &amp; hotkey - 3
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/sftp-pgp/" class="dd-item">
-        <div>
-          <a href="/hacks/sftp-pgp/">
-            SFTP &amp; GPG 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/git-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/git-notes/">
-            Git Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/cass-note/" class="dd-item">
-        <div>
-          <a href="/hacks/cass-note/">
-            Cassandra Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/php-debug/" class="dd-item">
-        <div>
-          <a href="/hacks/php-debug/">
-            Debug PHP with Free IDE
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/docker-note/" class="dd-item">
-        <div>
-          <a href="/hacks/docker-note/">
-            Docker Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/qemu-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/qemu-notes/">
-            Qemu &amp; Virtual Machine
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/hacks/vbox-notes/" class="dd-item">
-        <div>
-          <a href="/hacks/vbox-notes/">
-            VirtualBox Notes
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/management/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/management/">Management</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/management/cmmi/" class="dd-item">
-        <div>
-          <a href="/management/cmmi/">
-            CMMI
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cmmi_v2/" class="dd-item">
-        <div>
-          <a href="/management/cmmi_v2/">
-            CMMI 2.0
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/cobit_5/" class="dd-item">
-        <div>
-          <a href="/management/cobit_5/">
-            COBIT 5
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/management/scrum_vs_kanban/" class="dd-item">
-        <div>
-          <a href="/management/scrum_vs_kanban/">
-            Scrum VS Kanban
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/os/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/os/">OS</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/os/ubuntu-desktop-20/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-20/">
-            Ubuntu Desktop 20 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/amazon-linux-2/" class="dd-item">
-        <div>
-          <a href="/os/amazon-linux-2/">
-            Amazon Linux 2 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-strongswam/" class="dd-item">
-        <div>
-          <a href="/os/vpn-strongswam/">
-            VPN StrongSwam setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/vpn-vyos/" class="dd-item">
-        <div>
-          <a href="/os/vpn-vyos/">
-            VPN VyOS setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/dual-boot-win10-ubuntu18/" class="dd-item">
-        <div>
-          <a href="/os/dual-boot-win10-ubuntu18/">
-            Dual Boot Windows 10 &amp; Ubuntu 18
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-18/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-18/">
-            Ubuntu Desktop 18 LTS note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/raspberrypi-notes/" class="dd-item">
-        <div>
-          <a href="/os/raspberrypi-notes/">
-            Raspberry Pi setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/lubuntu16-desktop/" class="dd-item">
-        <div>
-          <a href="/os/lubuntu16-desktop/">
-            Lubuntu 16 desktop
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/grub-trouble-shooting/" class="dd-item">
-        <div>
-          <a href="/os/grub-trouble-shooting/">
-            Grub Trouble Shooting
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-16/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-16/">
-            Ubuntu 16 server note
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-server-7/" class="dd-item">
-        <div>
-          <a href="/os/centos-server-7/">
-            CentOS 7 Server
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-server-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-server-14/">
-            Ubuntu 14 -- server setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14/">
-            Ubuntu 14 -- desktop setup &amp; dual boot 
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/ubuntu-desktop-14-extra-tools/" class="dd-item">
-        <div>
-          <a href="/os/ubuntu-desktop-14-extra-tools/">
-            Ubuntu 14 -- desktop, extra tools
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/mac-intel64/" class="dd-item">
-        <div>
-          <a href="/os/mac-intel64/">
-            Macbook Notes - Intel X64
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/centos-fedora-desktop/" class="dd-item">
-        <div>
-          <a href="/os/centos-fedora-desktop/">
-            CentOS 6/7 Multi-Boot Setup
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/neovim/" class="dd-item">
-        <div>
-          <a href="/os/neovim/">
-            NeoVim
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/powershell-7/" class="dd-item">
-        <div>
-          <a href="/os/powershell-7/">
-            PowerShell 7
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/os/windows-terminal/" class="dd-item">
-        <div>
-          <a href="/os/windows-terminal/">
-            Windows Terminal
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/blogs/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/blogs/">Blogs</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/blogs/k8s-on-vm/" class="dd-item">
-        <div>
-          <a href="/blogs/k8s-on-vm/">
-            Try Minikube
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/vue-ng-react/" class="dd-item">
-        <div>
-          <a href="/blogs/vue-ng-react/">
-            Angular vs React vs Vue
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/create-a-blog-on-github/" class="dd-item">
-        <div>
-          <a href="/blogs/create-a-blog-on-github/">
-            Create a blog site on GitHub Pages
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/build-mobile-app/" class="dd-item">
-        <div>
-          <a href="/blogs/build-mobile-app/">
-            Build mobile app with web tech
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/azure-notes/" class="dd-item">
-        <div>
-          <a href="/blogs/azure-notes/">
-            Azure Practices
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/blogs/javascript-oop/" class="dd-item">
-        <div>
-          <a href="/blogs/javascript-oop/">
-            JavaScript and OOP
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-    <li data-nav-id="/frameworks/" class="dd-item haschildren
-        ">
-      <div>
-      <a href="/frameworks/">Frameworks</a><i class="fa fa-angle-right fa-lg category-icon"></i>
-      </div>
-        <ul>
-      <li data-nav-id="/frameworks/cntk-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/cntk-notes-1/">
-            CNTK Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-1/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-1/">
-            Tensorflow Note - 1
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/tensorflow-notes-2/" class="dd-item">
-        <div>
-          <a href="/frameworks/tensorflow-notes-2/">
-            Tensorflow Note - 2
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/php-web/" class="dd-item">
-        <div>
-          <a href="/frameworks/php-web/">
-            PHP Web Framework
-          </a>
-        </div>
-    </li>
-      <li data-nav-id="/frameworks/python-django/" class="dd-item">
-        <div>
-          <a href="/frameworks/python-django/">
-            Python Web Framework
-          </a>
-        </div>
-    </li>
-        </ul>
-    </li>
-
-
-
-
-    </ul>
-    <section>
-    </section>
-  </aside>
-  <section class="page">
-    
-    <div class="nav-select">
-      <center>Navigation : 
-        <select onchange="javascript:location.href = this.value;">
-          
-    <option value="/projects/" >
-   Projects</option>
-    <option value="/coding/" >
-   Coding</option> 
-    <option value="/coding/c/" >
-  - 
-   C </option>
-    <option value="/coding/c-sharp/" >
-  - 
-   C#</option>
-    <option value="/coding/db-sql/" >
-  - 
-   DB &amp; SQL</option>
-    <option value="/coding/f-sharp/" >
-  - 
-   F#</option> 
-      <option value="/coding/f-sharp/fsharp-note-1/" >-- F# Overview</option>
-      <option value="/coding/f-sharp/fsharp-note-3/" >-- F# Functions</option>
-      <option value="/coding/f-sharp/fsharp-note-4/" >-- F# C.U.R.S.</option>
-      <option value="/coding/f-sharp/fsharp-note-5/" >-- F# Collections 1</option>
-      <option value="/coding/f-sharp/fsharp-note-6/"  selected>-- F# Collections 2</option>
-      <option value="/coding/f-sharp/fsharp-note-7/" >-- F# Collections 3</option>
-      <option value="/coding/f-sharp/fsharp-note-8/" >-- F# Pattern Matching</option>
-      <option value="/coding/f-sharp/fsharp-note-9/" >-- F# Active Patterns</option>
-      <option value="/coding/f-sharp/fsharp-note-10/" >-- F# Computations 1</option>
-      <option value="/coding/f-sharp/fsharp-note-11/" >-- F# Computations 2</option>
-      <option value="/coding/f-sharp/fsharp-note-12/" >-- F# Async</option>
-      <option value="/coding/f-sharp/fsharp-note-13/" >-- F# Task</option>
-      <option value="/coding/f-sharp/fsharp-note-14/" >-- F# Lazy</option>
-      <option value="/coding/f-sharp/fsharp-note-2/" >-- F# Namespace, Module &amp; Import</option>
-  
-    <option value="/coding/golang/" >
-  - 
-   Golang</option>
-    <option value="/coding/js-ts/" >
-  - 
-   JS &amp; TS </option>
-    <option value="/coding/java/" >
-  - 
-   Java</option>
-    <option value="/coding/python/" >
-  - 
-   Python</option>
-    <option value="/coding/rustlang/" >
-  - 
-   Rustlang</option>
-    <option value="/coding/shell/" >
-  - 
-   Shell</option>
-  
-    <option value="/cloud/" >
-   Cloud</option>
-    <option value="/hacks/" >
-   Hacks</option>
-    <option value="/management/" >
-   Management</option>
-    <option value="/os/" >
-   OS</option>
-    <option value="/blogs/" >
-   Blogs</option>
-    <option value="/frameworks/" >
-   Frameworks</option>
-
-
-
-        </select>
-      </center>
-    </div>
-
-
-    
-
-
-    
-    
-    
-<div class="main-page">
-    <div class="flex-item main-content">
-            <h1>F# Collections 2</h1>
-        
-
-<h2 id="list">List</h2>
-
-<p>A list in F# is an ordered, immutable series of elements of the same type. To perform basic operations on lists, use the functions in the List module.</p>
-
-<h3 id="creating-appending">Creating &amp; appending</h3>
-
-<p>Creating and Initializing Lists</p>
-
-<pre><code class="language-fsharp">// --- creating ---
-let list123 = [ 1; 2; 3 ]
-
-// You can also put line breaks between elements, in which case the semicolons are optional. 
-let list123 = [
-    1
-    2
-    3 ]
-
-
-// Normally, all list elements must be the same type. 
-// An exception is that a list in which the elements are specified to be a base type
-//  can have elements that are derived types. Thus the following is acceptable, 
-// because both Button and CheckBox derive from Control.
-let myControlList : Control list = [ new Button(); new CheckBox() ]
-
-// using a range indicated by integers separated by the range operator (..)
-let list1 = [ 1 .. 10 ]
-
-
-// An empty list.
-let listEmpty = []
-
-// use a sequence expression to create a list.
-let listOfSquares = [ for i in 1 .. 10 -&gt; i*i ]
-
-// ---- appending -------
-// You can attach elements to a list by using the :: (cons) operator. 
-// If list1 is [2; 3; 4], the following code creates list2 as [100; 2; 3; 4].
-let list2 = 100 :: list1
-
-// You can concatenate lists that have compatible types by using the @ operator, as in the following code. 
-// If list1 is [2; 3; 4] and list2 is [100; 2; 3; 4], this code creates list3 as [2; 3; 4; 100; 2; 3; 4].
-let list3 = list1 @ list2
-
-</code></pre>
-
-<h3 id="properties">Properties</h3>
-
-<p>The list type supports the following properties:
-Property |  Type |  Description
-&mdash;| &mdash;-| &mdash;
-Head    |&rsquo;T |   The first element.
-Empty | &rsquo;T list |   A static property that returns an empty list of the appropriate type.
-IsEmpty |   bool |  true if the list has no elements.
-Item |  &rsquo;T |    The element at the specified index (zero-based).
-Length  |int    |The number of elements.
-Tail |  &rsquo;T list |   The list without the first element.</p>
-
-<pre><code class="language-fsharp">
-let list1 = [ 1; 2; 3 ]
-
-// Properties
-printfn &quot;list1.IsEmpty is %b&quot; (list1.IsEmpty)
-printfn &quot;list1.Length is %d&quot; (list1.Length)
-printfn &quot;list1.Head is %d&quot; (list1.Head)
-printfn &quot;list1.Tail.Head is %d&quot; (list1.Tail.Head)
-printfn &quot;list1.Tail.Tail.Head is %d&quot; (list1.Tail.Tail.Head)
-printfn &quot;list1.Item(1) is %d&quot; (list1.Item(1))
-</code></pre>
-
-<h3 id="recursion">Recursion</h3>
-
-<pre><code class="language-fsharp">// simple implmentaton for small list
-let rec sum list =
-   match list with
-   | head :: tail -&gt; head + sum tail
-   | [] -&gt; 0
-
-// The previous code works well for small lists, but for larger lists, 
-// it could overflow the stack. The following code improves on this 
-// code by using an accumulator argument, a standard technique for
-// working with recursive functions.
-let sum list =
-   let rec loop list acc =
-       match list with
-       | head :: tail -&gt; loop tail (acc + head)
-       | [] -&gt; acc
-   loop list 0
-
-
-// The function RemoveAllMultiples is a recursive function that takes two lists. 
-// The first list contains the numbers whose multiples will be removed, and 
-// the second list is the list from which to remove the numbers.
-// Uses this recursive function to eliminate all the non-prime numbers 
-// from a list, leaving a list of prime numbers as the result.
-let IsPrimeMultipleTest n x =
-   x = n || x % n &lt;&gt; 0
-
-let rec RemoveAllMultiples listn listx =
-   match listn with
-   | head :: tail -&gt; RemoveAllMultiples tail (List.filter (IsPrimeMultipleTest head) listx)
-   | [] -&gt; listx
-
-
-let GetPrimesUpTo n =
-    let max = int (sqrt (float n))
-    RemoveAllMultiples [ 2 .. max ] [ 1 .. n ]
-
-printfn &quot;Primes Up To %d:\n %A&quot; 100 (GetPrimesUpTo 100)
-// output
-// Primes Up To 100:
-// [2; 3; 5; 7; 11; 13; 17; 19; 23; 29; 31; 37; 41; 43; 47; 53; 59; 61; 67; 71; 73; 79; 83; 89; 97]
-
-</code></pre>
-
-<h3 id="functions">Functions</h3>
-
-<h4 id="exists">Exists</h4>
-
-<pre><code class="language-fsharp">
-// Use List.exists to determine whether there is an element of a list satisfies a given Boolean expression.
-// containsNumber returns true if any of the elements of the supplied list match
-// the supplied number.
-let containsNumber number list = List.exists (fun elem -&gt; elem = number) list
-let list0to3 = [0 .. 3]
-printfn &quot;For list %A, contains zero is %b&quot; list0to3 (containsNumber 0 list0to3)
-// The output is as follows
-// For list [0; 1; 2; 3], contains zero is true
-
-// Use List.exists2 to compare elements in two lists.
-// isEqualElement returns true if any elements at the same position in two supplied
-// lists match.
-let isEqualElement list1 list2 = List.exists2 (fun elem1 elem2 -&gt; elem1 = elem2) list1 list2
-let list1to5 = [ 1 .. 5 ]
-let list5to1 = [ 5 .. -1 .. 1 ]
-if (isEqualElement list1to5 list5to1) then
-    printfn &quot;Lists %A and %A have at least one equal element at the same position.&quot; list1to5 list5to1
-else
-    printfn &quot;Lists %A and %A do not have an equal element at the same position.&quot; list1to5 list5to1
-
-// The output is as follows
-// Lists [1; 2; 3; 4; 5] and [5; 4; 3; 2; 1] have at least one equal element at the same position.
-
-// You can use List.forall if you want to test whether all the elements of a list meet a condition.
-let isAllZeroes list = List.forall (fun elem -&gt; elem = 0.0) list
-printfn &quot;%b&quot; (isAllZeroes [0.0; 0.0])
-printfn &quot;%b&quot; (isAllZeroes [0.0; 1.0])
-
-// The output is as follows
-// true
-// false
-
-// Similarly, List.forall2 determines whether all elements in the corresponding 
-// positions in two lists satisfy a Boolean expression that involves each pair of elements.
-
-
-let listEqual list1 list2 = List.forall2 (fun elem1 elem2 -&gt; elem1 = elem2) list1 list2
-printfn &quot;%b&quot; (listEqual [0; 1; 2] [0; 1; 2])
-printfn &quot;%b&quot; (listEqual [0; 0; 0] [0; 1; 0])
-
-// The output is as follows
-// true
-// false
-
-</code></pre>
-
-<h4 id="sort">Sort</h4>
-
-<pre><code class="language-fsharp">// use of List.sort.
-let sortedList1 = List.sort [1; 4; 8; -2; 5]
-printfn &quot;%A&quot; sortedList1
-
-// The output is as follows
-// [-2; 1; 4; 5; 8]
-
-// use of List.sortBy.
-let sortedList2 = List.sortBy (fun elem -&gt; abs elem) [1; 4; 8; -2; 5]
-printfn &quot;%A&quot; sortedList2
-
-// The output is as follows:
-// [1; -2; 4; 5; 8]
-
-// The next example demonstrates the use of List.sortWith. In this example, the custom comparison function compareWidgets is used to first compare one field of a custom type, and then another when the values of the first field are equal.
-F#
-
-type Widget = { ID: int; Rev: int }
-
-let compareWidgets widget1 widget2 =
-   if widget1.ID &lt; widget2.ID then -1 else
-   if widget1.ID &gt; widget2.ID then 1 else
-   if widget1.Rev &lt; widget2.Rev then -1 else
-   if widget1.Rev &gt; widget2.Rev then 1 else
-   0
-
-let listToCompare = [
-    { ID = 92; Rev = 1 }
-    { ID = 110; Rev = 1 }
-    { ID = 100; Rev = 5 }
-    { ID = 100; Rev = 2 }
-    { ID = 92; Rev = 1 }
-    ]
-
-let sortedWidgetList = List.sortWith compareWidgets listToCompare
-printfn &quot;%A&quot; sortedWidgetList
-
-// The output is as follows:
-// [{ID = 92;
-// Rev = 1;}; {ID = 92;
-// Rev = 1;}; {ID = 100;
-// Rev = 2;}; {ID = 100;
-// Rev = 5;}; {ID = 110;
-// Rev = 1;}]
-</code></pre>
-
-<h4 id="search">Search</h4>
-
-<pre><code class="language-fsharp">// The simplest, List.find, enables you to find the first element that matches a given condition.
-let isDivisibleBy number elem = elem % number = 0
-let result = List.find (isDivisibleBy 5) [ 1 .. 100 ]
-printfn &quot;%d &quot; result
-// output
-// 5
-
-// If the elements must be transformed first, call List.pick, which takes 
-// a function that returns an option, and looks for the first option 
-// value that is Some(x). Instead of returning the element, List.pick 
-// returns the result x. If no matching element is found, List.pick throws 
-// System.Collections.Generic.KeyNotFoundException.
-let valuesList = [ (&quot;a&quot;, 1); (&quot;b&quot;, 2); (&quot;c&quot;, 3) ]
-
-let resultPick = List.pick (fun elem -&gt;
-                    match elem with
-                    | (value, 2) -&gt; Some value
-                    | _ -&gt; None) valuesList
-printfn &quot;%A&quot; resultPick
-
-The output is as follows:
-Console
-
-&quot;b&quot;
-
-// Another group of search operations, List.tryFind and related functions, 
-// return an option value. The List.tryFind function returns the first element
-// of a list that satisfies a condition if such an element exists, but 
-// the option value None if not. The variation List.tryFindIndex returns
-// the index of the element, if one is found, rather than the element 
-// itself. These functions are illustrated in the following code.
-
-
-let list1d = [1; 3; 7; 9; 11; 13; 15; 19; 22; 29; 36]
-let isEven x = x % 2 = 0
-match List.tryFind isEven list1d with
-| Some value -&gt; printfn &quot;The first even value is %d.&quot; value
-| None -&gt; printfn &quot;There is no even value in the list.&quot;
-
-match List.tryFindIndex isEven list1d with
-| Some value -&gt; printfn &quot;The first even value is at position %d.&quot; value
-| None -&gt; printfn &quot;There is no even value in the list.&quot;
-// The output is as follows:
-// The first even value is 22.
-// The first even value is at position 8.
-
-</code></pre>
-
-<h3 id="list-tuple">List &amp; Tuple</h3>
-
-<p>Lists that contain tuples can be manipulated by zip and unzip functions. These functions combine two lists of single values into one list of tuples or separate one list of tuples into two lists of single values.</p>
-
-<pre><code class="language-fsharp">// ------------------ zip ---------------------
-// The simplest List.zip function takes two lists of single elements and 
-// produces a single list of tuple pairs. 
-let list1 = [ 1; 2; 3 ]
-let list2 = [ -1; -2; -3 ]
-let listZip = List.zip list1 list2
-printfn &quot;%A&quot; listZip
-// The output is as follows
-// [(1, -1); (2, -2); (3; -3)]
-
-
-// Another version, List.zip3, takes three lists of single elements and produces a 
-// single list of tuples that have three elements. 
-let list3 = [ 0; 0; 0]
-let listZip3 = List.zip3 list1 list2 list3
-printfn &quot;%A&quot; listZip3
-// The output is as follows
-// [(1, -1, 0); (2, -2, 0); (3, -3, 0)]
-
-
-// ------------------ unzip ---------------------
-
-//  use of List.unzip.
-let lists = List.unzip [(1,2); (3,4)]
-printfn &quot;%A&quot; lists
-printfn &quot;%A %A&quot; (fst lists) (snd lists)
-// The output is as follows
-// ([1; 3], [2; 4])
-// [1; 3] [2; 4]
-
-
-// use of List.unzip3.
-let listsUnzip3 = List.unzip3 [(1,2,3); (4,5,6)]
-printfn &quot;%A&quot; listsUnzip3
-// The output is as follows
-// ([1; 4], [2; 5], [3; 6])
-
-
-</code></pre>
-
-<h3 id="operating">Operating</h3>
-
-<pre><code class="language-fsharp">// The simplest is List.iter, which enables you to call a function on every 
-// element of a list. Variations include List.iter2, which enables you to 
-// perform an operation on elements of two lists, List.iteri, which is like 
-// List.iter except that the index of each element is passed as an argument 
-// to the function that is called for each element, and List.iteri2, which 
-// is a combination of the functionality of List.iter2 and List.iteri.  
-let list1 = [1; 2; 3]
-let list2 = [4; 5; 6]
-List.iter (fun x -&gt; printfn &quot;List.iter: element is %d&quot; x) list1
-List.iteri(fun i x -&gt; printfn &quot;List.iteri: element %d is %d&quot; i x) list1
-List.iter2 (fun x y -&gt; printfn &quot;List.iter2: elements are %d %d&quot; x y) list1 list2
-List.iteri2 (fun i x y -&gt;
-                printfn &quot;List.iteri2: element %d of list1 is %d element %d of list2 is %d&quot;
-                  i x i y)
-            list1 list2
-
-// The output is as follows:
-// List.iter: element is 1
-// List.iter: element is 2
-// List.iter: element is 3
-// List.iteri: element 0 is 1
-// List.iteri: element 1 is 2
-// List.iteri: element 2 is 3
-// List.iter2: elements are 1 4
-// List.iter2: elements are 2 5
-// List.iter2: elements are 3 6
-// List.iteri2: element 0 of list1 is 1; element 0 of list2 is 4
-// List.iteri2: element 1 of list1 is 2; element 1 of list2 is 5
-// List.iteri2: element 2 of list1 is 3; element 2 of list2 is 6
-
-
-// Another frequently used function that transforms list elements is List.map, 
-// which enables you to apply a function to each element of a list and put all 
-// the results into a new list. 
-
-// List.map2 and List.map3 are variations that take multiple lists. 
-// The only difference between List.mapi2 and List.mapi is that List.mapi2 
-// works with two lists. The following example illustrates List.map.
-
-let list1 = [1; 2; 3]
-let newList = List.map (fun x -&gt; x + 1) list1
-printfn &quot;%A&quot; newList
-// The output is as follows:
-// [2; 3; 4]
-
-
-// use of List.map2.
-let list1 = [1; 2; 3]
-let list2 = [4; 5; 6]
-let sumList = List.map2 (fun x y -&gt; x + y) list1 list2
-printfn &quot;%A&quot; sumList
-// The output is as follows
-// [5; 7; 9]
-
-
-// use of List.map3.
-let newList2 = List.map3 (fun x y z -&gt; x + y + z) list1 list2 [2; 3; 4]
-printfn &quot;%A&quot; newList2
-// The output is as follows:
-// [7; 10; 13]
-
-
-// use of List.mapi.
-let newListAddIndex = List.mapi (fun i x -&gt; x + i) list1
-printfn &quot;%A&quot; newListAddIndex
-// The output is as follows
-// [1; 3; 5]
-
-
-// use of List.mapi2.
-let listAddTimesIndex = List.mapi2 (fun i x y -&gt; (x + y) * i) list1 list2
-printfn &quot;%A&quot; listAddTimesIndex
-// The output is as follows
-// [0; 7; 18]
-
-
-
-// List.collect is like List.map, except that each element produces a list 
-// and all these lists are concatenated into a final list. In the following 
-// code, each element of the list generates three numbers.
-let collectList = List.collect (fun x -&gt; [for i in 1..3 -&gt; x * i]) list1
-printfn &quot;%A&quot; collectList
-
-// The output is as follows:
-// [1; 2; 3; 2; 4; 6; 3; 6; 9]
-
-// use List.filter, which takes a Boolean condition and produces a new list 
-// that consists only of elements that satisfy the given condition.
-let evenOnlyList = List.filter (fun x -&gt; x % 2 = 0) [1; 2; 3; 4; 5; 6]
-
-// The resulting list is [2; 4; 6].
-
-// A combination of map and filter, List.choose enables you to transform 
-// and select elements at the same time. List.choose applies a function that 
-// returns an option to each element of a list, and returns a new list of 
-// the results for elements when the function returns the option value Some.
-
-// use of List.choose to select capitalized words out of a list of words.
-let listWords = [ &quot;and&quot;; &quot;Rome&quot;; &quot;Bob&quot;; &quot;apple&quot;; &quot;zebra&quot; ]
-let isCapitalized (string1:string) = System.Char.IsUpper string1[0]
-let results = List.choose (fun elem -&gt;
-    match elem with
-    | elem when isCapitalized elem -&gt; Some(elem + &quot;'s&quot;)
-    | _ -&gt; None) listWords
-printfn &quot;%A&quot; results
-// The output is as follows:
-// [&quot;Rome's&quot;; &quot;Bob's&quot;]
-
-</code></pre>
-
-<h3 id="fold-scan">Fold &amp; Scan</h3>
-
-<p>The fold and scan operations are like List.iter and List.map in that you invoke a function on each element, but these operations provide an additional parameter called the accumulator that carries information through the computation.</p>
-
-<pre><code class="language-fsharp">let sumList list = List.fold (fun acc elem -&gt; acc + elem) 0 list
-printfn &quot;Sum of the elements of list %A is %d.&quot; [ 1 .. 3 ] (sumList [ 1 .. 3 ])
-// output
-// Sum of the elements of list [1; 2; 3] is 6.
-
-// The following example computes the average of a list.
-let averageList list = (List.fold (fun acc elem -&gt; acc + float elem) 0.0 list / float list.Length)
-
-// The following example computes the standard deviation of a list.
-// The standard deviation is computed by taking the square root of the
-// sum of the variances, which are the differences between each value
-// and the average.
-let stdDevList list =
-    let avg = averageList list
-    sqrt (List.fold (fun acc elem -&gt; acc + (float elem - avg) ** 2.0 ) 0.0 list / float list.Length)
-
-let testList listTest =
-    printfn &quot;List %A average: %f stddev: %f&quot; listTest (averageList listTest) (stdDevList listTest)
-
-testList [1; 1; 1]
-testList [1; 2; 1]
-testList [1; 2; 3]
-// output
-// List [1; 1; 1] average: 1.000000 stddev: 0.000000
-// List [1; 2; 1] average: 1.333333 stddev: 0.471405
-// List [1; 2; 3] average: 2.000000 stddev: 0.816497
-
-
-
-// List.fold is the same as to List.iter when the accumulator is not used.
-let printList list = List.fold (fun acc elem -&gt; printfn &quot;%A&quot; elem) () list
-printList [0.0; 1.0; 2.5; 5.1 ]
-// output
-// 0.0
-// 1.0
-// 2.5
-// 5.1
-
-
-
-// The following example uses List.fold to reverse a list.
-// The accumulator starts out as the empty list, and the function uses the cons operator
-// to add each successive element to the head of the accumulator list, resulting in a
-// reversed form of the list.
-let reverseList list = List.fold (fun acc elem -&gt; elem::acc) [] list
-printfn &quot;%A&quot; (reverseList [1 .. 10])
-// output
-// [10; 9; 8; 7; 6; 5; 4; 3; 2; 1]
-
-// Use List.fold2 to perform computations over two lists (of equal size) at the same time.
-// Example: Sum the greater element at each list position.
-let sumGreatest list1 list2 = List.fold2 (fun acc elem1 elem2 -&gt;
-                                              acc + max elem1 elem2) 0 list1 list2
-
-let sum = sumGreatest [1; 2; 3] [3; 2; 1]
-printfn &quot;The sum of the greater of each pair of elements in the two lists is %d.&quot; sum
-// output
-// The sum of the greater of each pair of elements in the two lists is 8.
-
-
-
-// List.fold and List.scan differ in that List.fold returns the final value of 
-// the extra parameter, but List.scan returns the list of the intermediate 
-// values (along with the final value) of the extra parameter.
-
-
-// Discriminated union type that encodes the transaction type.
-type Transaction =
-    | Deposit
-    | Withdrawal
-
-let transactionTypes = [Deposit; Deposit; Withdrawal]
-let transactionAmounts = [100.00; 1000.00; 95.00 ]
-let initialBalance = 200.00
-
-// Use fold2 to perform a calculation on the list to update the account balance.
-let endingBalance = List.fold2 (fun acc elem1 elem2 -&gt;
-                                match elem1 with
-                                | Deposit -&gt; acc + elem2
-                                | Withdrawal -&gt; acc - elem2)
-                                initialBalance
-                                transactionTypes
-                                transactionAmounts
-printfn &quot;%f&quot; endingBalance
-// output 
-// 1205.000000
-
-// For a calculation like summation, List.fold and List.foldBack have the same effect because the result does not depend on the order of traversal. In the following example, List.foldBack is used to add the elements in a list.
-let sumListBack list = List.foldBack (fun elem acc -&gt; acc + elem) list 0
-printfn &quot;%d&quot; (sumListBack [1; 2; 3])
-// output: 6
-
-
-// For a calculation in which the order of traversal is important, fold and foldBack have different
-// results. For example, replacing fold with foldBack in the listReverse function
-// produces a function that copies the list, rather than reversing it.
-let copyList list = List.foldBack (fun elem acc -&gt; elem::acc) list []
-printfn &quot;%A&quot; (copyList [1 .. 10])
-// output: [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
-
-
-// The following example returns to the bank account example. This time a new 
-// transaction type is added: an interest calculation. The ending balance now 
-// depends on the order of transactions.
-type Transaction2 =
-    | Deposit
-    | Withdrawal
-    | Interest
-
-let transactionTypes2 = [Deposit; Deposit; Withdrawal; Interest]
-let transactionAmounts2 = [100.00; 1000.00; 95.00; 0.05 / 12.0 ]
-let initialBalance2 = 200.00
-
-// Because fold2 processes the lists by starting at the head element,
-// the interest is calculated last, on the balance of 1205.00.
-let endingBalance2 = List.fold2 (fun acc elem1 elem2 -&gt;
-                                match elem1 with
-                                | Deposit -&gt; acc + elem2
-                                | Withdrawal -&gt; acc - elem2
-                                | Interest -&gt; acc * (1.0 + elem2))
-                                initialBalance2
-                                transactionTypes2
-                                transactionAmounts2
-printfn &quot;%f&quot; endingBalance2
-// output
-// 1210.020833
-
-// Because foldBack2 processes the lists by starting at end of the list,
-// the interest is calculated first, on the balance of only 200.00.
-let endingBalance3 = List.foldBack2 (fun elem1 elem2 acc -&gt;
-                                match elem1 with
-                                | Deposit -&gt; acc + elem2
-                                | Withdrawal -&gt; acc - elem2
-                                | Interest -&gt; acc * (1.0 + elem2))
-                                transactionTypes2
-                                transactionAmounts2
-                                initialBalance2
-printfn &quot;%f&quot; endingBalance3
-// output
-// 1205.833333
-</code></pre>
-
-    </div>
-
-    <div class="toc toc-fixed" >
-        <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#list">List</a>
-<ul>
-<li><a href="#creating-appending">Creating &amp; appending</a></li>
-<li><a href="#properties">Properties</a></li>
-<li><a href="#recursion">Recursion</a></li>
-<li><a href="#functions">Functions</a>
-<ul>
-<li><a href="#exists">Exists</a></li>
-<li><a href="#sort">Sort</a></li>
-<li><a href="#search">Search</a></li>
-</ul></li>
-<li><a href="#list-tuple">List &amp; Tuple</a></li>
-<li><a href="#operating">Operating</a></li>
-<li><a href="#fold-scan">Fold &amp; Scan</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-    </div>
-
-</div>
-
-    
-    
-        <div class="chevrons">
-    <div id="navigation">
-<a class="nav nav-prev" href="/coding/f-sharp/fsharp-note-5/" title="F# Collections 1"> <i class="fa fa-chevron-left"></i><label>F# Collections 1</label></a>
-    <a class="nav nav-next" href="/coding/f-sharp/fsharp-note-7/" title="F# Collections 3" style="margin-right: 0px;"><label>F# Collections 3</label><i class="fa fa-chevron-right"></i></a></div>
-  </div>
-
-  </section>
-</article>
-
-<footer>
-
-<div class="footline">
-    
-
-    
-
-    
-
-    
-  </div>
-
-
-	<div>
-
-
-  
-    
-  
-
-
-
-	</div>
-</footer>
-
-<script src="/js/clipboard.min.js"></script>
-
-<link href="/css/featherlight.min.css" rel="stylesheet">
-<script src="/js/featherlight.min.js"></script>
-
-
-<link href="/css/github.css" rel="stylesheet">
-<script src="/js/highlight.pack.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
-
-
-<script src="/theme-flex/script.js"></script>
-
-
-    
-
-    
-    
-
-    
-  </body>
-</html>
+<!doctype html><html lang=en-us dir=ltr><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="F# List, Seq & Map"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#2e3440"><meta name=color-scheme content="light dark"><meta property="og:url" content="https://harryho.github.io/coding/f-sharp/fsharp-note-6/"><meta property="og:site_name" content="Hello World"><meta property="og:title" content="F# Collections 2"><meta property="og:description" content="F# List, Seq & Map"><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="coding"><meta itemprop=name content="F# Collections 2"><meta itemprop=description content="F# List, Seq & Map"><meta itemprop=wordCount content="3382"><title>F# Collections 2 • Hello World</title><link rel=icon href=/favicon.png><link rel=manifest href=/manifest.json><link rel=canonical href=https://harryho.github.io/coding/f-sharp/fsharp-note-6/><link rel=stylesheet href=/book.min.98c83e4c8e1c8661368bcb29bbaf4dcc9d31b8164f76aae322d82d86a9750c65.css integrity="sha256-mMg+TI4chmE2i8spu69NzJ0xuBZPdqrjItgthql1DGU=" crossorigin=anonymous><script defer type=module src=/en.search.min.7fbf4187066da394b8f1623db39e68e7c532d306bfaaa7c87d8699c8fc0c4108.js integrity="sha256-f79BhwZto5S48WI9s55o58Uy0wa/qqfIfYaZyPwMQQg=" crossorigin=anonymous></script></head><body dir=ltr class="book-kind-page book-type-coding"><input type=checkbox class="hidden toggle" id=menu-control>
+<input type=checkbox class="hidden toggle" id=toc-control><main class="container flex"><aside class=book-menu><div class=book-menu-content><nav><h2 class=book-brand><a class="flex align-center" href=/><span>Hello World</span></a></h2><div class="book-search hidden"><input id=book-search-input type=text placeholder=Search aria-label=Search maxlength=64><div class="book-search-spinner hidden"></div><ul id=book-search-results></ul></div><script>document.querySelector(".book-search").classList.remove("hidden")</script><ul><li><input type=checkbox id=section-328d31d9ab50bee217cc1d58cf0ed075 class=toggle>
+<label for=section-328d31d9ab50bee217cc1d58cf0ed075 class=flex><a role=button>Projects</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/projects/angular-crm/>Angular 9 CRM Starter Project</a></li><li><a href=/projects/docker-toolkits/>Docker Kits</a></li><li><a href=/projects/python-flat-api/>FlatApi - Restful API for python dev</a></li><li><a href=/projects/angular4-crm/>Angular 4 CRM Project</a></li><li><a href=/projects/laravel-mvc-starter/>Laravel MVC Starter</a></li><li><a href=/projects/react-crm/>React Redux CRM Project</a></li><li><a href=/projects/vue2-admin/>Vue 2 Admin Project</a></li><li><a href=/projects/vue2-crm/>Vue 2 CRM Project</a></li><li><a href=/projects/angularjs-webpack-es6-starter/>Angularjs Webpack ES6 Starter</a></li><li><a href=/projects/zf2-mvc-starter/>Zend Framework 2 MVC Starter</a></li><li><a href=/projects/kube-cluster/>Kubernetes Cluster in 5min</a></li></ul></li><li><input type=checkbox id=section-e90097db3d10590e80ba50d5e059d74c class=toggle checked>
+<label for=section-e90097db3d10590e80ba50d5e059d74c class=flex><a role=button>Coding</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-44cae73f83a3fb1a492b51eb9eba1a65 class=toggle>
+<label for=section-44cae73f83a3fb1a492b51eb9eba1a65 class=flex><a role=button>C </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c/lcthw-lectures.1/>C Lecture - 1</a></li><li><a href=/coding/c/lcthw-lectures.2/>C Lecture - 2</a></li><li><a href=/coding/c/lcthw-lectures.3/>C Lecture - 3</a></li><li><a href=/coding/c/lcthw-lectures.4/>C Lecture - 4</a></li></ul></li><li><input type=checkbox id=section-14eb704834f6c07546758317002ab570 class=toggle>
+<label for=section-14eb704834f6c07546758317002ab570 class=flex><a role=button>C#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/c-sharp/csharp-note-1/>C# Console App</a></li><li><a href=/coding/c-sharp/csharp-note-4/>Generic Predicate & Expression</a></li><li><a href=/coding/c-sharp/csharp-note-2/>Scheduled task with window service</a></li><li><a href=/coding/c-sharp/csharp-note-3/>Thread & Task</a></li></ul></li><li><input type=checkbox id=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=toggle>
+<label for=section-8bf3869a8635cdd8e7cfa6a2147a23c6 class=flex><a role=button>DB & SQL</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/db-sql/mysql-note-2/>MySql: DDL & DML</a></li><li><a href=/coding/db-sql/mysql-note-1/>MySql: Getting Started</a></li><li><a href=/coding/db-sql/mysql-note-5/>MySql: JSON</a></li><li><a href=/coding/db-sql/mysql-note-4/>MySql: Schema & Metadata</a></li><li><a href=/coding/db-sql/mysql-note-3/>MySql: SP & Func</a></li><li><a href=/coding/db-sql/pgsql-note-1/>PostgresQL Note - 1</a></li><li><a href=/coding/db-sql/mssql-note-1/>Sql Server Note - 1</a></li></ul></li><li><input type=checkbox id=section-b548e403c040b9a188f0832480ed0b9a class=toggle checked>
+<label for=section-b548e403c040b9a188f0832480ed0b9a class=flex><a role=button>F#</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/f-sharp/fsharp-note-1/>F# Overview</a></li><li><a href=/coding/f-sharp/fsharp-note-3/>F# Functions</a></li><li><a href=/coding/f-sharp/fsharp-note-4/>F# C.U.R.S.</a></li><li><a href=/coding/f-sharp/fsharp-note-5/>F# Collections 1</a></li><li><a href=/coding/f-sharp/fsharp-note-6/ class=active>F# Collections 2</a></li><li><a href=/coding/f-sharp/fsharp-note-7/>F# Collections 3</a></li><li><a href=/coding/f-sharp/fsharp-note-8/>F# Pattern Matching</a></li><li><a href=/coding/f-sharp/fsharp-note-9/>F# Active Patterns</a></li><li><a href=/coding/f-sharp/fsharp-note-10/>F# Computations 1</a></li><li><a href=/coding/f-sharp/fsharp-note-11/>F# Computations 2</a></li><li><a href=/coding/f-sharp/fsharp-note-12/>F# Async</a></li><li><a href=/coding/f-sharp/fsharp-note-13/>F# Task</a></li><li><a href=/coding/f-sharp/fsharp-note-14/>F# Lazy</a></li><li><a href=/coding/f-sharp/fsharp-note-2/>F# Namespace, Module & Import</a></li></ul></li><li><input type=checkbox id=section-630f420fd1d9da54823f97bd9d00c5bd class=toggle>
+<label for=section-630f420fd1d9da54823f97bd9d00c5bd class=flex><a role=button>Golang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/golang/go-note-1/>Getting started</a></li><li><a href=/coding/golang/go-note-2/>Map, Function & Closure</a></li><li><a href=/coding/golang/go-note-3/>Struct & Interface</a></li><li><a href=/coding/golang/go-note-4/>IO, Json & XML</a></li><li><a href=/coding/golang/go-note-5/>Error handling</a></li><li><a href=/coding/golang/go-note-6/>Goroutine & Channel - 1</a></li><li><a href=/coding/golang/go-note-7/>Goroutine & Channel - 2</a></li><li><a href=/coding/golang/go-note-8/>Packaging</a></li><li><a href=/coding/golang/go-note-9/>Pitfalls</a></li><li><a href=/coding/golang/go-note-10/>Template</a></li><li><a href=/coding/golang/go-note-20/>Good practice - 1</a></li><li><a href=/coding/golang/go-note-21/>Good practice - 2</a></li><li><a href=/coding/golang/go-note-22/>Good practice - 3</a></li><li><a href=/coding/golang/go-note-99/>Golang snippets</a></li></ul></li><li><input type=checkbox id=section-99b0d6c3c333fb1831a183fdbaf10d94 class=toggle>
+<label for=section-99b0d6c3c333fb1831a183fdbaf10d94 class=flex><a role=button>Java</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/java/java-note-1/>Java Note - 1: Enum</a></li><li><a href=/coding/java/java-note-2/>Java Note - 2: Concurrency</a></li><li><a href=/coding/java/java-note-3/>Java Note - 3: Path and Files</a></li><li><a href=/coding/java/java-note-4/>Java Note - 4: Date Time</a></li><li><a href=/coding/java/java-note-5/>Java Note - 5: Lambda</a></li><li><a href=/coding/java/java-note-7/>Java Note - 7: Stream API</a></li><li><a href=/coding/java/java-note-6/>Java Note - Part 6: Lambda & Collection</a></li></ul></li><li><input type=checkbox id=section-811d6e7fe85c396961a313cc13b43771 class=toggle>
+<label for=section-811d6e7fe85c396961a313cc13b43771 class=flex><a role=button>JS & TS </a><img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/js-ts/js-note-1/>JS & ES Note - 1</a></li><li><a href=/coding/js-ts/js-note-2/>JS & ES Note - 2</a></li><li><a href=/coding/js-ts/js-note-3/>JS & ES Note - 3</a></li><li><a href=/coding/js-ts/js-note-99/>JS & ES snippet</a></li><li><a href=/coding/js-ts/ts-note-1/>TS: Basic Types</a></li></ul></li><li><input type=checkbox id=section-d33dd52f2d835ac0e3347e965ca14ff1 class=toggle>
+<label for=section-d33dd52f2d835ac0e3347e965ca14ff1 class=flex><a role=button>Python</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/python/python-note-1/>Package & Module</a></li><li><a href=/coding/python/python-note-2/>Closure & Decorator</a></li><li><a href=/coding/python/python-note-3/>String & Representation</a></li><li><a href=/coding/python/python-note-4/>Iteration</a></li><li><a href=/coding/python/python-note-5/>Inheritance & Polymorphism</a></li><li><a href=/coding/python/python-note-6/>Collection</a></li><li><a href=/coding/python/python-note-7/>Exception & Assertion</a></li><li><a href=/coding/python/python-note-8/>Context</a></li><li><a href=/coding/python/python-note-9/>ABC</a></li></ul></li><li><input type=checkbox id=section-97e5aeaa573248d76372435910fc092b class=toggle>
+<label for=section-97e5aeaa573248d76372435910fc092b class=flex><a role=button>Rustlang</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/rustlang/rust-note-1/>Data Types & Ownership</a></li><li><a href=/coding/rustlang/rust-note-2/>Project, Vector, String & Hashmap</a></li><li><a href=/coding/rustlang/rust-note-3/>Error handling</a></li><li><a href=/coding/rustlang/rust-note-4/>Generic Type & Trait</a></li></ul></li><li><input type=checkbox id=section-fb23e39152c5202b99b5c5c9d20c686d class=toggle>
+<label for=section-fb23e39152c5202b99b5c5c9d20c686d class=flex><a role=button>Shell</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/coding/shell/bash-note-1/>Adv Bash - 1</a></li><li><a href=/coding/shell/bash-note-2/>Adv Bash - 2</a></li><li><a href=/coding/shell/bash-note-3/>Adv Bash - 3</a></li><li><a href=/coding/shell/cron-note-1/>Cron Job Note - 1</a></li><li><a href=/coding/shell/cron-note-2/>Cron Job Note - 2</a></li><li><a href=/coding/shell/ps-note-1/>Powershell Note - 1</a></li></ul></li></ul></li><li><input type=checkbox id=section-f388df9afcd67e5276af7e7137d32e59 class=toggle>
+<label for=section-f388df9afcd67e5276af7e7137d32e59 class=flex><a role=button>Cloud</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><input type=checkbox id=section-3b088f78217be821a2da8c4021930d0b class=toggle>
+<label for=section-3b088f78217be821a2da8c4021930d0b class=flex><a role=button>Azure</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/azure/az-01-caf-01/>Azure: CAF - 1</a></li><li><a href=/cloud/azure/az-01-caf-02/>Azure: CAF - 2</a></li><li><a href=/cloud/azure/az-01-caf-03/>Azure: CAF - 3</a></li><li><a href=/cloud/azure/az-02-rbac-01/>Azure: RBAC - 1</a></li><li><a href=/cloud/azure/az-02-rbac-02/>Azure: RBAC - 2</a></li><li><a href=/cloud/azure/az-02-rbac-03/>Azure: RBAC - 3</a></li><li><a href=/cloud/azure/az-03-app-01/>Azure: App - 1</a></li><li><a href=/cloud/azure/az-04-cli-01/>Azure: CLI - 1</a></li></ul></li><li><input type=checkbox id=section-f0d166f391c899a89abda646edc5bbdc class=toggle>
+<label for=section-f0d166f391c899a89abda646edc5bbdc class=flex><a role=button>AWS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/aws/aws-01-iam/>AWS: IAM</a></li><li><a href=/cloud/aws/aws-02-cli-1/>AWS : CLI - 1</a></li><li><a href=/cloud/aws/aws-02-cli-2/>AWS : CLI - 2</a></li><li><a href=/cloud/aws/aws-02-cli-3/>AWS : CLI - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-1/>AWS: VPC - 1</a></li><li><a href=/cloud/aws/aws-03-vpc-2/>AWS: VPC - 2</a></li><li><a href=/cloud/aws/aws-03-vpc-3/>AWS: VPC - 3</a></li><li><a href=/cloud/aws/aws-03-vpc-4/>AWS: VPC - 4</a></li><li><a href=/cloud/aws/aws-03-vpc-5/>AWS: VPC - 5</a></li><li><a href=/cloud/aws/aws-04-s3-1/>AWS: S3 - 1</a></li><li><a href=/cloud/aws/aws-04-s3-2/>AWS: S3 - 2</a></li><li><a href=/cloud/aws/aws-04-s3-3/>AWS: S3 - 3</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-1/>AWS: SQS,SNS,SES - 1</a></li><li><a href=/cloud/aws/aws-05-ses-sqs-sns-2/>AWS: SQS,SNS,SES - 2</a></li><li><a href=/cloud/aws/aws-11-eks-1/>AWS: EKS - 1</a></li><li><a href=/cloud/aws/aws-11-eks-2/>AWS: EKS - 2</a></li><li><a href=/cloud/aws/aws-11-eks-3/>AWS: EKS - 3</a></li><li><a href=/cloud/aws/aws-11-eks-4/>AWS: EKS - 4</a></li><li><a href=/cloud/aws/aws-11-eks-5/>AWS: EKS - 5</a></li><li><a href=/cloud/aws/aws-21-rds-1/>AWS: RDS - 1</a></li></ul></li><li><input type=checkbox id=section-701e488edfe5f18ca08cd2c7e58f94c1 class=toggle>
+<label for=section-701e488edfe5f18ca08cd2c7e58f94c1 class=flex><a role=button>Digital Ocean</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/cloud/digito/digito-note-1/>DigitialOcean: Droplet</a></li><li><a href=/cloud/digito/digito-note-2/>DigitialOcean: Get Started</a></li><li><a href=/cloud/digito/digito-note-3/>DigitialOcean: First Web Host</a></li><li><a href=/cloud/digito/digito-note-4/>DigitialOcean: Lets Encrypt</a></li></ul></li></ul></li><li><input type=checkbox id=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=toggle>
+<label for=section-fb5a3891f5dc9ad79b5cc1f8b78bd403 class=flex><a role=button>Hacks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/hacks/windows-command-1/>Windows cmd & hotkey - 1</a></li><li><a href=/hacks/windows-command-2/>Windows cmd & hotkey - 2</a></li><li><a href=/hacks/windows-command-3/>Windows cmd & hotkey - 3</a></li><li><a href=/hacks/sftp-pgp/>SFTP & GPG</a></li><li><a href=/hacks/git-notes/>Git Practices</a></li><li><a href=/hacks/cass-note/>Cassandra Practices</a></li><li><a href=/hacks/php-debug/>Debug PHP with Free IDE</a></li><li><a href=/hacks/docker-note/>Docker Practices</a></li><li><a href=/hacks/qemu-notes/>Qemu & Virtual Machine</a></li><li><a href=/hacks/vbox-notes/>VirtualBox Notes</a></li></ul></li><li><input type=checkbox id=section-fceffd2b5b814a5f5e2986a01409a44f class=toggle>
+<label for=section-fceffd2b5b814a5f5e2986a01409a44f class=flex><a role=button>Management</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/management/cmmi/>CMMI</a></li><li><a href=/management/cmmi_v2/>CMMI 2.0</a></li><li><a href=/management/cobit_5/>COBIT 5</a></li><li><a href=/management/scrum_vs_kanban/>Scrum VS Kanban</a></li></ul></li><li><input type=checkbox id=section-b14578cd05988fcc949754d5145f4ace class=toggle>
+<label for=section-b14578cd05988fcc949754d5145f4ace class=flex><a role=button>OS</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/os/ubuntu-desktop-20/>Ubuntu Desktop 20 LTS note</a></li><li><a href=/os/amazon-linux-2/>Amazon Linux 2</a></li><li><a href=/os/vpn-strongswam/>VPN StrongSwam setup</a></li><li><a href=/os/vpn-vyos/>VPN VyOS setup</a></li><li><a href=/os/dual-boot-win10-ubuntu18/>Dual Boot Windows 10 & Ubuntu 18</a></li><li><a href=/os/ubuntu-desktop-18/>Ubuntu Desktop 18 LTS note</a></li><li><a href=/os/raspberrypi-notes/>Raspberry Pi setup</a></li><li><a href=/os/lubuntu16-desktop/>Lubuntu 16 desktop</a></li><li><a href=/os/grub-trouble-shooting/>Grub Trouble Shooting</a></li><li><a href=/os/ubuntu-server-16/>Ubuntu 16 server note</a></li><li><a href=/os/centos-server-7/>CentOS 7 Server</a></li><li><a href=/os/ubuntu-server-14/>Ubuntu 14 -- server setup</a></li><li><a href=/os/ubuntu-desktop-14/>Ubuntu 14 -- desktop setup & dual boot</a></li><li><a href=/os/ubuntu-desktop-14-extra-tools/>Ubuntu 14 -- desktop, extra tools</a></li><li><a href=/os/mac-intel64/>Macbook Notes - Intel X64</a></li><li><a href=/os/centos-fedora-desktop/>CentOS 6/7 Multi-Boot Setup</a></li><li><a href=/os/neovim/>NeoVim</a></li><li><a href=/os/powershell-7/>PowerShell 7</a></li><li><a href=/os/windows-terminal/>Windows Terminal</a></li></ul></li><li><input type=checkbox id=section-82c2c387ed15058675899dd9566cf1bb class=toggle>
+<label for=section-82c2c387ed15058675899dd9566cf1bb class=flex><a role=button>Blogs</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/blogs/k8s-on-vm/>Try Minikube</a></li><li><a href=/blogs/vue-ng-react/>Angular vs React vs Vue</a></li><li><a href=/blogs/create-a-blog-on-github/>Create a blog site on GitHub Pages</a></li><li><a href=/blogs/build-mobile-app/>Build mobile app with web tech</a></li><li><a href=/blogs/azure-notes/>Azure Practices</a></li><li><a href=/blogs/javascript-oop/>JavaScript and OOP</a></li></ul></li><li><input type=checkbox id=section-0df830de8939a8a3d2d8d272dd132aab class=toggle>
+<label for=section-0df830de8939a8a3d2d8d272dd132aab class=flex><a role=button>Frameworks</a>
+<img src=/icons/chevron-right.svg class=book-icon alt=Expand></label><ul><li><a href=/frameworks/cntk-notes-1/>CNTK Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-1/>Tensorflow Note - 1</a></li><li><a href=/frameworks/tensorflow-notes-2/>Tensorflow Note - 2</a></li><li><a href=/frameworks/php-web/>PHP Web Framework</a></li><li><a href=/frameworks/python-django/>Python Web Framework</a></li></ul></li></ul></nav><script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script></div></aside><div class=book-page><header class="book-header hidden"><div class="flex align-center justify-between"><label for=menu-control><img src=/icons/menu.svg class=book-icon alt=Menu></label><h3>F# Collections 2</h3><label for=toc-control><img src=/icons/toc.svg class=book-icon alt="Table of Contents"></label></div><aside class=hidden><nav id=TableOfContents><ul><li><ul><li><a href=#list>List</a><ul><li><a href=#creating--appending>Creating & appending</a></li><li><a href=#properties>Properties</a></li><li><a href=#recursion>Recursion</a></li><li><a href=#functions>Functions</a></li><li><a href=#list--tuple>List & Tuple</a></li><li><a href=#operating>Operating</a></li><li><a href=#fold--scan>Fold & Scan</a></li></ul></li></ul></li></ul></nav></aside></header><article class="markdown book-article"><h2 id=list>List<a class=anchor href=#list>#</a></h2><p>A list in F# is an ordered, immutable series of elements of the same type. To perform basic operations on lists, use the functions in the List module.</p><h3 id=creating--appending>Creating & appending<a class=anchor href=#creating--appending>#</a></h3><p>Creating and Initializing Lists</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// --- creating ---
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list123</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> 1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// You can also put line breaks between elements, in which case the semicolons are optional. 
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list123</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>
+</span></span><span style=display:flex><span>    1
+</span></span><span style=display:flex><span>    2
+</span></span><span style=display:flex><span>    3 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Normally, all list elements must be the same type. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// An exception is that a list in which the elements are specified to be a base type
+</span></span></span><span style=display:flex><span><span style=color:#57606a>//  can have elements that are derived types. Thus the following is acceptable, 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// because both Button and CheckBox derive from Control.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>myControlList</span> <span style=color:#0550ae>:</span> Control <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> <span style=color:#cf222e>new</span> Button<span style=color:#6a737d>()</span><span style=color:#0550ae>;</span> <span style=color:#cf222e>new</span> CheckBox<span style=color:#6a737d>()</span> <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// using a range indicated by integers separated by the range operator (..)
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// An empty list.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listEmpty</span> <span style=color:#0550ae>=</span> <span style=color:#6a737d>[]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use a sequence expression to create a list.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listOfSquares</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> <span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1 <span style=color:#0550ae>..</span> 10 <span style=color:#0550ae>-&gt;</span> i<span style=color:#0550ae>*</span>i <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// ---- appending -------
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// You can attach elements to a list by using the :: (cons) operator. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// If list1 is [2; 3; 4], the following code creates list2 as [100; 2; 3; 4].
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list2</span> <span style=color:#0550ae>=</span> 100 <span style=color:#0550ae>::</span> list1
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// You can concatenate lists that have compatible types by using the @ operator, as in the following code. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// If list1 is [2; 3; 4] and list2 is [100; 2; 3; 4], this code creates list3 as [2; 3; 4; 100; 2; 3; 4].
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list3</span> <span style=color:#0550ae>=</span> list1 <span style=color:#0550ae>@</span> list2</span></span></code></pre></div><h3 id=properties>Properties<a class=anchor href=#properties>#</a></h3><p>The list type supports the following properties:</p><table><thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>Head</td><td>&lsquo;T</td><td>The first element.</td></tr><tr><td>Empty</td><td>&lsquo;T list</td><td>A static property that returns an empty list of the appropriate type.</td></tr><tr><td>IsEmpty</td><td>bool</td><td>true if the list has no elements.</td></tr><tr><td>Item</td><td>&lsquo;T</td><td>The element at the specified index (zero-based).</td></tr><tr><td>Length</td><td>int</td><td>The number of elements.</td></tr><tr><td>Tail</td><td>&lsquo;T list</td><td>The list without the first element.</td></tr></tbody></table><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> 1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Properties
+</span></span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;list1.IsEmpty is %b&#34;</span> <span style=color:#0550ae>(</span>list1<span style=color:#0550ae>.</span>IsEmpty<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;list1.Length is %d&#34;</span> <span style=color:#0550ae>(</span>list1<span style=color:#0550ae>.</span>Length<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;list1.Head is %d&#34;</span> <span style=color:#0550ae>(</span>list1<span style=color:#0550ae>.</span>Head<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;list1.Tail.Head is %d&#34;</span> <span style=color:#0550ae>(</span>list1<span style=color:#0550ae>.</span>Tail<span style=color:#0550ae>.</span>Head<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;list1.Tail.Tail.Head is %d&#34;</span> <span style=color:#0550ae>(</span>list1<span style=color:#0550ae>.</span>Tail<span style=color:#0550ae>.</span>Tail<span style=color:#0550ae>.</span>Head<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;list1.Item(1) is %d&#34;</span> <span style=color:#0550ae>(</span>list1<span style=color:#0550ae>.</span>Item<span style=color:#0550ae>(</span>1<span style=color:#0550ae>))</span></span></span></code></pre></div><h3 id=recursion>Recursion<a class=anchor href=#recursion>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// simple implmentaton for small list
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>rec</span> sum <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>   <span style=color:#cf222e>match</span> <span style=color:#cf222e>list</span> <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>   <span style=color:#0550ae>|</span> head <span style=color:#0550ae>::</span> tail <span style=color:#0550ae>-&gt;</span> head <span style=color:#0550ae>+</span> sum tail
+</span></span><span style=display:flex><span>   <span style=color:#0550ae>|</span> <span style=color:#6a737d>[]</span> <span style=color:#0550ae>-&gt;</span> 0
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The previous code works well for small lists, but for larger lists, 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// it could overflow the stack. The following code improves on this 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// code by using an accumulator argument, a standard technique for
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// working with recursive functions.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sum</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>   <span style=color:#cf222e>let</span> <span style=color:#953800>rec</span> loop <span style=color:#cf222e>list</span> acc <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>       <span style=color:#cf222e>match</span> <span style=color:#cf222e>list</span> <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>       <span style=color:#0550ae>|</span> head <span style=color:#0550ae>::</span> tail <span style=color:#0550ae>-&gt;</span> loop tail <span style=color:#0550ae>(</span>acc <span style=color:#0550ae>+</span> head<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>       <span style=color:#0550ae>|</span> <span style=color:#6a737d>[]</span> <span style=color:#0550ae>-&gt;</span> acc
+</span></span><span style=display:flex><span>   loop <span style=color:#cf222e>list</span> 0
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The function RemoveAllMultiples is a recursive function that takes two lists. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The first list contains the numbers whose multiples will be removed, and 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the second list is the list from which to remove the numbers.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Uses this recursive function to eliminate all the non-prime numbers 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// from a list, leaving a list of prime numbers as the result.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>IsPrimeMultipleTest</span> n x <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>   x <span style=color:#0550ae>=</span> n <span style=color:#0550ae>||</span> x <span style=color:#0550ae>%</span> n <span style=color:#0550ae>&lt;&gt;</span> 0
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>rec</span> RemoveAllMultiples listn listx <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>   <span style=color:#cf222e>match</span> listn <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>   <span style=color:#0550ae>|</span> head <span style=color:#0550ae>::</span> tail <span style=color:#0550ae>-&gt;</span> RemoveAllMultiples tail <span style=color:#0550ae>(</span><span style=color:#24292e>List</span><span style=color:#1f2328>.</span>filter <span style=color:#0550ae>(</span>IsPrimeMultipleTest head<span style=color:#0550ae>)</span> listx<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>   <span style=color:#0550ae>|</span> <span style=color:#6a737d>[]</span> <span style=color:#0550ae>-&gt;</span> listx
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>GetPrimesUpTo</span> n <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>max</span> <span style=color:#0550ae>=</span> int <span style=color:#0550ae>(</span>sqrt <span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> n<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>    RemoveAllMultiples <span style=color:#0550ae>[</span> 2 <span style=color:#0550ae>..</span> max <span style=color:#0550ae>]</span> <span style=color:#0550ae>[</span> 1 <span style=color:#0550ae>..</span> n <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Primes Up To %d:</span><span style=color:#0a3069>\n</span><span style=color:#0a3069> %A&#34;</span> 100 <span style=color:#0550ae>(</span>GetPrimesUpTo 100<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Primes Up To 100:
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#0550ae>[</span>2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>;</span> 7<span style=color:#0550ae>;</span> 11<span style=color:#0550ae>;</span> 13<span style=color:#0550ae>;</span> 17<span style=color:#0550ae>;</span> 19<span style=color:#0550ae>;</span> 23<span style=color:#0550ae>;</span> 29<span style=color:#0550ae>;</span> 31<span style=color:#0550ae>;</span> 37<span style=color:#0550ae>;</span> 41<span style=color:#0550ae>;</span> 43<span style=color:#0550ae>;</span> 47<span style=color:#0550ae>;</span> 53<span style=color:#0550ae>;</span> 59<span style=color:#0550ae>;</span> 61<span style=color:#0550ae>;</span> 67<span style=color:#0550ae>;</span> 71<span style=color:#0550ae>;</span> 73<span style=color:#0550ae>;</span> 79<span style=color:#0550ae>;</span> 83<span style=color:#0550ae>;</span> 89<span style=color:#0550ae>;</span> 97<span style=color:#0550ae>]</span></span></span></code></pre></div><h3 id=functions>Functions<a class=anchor href=#functions>#</a></h3><h4 id=exists>Exists<a class=anchor href=#exists>#</a></h4><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Use List.exists to determine whether there is an element of a list satisfies a given Boolean expression.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// containsNumber returns true if any of the elements of the supplied list match
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the supplied number.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>containsNumber</span> number <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>exists <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> elem <span style=color:#0550ae>=</span> number<span style=color:#0550ae>)</span> <span style=color:#cf222e>list</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list0to3</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>0 <span style=color:#0550ae>..</span> 3<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;For list %A, contains zero is %b&#34;</span> list0to3 <span style=color:#0550ae>(</span>containsNumber 0 list0to3<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// For list [0; 1; 2; 3], contains zero is true
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Use List.exists2 to compare elements in two lists.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// isEqualElement returns true if any elements at the same position in two supplied
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// lists match.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isEqualElement</span> list1 list2 <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>exists2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem1 elem2 <span style=color:#0550ae>-&gt;</span> elem1 <span style=color:#0550ae>=</span> elem2<span style=color:#0550ae>)</span> list1 list2
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list1to5</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> 1 <span style=color:#0550ae>..</span> 5 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list5to1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> 5 <span style=color:#0550ae>..</span> <span style=color:#0550ae>-</span>1 <span style=color:#0550ae>..</span> 1 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>if</span> <span style=color:#0550ae>(</span>isEqualElement list1to5 list5to1<span style=color:#0550ae>)</span> <span style=color:#cf222e>then</span>
+</span></span><span style=display:flex><span>    printfn <span style=color:#0a3069>&#34;Lists %A and %A have at least one equal element at the same position.&#34;</span> list1to5 list5to1
+</span></span><span style=display:flex><span><span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>    printfn <span style=color:#0a3069>&#34;Lists %A and %A do not have an equal element at the same position.&#34;</span> list1to5 list5to1
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Lists [1; 2; 3; 4; 5] and [5; 4; 3; 2; 1] have at least one equal element at the same position.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// You can use List.forall if you want to test whether all the elements of a list meet a condition.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isAllZeroes</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>forall <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> elem <span style=color:#0550ae>=</span> 0<span style=color:#0550ae>.</span>0<span style=color:#0550ae>)</span> <span style=color:#cf222e>list</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%b&#34;</span> <span style=color:#0550ae>(</span>isAllZeroes <span style=color:#0550ae>[</span>0<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>.</span>0<span style=color:#0550ae>])</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%b&#34;</span> <span style=color:#0550ae>(</span>isAllZeroes <span style=color:#0550ae>[</span>0<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>])</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// true
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// false
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Similarly, List.forall2 determines whether all elements in the corresponding 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// positions in two lists satisfy a Boolean expression that involves each pair of elements.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listEqual</span> list1 list2 <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>forall2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem1 elem2 <span style=color:#0550ae>-&gt;</span> elem1 <span style=color:#0550ae>=</span> elem2<span style=color:#0550ae>)</span> list1 list2
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%b&#34;</span> <span style=color:#0550ae>(</span>listEqual <span style=color:#0550ae>[</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>]</span> <span style=color:#0550ae>[</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>])</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%b&#34;</span> <span style=color:#0550ae>(</span>listEqual <span style=color:#0550ae>[</span>0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>]</span> <span style=color:#0550ae>[</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>])</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// true
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#cf222e>false</span></span></span></code></pre></div><h4 id=sort>Sort<a class=anchor href=#sort>#</a></h4><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// use of List.sort.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sortedList1</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>sort <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 4<span style=color:#0550ae>;</span> 8<span style=color:#0550ae>;</span> <span style=color:#0550ae>-</span>2<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> sortedList1
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [-2; 1; 4; 5; 8]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use of List.sortBy.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sortedList2</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>sortBy <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span> abs elem<span style=color:#0550ae>)</span> <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 4<span style=color:#0550ae>;</span> 8<span style=color:#0550ae>;</span> <span style=color:#0550ae>-</span>2<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> sortedList2
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [1; -2; 4; 5; 8]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The next example demonstrates the use of List.sortWith. In this example, the custom comparison function compareWidgets is used to first compare one field of a custom type, and then another when the values of the first field are equal.
+</span></span></span><span style=display:flex><span>F<span style=color:#0550ae>#</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>type</span> <span style=color:#1f2328>Widget</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>{</span> ID<span style=color:#0550ae>:</span> int<span style=color:#0550ae>;</span> Rev<span style=color:#0550ae>:</span> int <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>compareWidgets</span> widget1 widget2 <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>   <span style=color:#cf222e>if</span> widget1<span style=color:#0550ae>.</span>ID <span style=color:#0550ae>&lt;</span> widget2<span style=color:#0550ae>.</span>ID <span style=color:#cf222e>then</span> <span style=color:#0550ae>-</span>1 <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>   <span style=color:#cf222e>if</span> widget1<span style=color:#0550ae>.</span>ID <span style=color:#0550ae>&gt;</span> widget2<span style=color:#0550ae>.</span>ID <span style=color:#cf222e>then</span> 1 <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>   <span style=color:#cf222e>if</span> widget1<span style=color:#0550ae>.</span>Rev <span style=color:#0550ae>&lt;</span> widget2<span style=color:#0550ae>.</span>Rev <span style=color:#cf222e>then</span> <span style=color:#0550ae>-</span>1 <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>   <span style=color:#cf222e>if</span> widget1<span style=color:#0550ae>.</span>Rev <span style=color:#0550ae>&gt;</span> widget2<span style=color:#0550ae>.</span>Rev <span style=color:#cf222e>then</span> 1 <span style=color:#cf222e>else</span>
+</span></span><span style=display:flex><span>   0
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listToCompare</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>{</span> ID <span style=color:#0550ae>=</span> 92<span style=color:#0550ae>;</span> Rev <span style=color:#0550ae>=</span> 1 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>{</span> ID <span style=color:#0550ae>=</span> 110<span style=color:#0550ae>;</span> Rev <span style=color:#0550ae>=</span> 1 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>{</span> ID <span style=color:#0550ae>=</span> 100<span style=color:#0550ae>;</span> Rev <span style=color:#0550ae>=</span> 5 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>{</span> ID <span style=color:#0550ae>=</span> 100<span style=color:#0550ae>;</span> Rev <span style=color:#0550ae>=</span> 2 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>{</span> ID <span style=color:#0550ae>=</span> 92<span style=color:#0550ae>;</span> Rev <span style=color:#0550ae>=</span> 1 <span style=color:#0550ae>}</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sortedWidgetList</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>sortWith compareWidgets listToCompare
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> sortedWidgetList
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [{ID = 92;
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Rev = 1;}; {ID = 92;
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Rev = 1;}; {ID = 100;
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Rev = 2;}; {ID = 100;
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Rev = 5;}; {ID = 110;
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> Rev <span style=color:#0550ae>=</span> 1<span style=color:#0550ae>;}]</span></span></span></code></pre></div><h4 id=search>Search<a class=anchor href=#search>#</a></h4><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// The simplest, List.find, enables you to find the first element that matches a given condition.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isDivisibleBy</span> number elem <span style=color:#0550ae>=</span> elem <span style=color:#0550ae>%</span> number <span style=color:#0550ae>=</span> 0
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>result</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>find <span style=color:#0550ae>(</span>isDivisibleBy 5<span style=color:#0550ae>)</span> <span style=color:#0550ae>[</span> 1 <span style=color:#0550ae>..</span> 100 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%d &#34;</span> result
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 5
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// If the elements must be transformed first, call List.pick, which takes 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// a function that returns an option, and looks for the first option 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// value that is Some(x). Instead of returning the element, List.pick 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// returns the result x. If no matching element is found, List.pick throws 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// System.Collections.Generic.KeyNotFoundException.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>valuesList</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> <span style=color:#0550ae>(</span><span style=color:#0a3069>&#34;a&#34;</span><span style=color:#0550ae>,</span> 1<span style=color:#0550ae>);</span> <span style=color:#0550ae>(</span><span style=color:#0a3069>&#34;b&#34;</span><span style=color:#0550ae>,</span> 2<span style=color:#0550ae>);</span> <span style=color:#0550ae>(</span><span style=color:#0a3069>&#34;c&#34;</span><span style=color:#0550ae>,</span> 3<span style=color:#0550ae>)</span> <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>resultPick</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>pick <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>                    <span style=color:#cf222e>match</span> elem <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>                    <span style=color:#0550ae>|</span> <span style=color:#0550ae>(</span>value<span style=color:#0550ae>,</span> 2<span style=color:#0550ae>)</span> <span style=color:#0550ae>-&gt;</span> Some value
+</span></span><span style=display:flex><span>                    <span style=color:#0550ae>|</span> <span style=color:#0550ae>_</span> <span style=color:#0550ae>-&gt;</span> None<span style=color:#0550ae>)</span> valuesList
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> resultPick
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>The output is <span style=color:#cf222e>as</span> follows<span style=color:#0550ae>:</span>
+</span></span><span style=display:flex><span>Console
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#0a3069>&#34;b&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Another group of search operations, List.tryFind and related functions, 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// return an option value. The List.tryFind function returns the first element
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// of a list that satisfies a condition if such an element exists, but 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the option value None if not. The variation List.tryFindIndex returns
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the index of the element, if one is found, rather than the element 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// itself. These functions are illustrated in the following code.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list1d</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>;</span> 7<span style=color:#0550ae>;</span> 9<span style=color:#0550ae>;</span> 11<span style=color:#0550ae>;</span> 13<span style=color:#0550ae>;</span> 15<span style=color:#0550ae>;</span> 19<span style=color:#0550ae>;</span> 22<span style=color:#0550ae>;</span> 29<span style=color:#0550ae>;</span> 36<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isEven</span> x <span style=color:#0550ae>=</span> x <span style=color:#0550ae>%</span> 2 <span style=color:#0550ae>=</span> 0
+</span></span><span style=display:flex><span><span style=color:#cf222e>match</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>tryFind isEven list1d <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|</span> Some value <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;The first even value is %d.&#34;</span> value
+</span></span><span style=display:flex><span><span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;There is no even value in the list.&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>match</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>tryFindIndex isEven list1d <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span><span style=color:#0550ae>|</span> Some value <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;The first even value is at position %d.&#34;</span> value
+</span></span><span style=display:flex><span><span style=color:#0550ae>|</span> None <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;There is no even value in the list.&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The first even value is 22.
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> The first even value is at position 8<span style=color:#0550ae>.</span></span></span></code></pre></div><h3 id=list--tuple>List & Tuple<a class=anchor href=#list--tuple>#</a></h3><p>Lists that contain tuples can be manipulated by zip and unzip functions. These functions combine two lists of single values into one list of tuples or separate one list of tuples into two lists of single values.</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// ------------------ zip ---------------------
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The simplest List.zip function takes two lists of single elements and 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// produces a single list of tuple pairs. 
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> 1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list2</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> <span style=color:#0550ae>-</span>1<span style=color:#0550ae>;</span> <span style=color:#0550ae>-</span>2<span style=color:#0550ae>;</span> <span style=color:#0550ae>-</span>3 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listZip</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>zip list1 list2
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> listZip
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [(1, -1); (2, -2); (3; -3)]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Another version, List.zip3, takes three lists of single elements and produces a 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// single list of tuples that have three elements. 
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list3</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listZip3</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>zip3 list1 list2 list3
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> listZip3
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [(1, -1, 0); (2, -2, 0); (3, -3, 0)]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// ------------------ unzip ---------------------
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>//  use of List.unzip.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>lists</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>unzip <span style=color:#0550ae>[(</span>1<span style=color:#0550ae>,</span>2<span style=color:#0550ae>);</span> <span style=color:#0550ae>(</span>3<span style=color:#0550ae>,</span>4<span style=color:#0550ae>)]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> lists
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A %A&#34;</span> <span style=color:#0550ae>(</span>fst lists<span style=color:#0550ae>)</span> <span style=color:#0550ae>(</span>snd lists<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// ([1; 3], [2; 4])
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [1; 3] [2; 4]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use of List.unzip3.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listsUnzip3</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>unzip3 <span style=color:#0550ae>[(</span>1<span style=color:#0550ae>,</span>2<span style=color:#0550ae>,</span>3<span style=color:#0550ae>);</span> <span style=color:#0550ae>(</span>4<span style=color:#0550ae>,</span>5<span style=color:#0550ae>,</span>6<span style=color:#0550ae>)]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> listsUnzip3
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#0550ae>([</span>1<span style=color:#0550ae>;</span> 4<span style=color:#0550ae>],</span> <span style=color:#0550ae>[</span>2<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>],</span> <span style=color:#0550ae>[</span>3<span style=color:#0550ae>;</span> 6<span style=color:#0550ae>])</span></span></span></code></pre></div><h3 id=operating>Operating<a class=anchor href=#operating>#</a></h3><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#57606a>// The simplest is List.iter, which enables you to call a function on every 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// element of a list. Variations include List.iter2, which enables you to 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// perform an operation on elements of two lists, List.iteri, which is like 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iter except that the index of each element is passed as an argument 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// to the function that is called for each element, and List.iteri2, which 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// is a combination of the functionality of List.iter2 and List.iteri.  
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list2</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>4<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>;</span> 6<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#24292e>List</span><span style=color:#1f2328>.</span>iter <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> x <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;List.iter: element is %d&#34;</span> x<span style=color:#0550ae>)</span> list1
+</span></span><span style=display:flex><span><span style=color:#24292e>List</span><span style=color:#1f2328>.</span>iteri<span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> i x <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;List.iteri: element %d is %d&#34;</span> i x<span style=color:#0550ae>)</span> list1
+</span></span><span style=display:flex><span><span style=color:#24292e>List</span><span style=color:#1f2328>.</span>iter2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> x y <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;List.iter2: elements are %d %d&#34;</span> x y<span style=color:#0550ae>)</span> list1 list2
+</span></span><span style=display:flex><span><span style=color:#24292e>List</span><span style=color:#1f2328>.</span>iteri2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> i x y <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>                printfn <span style=color:#0a3069>&#34;List.iteri2: element %d of list1 is %d element %d of list2 is %d&#34;</span>
+</span></span><span style=display:flex><span>                  i x i y<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>            list1 list2
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iter: element is 1
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iter: element is 2
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iter: element is 3
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iteri: element 0 is 1
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iteri: element 1 is 2
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iteri: element 2 is 3
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iter2: elements are 1 4
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iter2: elements are 2 5
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iter2: elements are 3 6
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iteri2: element 0 of list1 is 1; element 0 of list2 is 4
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iteri2: element 1 of list1 is 2; element 1 of list2 is 5
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List.iteri2: element 2 of list1 is 3; element 2 of list2 is 6
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Another frequently used function that transforms list elements is List.map, 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// which enables you to apply a function to each element of a list and put all 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the results into a new list. 
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// List.map2 and List.map3 are variations that take multiple lists. 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The only difference between List.mapi2 and List.mapi is that List.mapi2 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// works with two lists. The following example illustrates List.map.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>newList</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>map <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> x <span style=color:#0550ae>-&gt;</span> x <span style=color:#0550ae>+</span> 1<span style=color:#0550ae>)</span> list1
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> newList
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [2; 3; 4]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use of List.map2.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list1</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>list2</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>4<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>;</span> 6<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sumList</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>map2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> x y <span style=color:#0550ae>-&gt;</span> x <span style=color:#0550ae>+</span> y<span style=color:#0550ae>)</span> list1 list2
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> sumList
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [5; 7; 9]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use of List.map3.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>newList2</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>map3 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> x y z <span style=color:#0550ae>-&gt;</span> x <span style=color:#0550ae>+</span> y <span style=color:#0550ae>+</span> z<span style=color:#0550ae>)</span> list1 list2 <span style=color:#0550ae>[</span>2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>;</span> 4<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> newList2
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [7; 10; 13]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use of List.mapi.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>newListAddIndex</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>mapi <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> i x <span style=color:#0550ae>-&gt;</span> x <span style=color:#0550ae>+</span> i<span style=color:#0550ae>)</span> list1
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> newListAddIndex
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [1; 3; 5]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use of List.mapi2.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listAddTimesIndex</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>mapi2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> i x y <span style=color:#0550ae>-&gt;</span> <span style=color:#0550ae>(</span>x <span style=color:#0550ae>+</span> y<span style=color:#0550ae>)</span> <span style=color:#0550ae>*</span> i<span style=color:#0550ae>)</span> list1 list2
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> listAddTimesIndex
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [0; 7; 18]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// List.collect is like List.map, except that each element produces a list 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// and all these lists are concatenated into a final list. In the following 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// code, each element of the list generates three numbers.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>collectList</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>collect <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> x <span style=color:#0550ae>-&gt;</span> <span style=color:#0550ae>[</span><span style=color:#cf222e>for</span> i <span style=color:#cf222e>in</span> 1<span style=color:#0550ae>..</span>3 <span style=color:#0550ae>-&gt;</span> x <span style=color:#0550ae>*</span> i<span style=color:#0550ae>])</span> list1
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> collectList
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows:
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [1; 2; 3; 2; 4; 6; 3; 6; 9]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use List.filter, which takes a Boolean condition and produces a new list 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// that consists only of elements that satisfy the given condition.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>evenOnlyList</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>filter <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> x <span style=color:#0550ae>-&gt;</span> x <span style=color:#0550ae>%</span> 2 <span style=color:#0550ae>=</span> 0<span style=color:#0550ae>)</span> <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>;</span> 4<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>;</span> 6<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The resulting list is [2; 4; 6].
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// A combination of map and filter, List.choose enables you to transform 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// and select elements at the same time. List.choose applies a function that 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// returns an option to each element of a list, and returns a new list of 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the results for elements when the function returns the option value Some.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// use of List.choose to select capitalized words out of a list of words.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>listWords</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span> <span style=color:#0a3069>&#34;and&#34;</span><span style=color:#0550ae>;</span> <span style=color:#0a3069>&#34;Rome&#34;</span><span style=color:#0550ae>;</span> <span style=color:#0a3069>&#34;Bob&#34;</span><span style=color:#0550ae>;</span> <span style=color:#0a3069>&#34;apple&#34;</span><span style=color:#0550ae>;</span> <span style=color:#0a3069>&#34;zebra&#34;</span> <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>isCapitalized</span> <span style=color:#0550ae>(</span>string1<span style=color:#0550ae>:</span><span style=color:#cf222e>string</span><span style=color:#0550ae>)</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>System</span><span style=color:#1f2328>.</span><span style=color:#24292e>Char</span><span style=color:#1f2328>.</span>IsUpper string1<span style=color:#0550ae>[</span>0<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>results</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>choose <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>match</span> elem <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> elem <span style=color:#cf222e>when</span> isCapitalized elem <span style=color:#0550ae>-&gt;</span> Some<span style=color:#0550ae>(</span>elem <span style=color:#0550ae>+</span> <span style=color:#0a3069>&#34;&#39;s&#34;</span><span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> <span style=color:#0550ae>_</span> <span style=color:#0550ae>-&gt;</span> None<span style=color:#0550ae>)</span> listWords
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> results
+</span></span><span style=display:flex><span><span style=color:#57606a>// The output is as follows:
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> <span style=color:#0550ae>[</span><span style=color:#0a3069>&#34;Rome&#39;s&#34;</span><span style=color:#0550ae>;</span> <span style=color:#0a3069>&#34;Bob&#39;s&#34;</span><span style=color:#0550ae>]</span></span></span></code></pre></div><h3 id=fold--scan>Fold & Scan<a class=anchor href=#fold--scan>#</a></h3><p>The fold and scan operations are like List.iter and List.map in that you invoke a function on each element, but these operations provide an additional parameter called the accumulator that carries information through the computation.</p><div class=highlight><pre tabindex=0 style=background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-fsharp data-lang=fsharp><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sumList</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>fold <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> acc elem <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>+</span> elem<span style=color:#0550ae>)</span> 0 <span style=color:#cf222e>list</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;Sum of the elements of list %A is %d.&#34;</span> <span style=color:#0550ae>[</span> 1 <span style=color:#0550ae>..</span> 3 <span style=color:#0550ae>]</span> <span style=color:#0550ae>(</span>sumList <span style=color:#0550ae>[</span> 1 <span style=color:#0550ae>..</span> 3 <span style=color:#0550ae>])</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Sum of the elements of list [1; 2; 3] is 6.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The following example computes the average of a list.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>averageList</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>(</span><span style=color:#24292e>List</span><span style=color:#1f2328>.</span>fold <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> acc elem <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>+</span> <span style=color:#cf222e>float</span> elem<span style=color:#0550ae>)</span> 0<span style=color:#0550ae>.</span>0 <span style=color:#cf222e>list</span> <span style=color:#0550ae>/</span> <span style=color:#cf222e>float</span> <span style=color:#cf222e>list</span><span style=color:#0550ae>.</span>Length<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The following example computes the standard deviation of a list.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The standard deviation is computed by taking the square root of the
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// sum of the variances, which are the differences between each value
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// and the average.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>stdDevList</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#cf222e>let</span> <span style=color:#953800>avg</span> <span style=color:#0550ae>=</span> averageList <span style=color:#cf222e>list</span>
+</span></span><span style=display:flex><span>    sqrt <span style=color:#0550ae>(</span><span style=color:#24292e>List</span><span style=color:#1f2328>.</span>fold <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> acc elem <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>+</span> <span style=color:#0550ae>(</span><span style=color:#cf222e>float</span> elem <span style=color:#0550ae>-</span> avg<span style=color:#0550ae>)</span> <span style=color:#0550ae>**</span> 2<span style=color:#0550ae>.</span>0 <span style=color:#0550ae>)</span> 0<span style=color:#0550ae>.</span>0 <span style=color:#cf222e>list</span> <span style=color:#0550ae>/</span> <span style=color:#cf222e>float</span> <span style=color:#cf222e>list</span><span style=color:#0550ae>.</span>Length<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>testList</span> listTest <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    printfn <span style=color:#0a3069>&#34;List %A average: %f stddev: %f&#34;</span> listTest <span style=color:#0550ae>(</span>averageList listTest<span style=color:#0550ae>)</span> <span style=color:#0550ae>(</span>stdDevList listTest<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>testList <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>testList <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>testList <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List [1; 1; 1] average: 1.000000 stddev: 0.000000
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List [1; 2; 1] average: 1.333333 stddev: 0.471405
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// List [1; 2; 3] average: 2.000000 stddev: 0.816497
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// List.fold is the same as to List.iter when the accumulator is not used.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>printList</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>fold <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> acc elem <span style=color:#0550ae>-&gt;</span> printfn <span style=color:#0a3069>&#34;%A&#34;</span> elem<span style=color:#0550ae>)</span> <span style=color:#6a737d>()</span> <span style=color:#cf222e>list</span>
+</span></span><span style=display:flex><span>printList <span style=color:#0550ae>[</span>0<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>.</span>0<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>.</span>5<span style=color:#0550ae>;</span> 5<span style=color:#0550ae>.</span>1 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 0.0
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 1.0
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 2.5
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 5.1
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The following example uses List.fold to reverse a list.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The accumulator starts out as the empty list, and the function uses the cons operator
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// to add each successive element to the head of the accumulator list, resulting in a
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// reversed form of the list.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>reverseList</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>fold <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> acc elem <span style=color:#0550ae>-&gt;</span> elem<span style=color:#0550ae>::</span>acc<span style=color:#0550ae>)</span> <span style=color:#6a737d>[]</span> <span style=color:#cf222e>list</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> <span style=color:#0550ae>(</span>reverseList <span style=color:#0550ae>[</span>1 <span style=color:#0550ae>..</span> 10<span style=color:#0550ae>])</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// [10; 9; 8; 7; 6; 5; 4; 3; 2; 1]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Use List.fold2 to perform computations over two lists (of equal size) at the same time.
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// Example: Sum the greater element at each list position.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sumGreatest</span> list1 list2 <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>fold2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> acc elem1 elem2 <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>                                              acc <span style=color:#0550ae>+</span> max elem1 elem2<span style=color:#0550ae>)</span> 0 list1 list2
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sum</span> <span style=color:#0550ae>=</span> sumGreatest <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>]</span> <span style=color:#0550ae>[</span>3<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 1<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;The sum of the greater of each pair of elements in the two lists is %d.&#34;</span> sum
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// The sum of the greater of each pair of elements in the two lists is 8.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// List.fold and List.scan differ in that List.fold returns the final value of 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the extra parameter, but List.scan returns the list of the intermediate 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// values (along with the final value) of the extra parameter.
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Discriminated union type that encodes the transaction type.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>type</span> <span style=color:#1f2328>Transaction</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> Deposit
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> Withdrawal
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>transactionTypes</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>Deposit<span style=color:#0550ae>;</span> Deposit<span style=color:#0550ae>;</span> Withdrawal<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>transactionAmounts</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>100<span style=color:#0550ae>.</span>00<span style=color:#0550ae>;</span> 1000<span style=color:#0550ae>.</span>00<span style=color:#0550ae>;</span> 95<span style=color:#0550ae>.</span>00 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>initialBalance</span> <span style=color:#0550ae>=</span> 200<span style=color:#0550ae>.</span>00
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Use fold2 to perform a calculation on the list to update the account balance.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>endingBalance</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>fold2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> acc elem1 elem2 <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>                                <span style=color:#cf222e>match</span> elem1 <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>                                <span style=color:#0550ae>|</span> Deposit <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>+</span> elem2
+</span></span><span style=display:flex><span>                                <span style=color:#0550ae>|</span> Withdrawal <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>-</span> elem2<span style=color:#0550ae>)</span>
+</span></span><span style=display:flex><span>                                initialBalance
+</span></span><span style=display:flex><span>                                transactionTypes
+</span></span><span style=display:flex><span>                                transactionAmounts
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%f&#34;</span> endingBalance
+</span></span><span style=display:flex><span><span style=color:#57606a>// output 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 1205.000000
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// For a calculation like summation, List.fold and List.foldBack have the same effect because the result does not depend on the order of traversal. In the following example, List.foldBack is used to add the elements in a list.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>sumListBack</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>foldBack <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem acc <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>+</span> elem<span style=color:#0550ae>)</span> <span style=color:#cf222e>list</span> 0
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%d&#34;</span> <span style=color:#0550ae>(</span>sumListBack <span style=color:#0550ae>[</span>1<span style=color:#0550ae>;</span> 2<span style=color:#0550ae>;</span> 3<span style=color:#0550ae>])</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output: 6
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// For a calculation in which the order of traversal is important, fold and foldBack have different
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// results. For example, replacing fold with foldBack in the listReverse function
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// produces a function that copies the list, rather than reversing it.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>copyList</span> <span style=color:#cf222e>list</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>foldBack <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem acc <span style=color:#0550ae>-&gt;</span> elem<span style=color:#0550ae>::</span>acc<span style=color:#0550ae>)</span> <span style=color:#cf222e>list</span> <span style=color:#6a737d>[]</span>
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%A&#34;</span> <span style=color:#0550ae>(</span>copyList <span style=color:#0550ae>[</span>1 <span style=color:#0550ae>..</span> 10<span style=color:#0550ae>])</span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// output: [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// The following example returns to the bank account example. This time a new 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// transaction type is added: an interest calculation. The ending balance now 
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// depends on the order of transactions.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>type</span> <span style=color:#1f2328>Transaction2</span> <span style=color:#0550ae>=</span>
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> Deposit
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> Withdrawal
+</span></span><span style=display:flex><span>    <span style=color:#0550ae>|</span> Interest
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>transactionTypes2</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>Deposit<span style=color:#0550ae>;</span> Deposit<span style=color:#0550ae>;</span> Withdrawal<span style=color:#0550ae>;</span> Interest<span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>transactionAmounts2</span> <span style=color:#0550ae>=</span> <span style=color:#0550ae>[</span>100<span style=color:#0550ae>.</span>00<span style=color:#0550ae>;</span> 1000<span style=color:#0550ae>.</span>00<span style=color:#0550ae>;</span> 95<span style=color:#0550ae>.</span>00<span style=color:#0550ae>;</span> 0<span style=color:#0550ae>.</span>05 <span style=color:#0550ae>/</span> 12<span style=color:#0550ae>.</span>0 <span style=color:#0550ae>]</span>
+</span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>initialBalance2</span> <span style=color:#0550ae>=</span> 200<span style=color:#0550ae>.</span>00
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Because fold2 processes the lists by starting at the head element,
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the interest is calculated last, on the balance of 1205.00.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>endingBalance2</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>fold2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> acc elem1 elem2 <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>                                <span style=color:#cf222e>match</span> elem1 <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>                                <span style=color:#0550ae>|</span> Deposit <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>+</span> elem2
+</span></span><span style=display:flex><span>                                <span style=color:#0550ae>|</span> Withdrawal <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>-</span> elem2
+</span></span><span style=display:flex><span>                                <span style=color:#0550ae>|</span> Interest <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>*</span> <span style=color:#0550ae>(</span>1<span style=color:#0550ae>.</span>0 <span style=color:#0550ae>+</span> elem2<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>                                initialBalance2
+</span></span><span style=display:flex><span>                                transactionTypes2
+</span></span><span style=display:flex><span>                                transactionAmounts2
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%f&#34;</span> endingBalance2
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// 1210.020833
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#57606a>// Because foldBack2 processes the lists by starting at end of the list,
+</span></span></span><span style=display:flex><span><span style=color:#57606a>// the interest is calculated first, on the balance of only 200.00.
+</span></span></span><span style=display:flex><span><span style=color:#cf222e>let</span> <span style=color:#953800>endingBalance3</span> <span style=color:#0550ae>=</span> <span style=color:#24292e>List</span><span style=color:#1f2328>.</span>foldBack2 <span style=color:#0550ae>(</span><span style=color:#cf222e>fun</span> elem1 elem2 acc <span style=color:#0550ae>-&gt;</span>
+</span></span><span style=display:flex><span>                                <span style=color:#cf222e>match</span> elem1 <span style=color:#cf222e>with</span>
+</span></span><span style=display:flex><span>                                <span style=color:#0550ae>|</span> Deposit <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>+</span> elem2
+</span></span><span style=display:flex><span>                                <span style=color:#0550ae>|</span> Withdrawal <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>-</span> elem2
+</span></span><span style=display:flex><span>                                <span style=color:#0550ae>|</span> Interest <span style=color:#0550ae>-&gt;</span> acc <span style=color:#0550ae>*</span> <span style=color:#0550ae>(</span>1<span style=color:#0550ae>.</span>0 <span style=color:#0550ae>+</span> elem2<span style=color:#0550ae>))</span>
+</span></span><span style=display:flex><span>                                transactionTypes2
+</span></span><span style=display:flex><span>                                transactionAmounts2
+</span></span><span style=display:flex><span>                                initialBalance2
+</span></span><span style=display:flex><span>printfn <span style=color:#0a3069>&#34;%f&#34;</span> endingBalance3
+</span></span><span style=display:flex><span><span style=color:#57606a>// output
+</span></span></span><span style=display:flex><span><span style=color:#0550ae>//</span> 1205<span style=color:#0550ae>.</span>833333</span></span></code></pre></div></article><footer class=book-footer><div class="flex flex-wrap justify-between"><div></div><div></div></div><div class="flex flex-wrap justify-between"><span><a href=/coding/f-sharp/fsharp-note-5/ class="flex align-center"><img src=/icons/backward.svg class=book-icon alt=Backward>
+<span>F# Collections 1</span>
+</a></span><span><a href=/coding/f-sharp/fsharp-note-7/ class="flex align-center"><span>F# Collections 3</span>
+<img src=/icons/forward.svg class=book-icon alt=Forward></a></span></div><div class=book-comments></div><script>(function(){document.querySelectorAll("pre:has(code)").forEach(e=>{e.addEventListener("click",e.focus),e.addEventListener("copy",function(t){if(t.preventDefault(),navigator.clipboard){const t=window.getSelection().toString()||e.textContent;navigator.clipboard.writeText(t)}})})})()</script></footer><label for=menu-control class="hidden book-menu-overlay"></label></div><aside class=book-toc><div class=book-toc-content><nav id=TableOfContents><ul><li><ul><li><a href=#list>List</a><ul><li><a href=#creating--appending>Creating & appending</a></li><li><a href=#properties>Properties</a></li><li><a href=#recursion>Recursion</a></li><li><a href=#functions>Functions</a></li><li><a href=#list--tuple>List & Tuple</a></li><li><a href=#operating>Operating</a></li><li><a href=#fold--scan>Fold & Scan</a></li></ul></li></ul></li></ul></nav></div></aside></main></body></html>
