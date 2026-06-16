@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Tools on My Notes</title><link>https://harryho.github.io/os/tools/</link><description>Recent content in Tools on My Notes</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Tue, 04 Dec 2018 14:59:31 +1100</lastBuildDate><atom:link href="https://harryho.github.io/os/tools/index.xml" rel="self" type="application/rss+xml"/><item><title>VPN StrongSwam setup</title><link>https://harryho.github.io/os/tools/vpn-strongswan/</link><pubDate>Tue, 04 Dec 2018 14:59:31 +1100</pubDate><guid>https://harryho.github.io/os/tools/vpn-strongswan/</guid><description>&lt;h2 id="vpn-strongswan"&gt;VPN StrongSwan&lt;a class="anchor" href="#vpn-strongswan"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;strongSwan&lt;/strong&gt; is a multiplatform IPsec implementation. The focus of the project is on strong authentication mechanisms using X.509 public key certificates and optional secure storage of private keys and certificates on smartcards through a standardized PKCS#11 interface and on TPM 2.0.&lt;/p&gt;
+&lt;h3 id="launch-an-instance-with-ubuntu"&gt;Launch an instance with Ubuntu&lt;a class="anchor" href="#launch-an-instance-with-ubuntu"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;h3 id="update-setup-script"&gt;Update setup script&lt;a class="anchor" href="#update-setup-script"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Following is setup.sh&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;#!/bin/bash
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;usage&lt;span style="color:#0550ae"&gt;()&lt;/span&gt; &lt;span style="color:#0550ae"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6639ba"&gt;echo&lt;/span&gt; &lt;span style="color:#0a3069"&gt;&amp;#34;Usage: strongswan.sh [install|start] [PATADDR] [ETHDEV]
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#0a3069"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#0a3069"&gt; &amp;#39;install&amp;#39; parameters:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#0a3069"&gt; PATADDR The private address on MARKETNET (eg. 172.17.133.10)
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#0a3069"&gt; ETHDEV The name of the local ethernet device (eg. etho)
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#0a3069"&gt; &amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6639ba"&gt;exit&lt;/span&gt; &lt;span style="color:#0550ae"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#0550ae"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;install_function &lt;span style="color:#0550ae"&gt;()&lt;/span&gt; &lt;span style="color:#0550ae"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; apt update -y
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; apt install strongswan -y
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; cp ipsec.conf /etc/ipsec.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; cp ipsec.secrets /etc/ipsec.secrets
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; sysctl -w net.ipv4.ip_forward&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;&lt;span style="color:#0550ae"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ip addr add 172.17.12.127 dev eth0
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; iptables -t nat -F
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; iptables -t nat -I POSTROUTING -m policy --pol ipsec --dir out -j ACCEPT
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; iptables -t nat -A POSTROUTING -d 146.164.46.0/24 -j SNAT --to 172.17.12.127
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; iptables-save
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#0550ae"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;start_function &lt;span style="color:#0550ae"&gt;()&lt;/span&gt; &lt;span style="color:#0550ae"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ipsec reload
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ipsec rereadsecrets
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ipsec up remote-vpn-b
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ipsec down remote-vpn-b
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ipsec up remote-vpn-a
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ipsec down remote-vpn-a
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#0550ae"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#cf222e"&gt;if&lt;/span&gt; &lt;span style="color:#0550ae"&gt;[&lt;/span&gt; &lt;span style="color:#953800"&gt;$#&lt;/span&gt; -lt &lt;span style="color:#0550ae"&gt;1&lt;/span&gt; &lt;span style="color:#0550ae"&gt;]&lt;/span&gt;&lt;span style="color:#1f2328"&gt;;&lt;/span&gt; &lt;span style="color:#cf222e"&gt;then&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6639ba"&gt;echo&lt;/span&gt; &lt;span style="color:#0a3069"&gt;&amp;#34;No command&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; usage
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#cf222e"&gt;fi&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;export&lt;/span&gt; &lt;span style="color:#953800"&gt;operation&lt;/span&gt;&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;&lt;span style="color:#953800"&gt;$1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#cf222e"&gt;if&lt;/span&gt; &lt;span style="color:#0550ae"&gt;[&lt;/span&gt; &lt;span style="color:#0a3069"&gt;&amp;#34;&lt;/span&gt;&lt;span style="color:#953800"&gt;$operation&lt;/span&gt;&lt;span style="color:#0a3069"&gt;&amp;#34;&lt;/span&gt; &lt;span style="color:#0550ae"&gt;=&lt;/span&gt; &lt;span style="color:#0a3069"&gt;&amp;#34;install&amp;#34;&lt;/span&gt; &lt;span style="color:#0550ae"&gt;]&lt;/span&gt;&lt;span style="color:#1f2328"&gt;;&lt;/span&gt; &lt;span style="color:#cf222e"&gt;then&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; install_function
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#cf222e"&gt;elif&lt;/span&gt; &lt;span style="color:#0550ae"&gt;[&lt;/span&gt; &lt;span style="color:#0a3069"&gt;&amp;#34;&lt;/span&gt;&lt;span style="color:#953800"&gt;$operation&lt;/span&gt;&lt;span style="color:#0a3069"&gt;&amp;#34;&lt;/span&gt; &lt;span style="color:#0550ae"&gt;=&lt;/span&gt; &lt;span style="color:#0a3069"&gt;&amp;#34;start&amp;#34;&lt;/span&gt; &lt;span style="color:#0550ae"&gt;]&lt;/span&gt;&lt;span style="color:#1f2328"&gt;;&lt;/span&gt; &lt;span style="color:#cf222e"&gt;then&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; start_function
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#cf222e"&gt;fi&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="update-ipsec-config"&gt;Update IPSec config&lt;a class="anchor" href="#update-ipsec-config"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;config setup
+ strictcrlpolicy=no
+ uniqueids = no
+ charondebug=&amp;#34;ike 3,dmn 0, mgr 3, chd 2, cfg 2, knl 0, net 2, enc 0, esp 3&amp;#34;
+
+conn %default
+ auto=route
+ compress=no
+ type=tunnel
+ keyexchange=ikev2
+ ike=aes256-sha512-modp2048
+ esp=aes256-sha512-modp2048
+ leftauth=psk
+ rightauth=psk
+ authby=secret
+ lifetime=28800
+ ikelifetime=28800
+ rekey=yes
+ reauth=no
+ inactivity=1800
+conn remote-vpn-a
+ left=%defaultroute
+ leftsubnet=172.17.12.127/32
+ leftid=13.31.131.113
+ right=202.22.20.2
+ rightid=202.22.20.2
+ rightsubnet=146.164.46.0/24
+conn remote-vpn-b
+ left=%defaultroute
+ leftsubnet=172.17.12.127/32
+ leftid=13.31.131.113
+ right=202.22.22.2
+ rightid=202.22.22.2
+ rightsubnet=146.164.46.0/24&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="update-ipsec-secrets"&gt;Update IPSec secrets&lt;a class="anchor" href="#update-ipsec-secrets"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;13.31.131.113 202.22.20.2 : PSK Your_Remote_Key
+13.31.131.113 202.22.22.2 : PSK Your_Remote_Key&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="setup---test-strongswan"&gt;Setup &amp;amp; Test StrongSwan&lt;a class="anchor" href="#setup---test-strongswan"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;sudo bash strongswan.sh install
+sudo ipsec reload
+sudo ipsec rereadsecrets
+sudo ipsec up remote-vpn-b
+sudo ipsec down remote-vpn-b
+ipsec up remote-vpn-a
+sudo ipsec up remote-vpn-a
+ipsec up remote-vpn-b
+sudo ipsec up remote-vpn-b&lt;/code&gt;&lt;/pre&gt;</description></item><item><title>VPN VyOS setup</title><link>https://harryho.github.io/os/tools/vpn-vyos/</link><pubDate>Tue, 04 Dec 2018 14:59:31 +1100</pubDate><guid>https://harryho.github.io/os/tools/vpn-vyos/</guid><description>&lt;h2 id="vpn-vyos"&gt;VPN VyOS&lt;a class="anchor" href="#vpn-vyos"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;VyOS is a fully open source network OS that runs on a wide range of hardware, virtual machines, and cloud providers and offers features for any networks, small and large.&lt;/p&gt;
+&lt;h3 id="vyos-on-aws"&gt;VyOS on AWS&lt;a class="anchor" href="#vyos-on-aws"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;h4 id="setup-vyos"&gt;Setup VyOS&lt;a class="anchor" href="#setup-vyos"&gt;#&lt;/a&gt;&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Launch instance with community AMI - VyOS (HVM) 1.x.x&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Customize the setup script&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;#!/bin/bash
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;source&lt;/span&gt; /opt/vyatta/etc/functions/script-template
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#953800"&gt;AWS_PRIVATE_IP&lt;/span&gt;&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;10.104.16.128
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#953800"&gt;AWS_PUBLIC_IP&lt;/span&gt;&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;13.14.15.16
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#953800"&gt;AWS_NAT_SUBNET&lt;/span&gt;&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;10.104.0.0/16
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#953800"&gt;REMOTE_NAT_IP&lt;/span&gt;&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;127.17.12.172
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#953800"&gt;REMOTE_VPN_SUBNET&lt;/span&gt;&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;146.164.46.0/24
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#953800"&gt;REMOTE_1ST_VPN_IP&lt;/span&gt;&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;202.22.20.2
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# REMOTE_2ND_VPN_IP=202.22.2.20 # redundant connection not currently used&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#953800"&gt;REMOTE_PRE_SHARED_KEY&lt;/span&gt;&lt;span style="color:#0550ae"&gt;=&lt;/span&gt;Your_Remote_Key
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# begin configuration&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;configure
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# input settings using set&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; system host-name vyos-vpn
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# setting up NAT&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; interfaces ethernet eth0 description &lt;span style="color:#0a3069"&gt;&amp;#39;aws-internal&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# create dummy ethernet device to represent REMOTE-provided private IP&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; interfaces dummy dum0 address &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;REMOTE_NAT_IP&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;/32
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; interfaces dummy dum0 description &lt;span style="color:#0a3069"&gt;&amp;#39;remote-vpn-ip&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# configure SNAT&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; nat &lt;span style="color:#6639ba"&gt;source&lt;/span&gt; rule &lt;span style="color:#0550ae"&gt;100&lt;/span&gt; description &lt;span style="color:#0a3069"&gt;&amp;#39;Internal to REMOTE&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; nat &lt;span style="color:#6639ba"&gt;source&lt;/span&gt; rule &lt;span style="color:#0550ae"&gt;100&lt;/span&gt; destination address &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;REMOTE_VPN_SUBNET&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; nat &lt;span style="color:#6639ba"&gt;source&lt;/span&gt; rule &lt;span style="color:#0550ae"&gt;100&lt;/span&gt; outbound-interface &lt;span style="color:#0a3069"&gt;&amp;#39;any&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; nat &lt;span style="color:#6639ba"&gt;source&lt;/span&gt; rule &lt;span style="color:#0550ae"&gt;100&lt;/span&gt; &lt;span style="color:#6639ba"&gt;source&lt;/span&gt; address &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;AWS_NAT_SUBNET&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; nat &lt;span style="color:#6639ba"&gt;source&lt;/span&gt; rule &lt;span style="color:#0550ae"&gt;100&lt;/span&gt; translation address &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;REMOTE_NAT_IP&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# setting up VPN&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# set primary ethernet interface as the VPN interface&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ipsec-interfaces interface &lt;span style="color:#0a3069"&gt;&amp;#39;eth0&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec nat-traversal &lt;span style="color:#0a3069"&gt;&amp;#39;enable&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec logging log-modes &lt;span style="color:#0a3069"&gt;&amp;#39;all&amp;#39;&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# esp-group&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec esp-group vpn-nat-esp compression &lt;span style="color:#0a3069"&gt;&amp;#39;disable&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec esp-group vpn-nat-esp lifetime &lt;span style="color:#0a3069"&gt;&amp;#39;28800&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec esp-group vpn-nat-esp mode &lt;span style="color:#0a3069"&gt;&amp;#39;tunnel&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec esp-group vpn-nat-esp pfs &lt;span style="color:#0a3069"&gt;&amp;#39;dh-group2&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec esp-group vpn-nat-esp proposal &lt;span style="color:#0550ae"&gt;1&lt;/span&gt; encryption &lt;span style="color:#0a3069"&gt;&amp;#39;aes256&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec esp-group vpn-nat-esp proposal &lt;span style="color:#0550ae"&gt;1&lt;/span&gt; &lt;span style="color:#6639ba"&gt;hash&lt;/span&gt; &lt;span style="color:#0a3069"&gt;&amp;#39;sha1&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# ike-group&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike ikev2-reauth &lt;span style="color:#0a3069"&gt;&amp;#39;no&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike key-exchange &lt;span style="color:#0a3069"&gt;&amp;#39;ikev1&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike lifetime &lt;span style="color:#0a3069"&gt;&amp;#39;28800&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike proposal &lt;span style="color:#0550ae"&gt;1&lt;/span&gt; encryption &lt;span style="color:#0a3069"&gt;&amp;#39;aes256&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike proposal &lt;span style="color:#0550ae"&gt;1&lt;/span&gt; &lt;span style="color:#6639ba"&gt;hash&lt;/span&gt; &lt;span style="color:#0a3069"&gt;&amp;#39;sha512&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike proposal &lt;span style="color:#0550ae"&gt;1&lt;/span&gt; dh-group &lt;span style="color:#0a3069"&gt;&amp;#39;5&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike dead-peer-detection action &lt;span style="color:#0a3069"&gt;&amp;#39;restart&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike dead-peer-detection interval &lt;span style="color:#0a3069"&gt;&amp;#39;30&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; vpn ipsec ike-group vpn-nat-ike dead-peer-detection timeout &lt;span style="color:#0a3069"&gt;&amp;#39;30&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# site-to-site peer&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;edit vpn ipsec site-to-site peer &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;REMOTE_NSW_VPN_IP&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; authentication mode &lt;span style="color:#0a3069"&gt;&amp;#39;pre-shared-secret&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; authentication pre-shared-secret &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;REMOTE_PRE_SHARED_KEY&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; authentication id &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;AWS_PUBLIC_IP&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; connection-type &lt;span style="color:#0a3069"&gt;&amp;#39;initiate&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; default-esp-group &lt;span style="color:#0a3069"&gt;&amp;#39;vpn-nat-esp&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; ike-group &lt;span style="color:#0a3069"&gt;&amp;#39;vpn-nat-ike&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; ikev2-reauth &lt;span style="color:#0a3069"&gt;&amp;#39;inherit&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; local-address &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;AWS_PRIVATE_IP&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; tunnel &lt;span style="color:#0550ae"&gt;0&lt;/span&gt; &lt;span style="color:#6639ba"&gt;local&lt;/span&gt; prefix &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;REMOTE_NAT_IP&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;/32
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;set&lt;/span&gt; tunnel &lt;span style="color:#0550ae"&gt;0&lt;/span&gt; remote prefix &lt;span style="color:#0a3069"&gt;${&lt;/span&gt;&lt;span style="color:#953800"&gt;REMOTE_VPN_SUBNET&lt;/span&gt;&lt;span style="color:#0a3069"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# commit command applies changes to VyOS device&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;commit
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# save configuration to machine&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;save
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# exit configuration mode&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6639ba"&gt;exit&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# check status of VPN tunnel&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;show vpn ipsec sa
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# commands to check VPN status/logs/information:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# monitor vpn ipsec&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# show vpn debug&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#57606a"&gt;# show log vpn ipsec&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="update-vyos-config"&gt;Update VyOS config&lt;a class="anchor" href="#update-vyos-config"&gt;#&lt;/a&gt;&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Manual update the key &lt;strong&gt;Your_Remote_Key&lt;/strong&gt; or remote IP, e.g. 202.22.20.2&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;interfaces {
+ dummy dum0 {
+ address 127.17.12.172/32
+ address 172.17.130.96/32
+ description remote-vpn-ip
+ }
+ ethernet eth0 {
+ address dhcp
+ description aws-internal
+ duplex auto
+ hw-id 06:73:3f:28:dd:68
+ smp_affinity auto
+ speed auto
+ }
+ loopback lo {
+ }
+}
+nat {
+ source {
+ rule 100 {
+ description &amp;#34;Internal to REMOTE&amp;#34;
+ destination {
+ address 146.164.46.0/24
+ }
+ outbound-interface any
+ source {
+ address 10.104.0.0/16
+ }
+ translation {
+ address 127.17.12.172
+ }
+ }
+ }
+}
+service {
+ ssh {
+ disable-password-authentication
+ port 22
+ }
+}
+system {
+ config-management {
+ commit-revisions 20
+ }
+ console {
+ device ttyS0 {
+ speed 9600
+ }
+ }
+ host-name vyos-vpn
+ login {
+ user vyos {
+ authentication {
+ encrypted-password &amp;#34;*&amp;#34;
+ plaintext-password &amp;#34;&amp;#34;
+ public-keys aws.vpn.vyos.key.io-bd:dc:ae:d6:28:b3:5f:5b:2e:43:6f:31:b8:b3:a0:58 {
+ key AAAA1234SDjsfwfsfowerudhfhdGV/V1OEqvlpeTM49TyYmGBXzq/6262fsdfyhSOHND+USFHSDGF056nvz+ilB5HcCl/+FUig3sONKKWElxK8O/oUEurERsif+IJynsdfuyhn7ndhfdfhjlshdlfhGA+Z30knWV2QDRiID52U60YijvG4wEWwOf1xEOisccbH+09fdhfbdbfHSF/3Pt0b0uafoySi5yhCX6iuhjavl5p/Rsidfysd534sdfGHdpofygeylsdgflshsFGVNSUDF/rnpludfEqjJe/75TU026vD7A7dNn816iLVnsK+NsjrT8OtXUyGzy403
+ type ssh-rsa
+ }
+ }
+ level admin
+ }
+ }
+ ntp {
+ server 0.pool.ntp.org {
+ }
+ server 1.pool.ntp.org {
+ }
+ server 2.pool.ntp.org {
+ }
+ }
+ package {
+ auto-sync 1
+ repository community {
+ components main
+ distribution helium
+ password &amp;#34;&amp;#34;
+ url http://packages.vyos.net/vyos
+ username &amp;#34;&amp;#34;
+ }
+ }
+ syslog {
+ global {
+ facility all {
+ level notice
+ }
+ facility protocols {
+ level debug
+ }
+ }
+ }
+ time-zone UTC
+}
+vpn {
+ ipsec {
+ esp-group vpn-nat-esp {
+ compression disable
+ lifetime 28800
+ mode tunnel
+ pfs dh-group14
+ proposal 1 {
+ encryption aes256
+ hash sha256
+ }
+ }
+ ike-group vpn-nat-ike {
+ dead-peer-detection {
+ action restart
+ interval 30
+ timeout 30
+ }
+ ikev2-reauth no
+ key-exchange ikev1
+ lifetime 28800
+ proposal 1 {
+ dh-group 14
+ encryption aes256
+ hash sha256
+ }
+ }
+ ipsec-interfaces {
+ interface eth0
+ }
+ logging {
+ log-modes all
+ }
+ nat-traversal enable
+ site-to-site {
+ peer 202.22.20.2 {
+ authentication {
+ id 13.14.15.16
+ mode pre-shared-secret
+ pre-shared-secret Your_Remote_Key
+ }
+ connection-type initiate
+ default-esp-group vpn-nat-esp
+ ike-group vpn-nat-ike
+ ikev2-reauth inherit
+ local-address 10.104.16.128
+ tunnel 0 {
+ allow-nat-networks disable
+ allow-public-networks disable
+ local {
+ prefix 127.17.12.172/32
+ }
+ remote {
+ prefix 146.164.46.0/24
+ }
+ }
+ }
+ }
+ }
+}&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Reboot the VyOS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;_vyatta_op_run reboot&lt;/code&gt;&lt;/pre&gt;</description></item><item><title>Grub Trouble Shooting</title><link>https://harryho.github.io/os/tools/grub/</link><pubDate>Wed, 20 Sep 2017 14:59:31 +1100</pubDate><guid>https://harryho.github.io/os/tools/grub/</guid><description>&lt;h2 id="update-grub-menu-for-dual-os-boot"&gt;Update Grub Menu for dual OS boot&lt;a class="anchor" href="#update-grub-menu-for-dual-os-boot"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Change BIOS&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Start your PC by pressing a pressing a special function key (usually F12, F10 or F2 depending on the vendor specifications).&lt;/li&gt;
+&lt;li&gt;Some PC&amp;rsquo;s BIOS has &lt;code&gt;BOOT&lt;/code&gt; tab option, open the &lt;code&gt;BOOT&lt;/code&gt; tab, you will find the &lt;code&gt;OS Boot Manager&lt;/code&gt;. It is the simplest way to fix the issue. If your PC&amp;rsquo;s BIOS has no such setting feature, you need to check the next section.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Change the Windows Boot Manager&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>NeoVim</title><link>https://harryho.github.io/os/tools/neovim/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://harryho.github.io/os/tools/neovim/</guid><description>&lt;p&gt;&lt;strong&gt;This article will show you how to empower your vi with NeoVim.&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id="neovim"&gt;NeoVim&lt;a class="anchor" href="#neovim"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;blockquote class='book-hint '&gt;
+&lt;p&gt;&lt;a href="https://github.com/neovim/neovim"&gt;Neovim&lt;/a&gt; is a refactor, and sometimes redactor, in the tradition of Vim (which itself derives from Stevie). It is not a rewrite but a continuation and extension of Vim. Many clones and derivatives exist, some very clever—but none are Vim. Neovim is built for users who want the good parts of Vim, and more.&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h3 id="install-neovim"&gt;Install Neovim&lt;a class="anchor" href="#install-neovim"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Please follow the installation instructions &lt;a href="https://github.com/neovim/neovim/wiki/Installing-Neovim"&gt;here&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>
